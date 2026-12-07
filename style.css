@@ -210,3 +210,17 @@ footer{border-top:1px solid var(--line);padding:27px 0;color:var(--muted);font-s
 .player-heads .player-total{margin-left:5px;white-space:nowrap}
 @media(max-width:1000px){.hero-grid{grid-template-columns:1fr 420px;gap:36px}}
 @media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-image-link.hero-slideshow{justify-self:stretch;max-width:none;width:100%}}
+
+.roster-page{padding-top:58px}
+.roster-lead{max-width:760px;color:var(--muted);font-size:17px;line-height:1.65}
+.roster-count{margin:28px 0 18px;color:#55dcff;font-size:12px;font-weight:950;letter-spacing:.12em}
+.roster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:12px}
+.roster-player{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:linear-gradient(145deg,#17112e,#0a0818);border:1px solid #392c60;border-radius:10px;transition:transform .15s,border-color .15s,box-shadow .15s;outline:none}
+.roster-player:hover,.roster-player:focus-visible{z-index:20;transform:translateY(-3px);border-color:#d637ff;box-shadow:0 8px 26px #8c22d633}
+.roster-player img{width:54px;height:54px;image-rendering:pixelated;border-radius:5px}
+.roster-player-tooltip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);z-index:30;display:grid;gap:5px;min-width:185px;max-width:270px;padding:11px 12px;background:#070512;border:1px solid #67478d;border-radius:8px;box-shadow:0 12px 30px #000c;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s,transform .12s,visibility .12s}
+.roster-player-tooltip b{color:#fff;font-size:13px;overflow-wrap:anywhere}
+.roster-player-tooltip small{color:var(--muted);font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+.roster-player:hover .roster-player-tooltip,.roster-player:focus-visible .roster-player-tooltip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.roster-empty{padding:30px 18px;border:1px solid var(--line);border-radius:10px;background:#100d24;color:var(--muted);line-height:1.6}
+@media(max-width:800px){.roster-grid{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:9px}.roster-player img{width:46px;height:46px}}
