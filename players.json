@@ -1,4 +1,10 @@
 {
-  "updatedAt": null,
-  "players": []
+  "updatedAt": "2026-12-08T20:20:24Z",
+  "players": [
+    {
+      "name": "jinguyhy",
+      "firstSeen": "2026-12-08T20:20:24Z",
+      "uuid": "ff0247c3-d4d1-4933-8d03-12163cd441a9"
+    }
+  ]
 }
