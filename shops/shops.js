@@ -56,6 +56,19 @@ function stockAge(checkedAt) {
   return minutes < 60 ? `Checked ${minutes}m ago` : `Checked ${Math.floor(minutes / 60)}h ago`;
 }
 
+function addPriceIcon(parent, itemId, label) {
+  const image = append(parent, 'img', undefined, 'shop-price-icon');
+  image.alt = label;
+  image.title = label;
+  image.loading = 'lazy';
+  image.addEventListener('error', () => {
+    const fallback = document.createElement('span');
+    fallback.textContent = label;
+    image.replaceWith(fallback);
+  }, { once: true });
+  image.src = icons + itemId.replace(/^minecraft:/, '').toUpperCase() + '.png';
+}
+
 function addRow(row) {
   const tr = append(body, 'tr');
   const heading = append(tr, 'th');
@@ -74,10 +87,12 @@ function addRow(row) {
     const link = append(shop, 'a', 'View on map', 'shop-meta shop-map');
     link.href = map;
   }
-  append(tr, 'td', number.format(row.saleQuantity));
-  const price = append(tr, 'td', undefined, 'shop-price');
-  append(price, 'strong', number.format(row.diamonds / row.saleQuantity) + ' / item');
-  append(price, 'small', `${number.format(row.diamonds)} ♦ / ${number.format(row.saleQuantity)}`, 'shop-meta');
+  const price = append(append(tr, 'td'), 'span', undefined, 'shop-price');
+  append(price, 'strong', number.format(row.diamonds));
+  addPriceIcon(price, 'diamond', 'diamonds');
+  append(price, 'span', '/', 'shop-price-divider');
+  append(price, 'strong', number.format(row.saleQuantity));
+  addPriceIcon(price, row.itemId, row.item);
 
   const stock = append(tr, 'td');
   append(stock, 'strong', row.stock === null ? 'Unknown' : number.format(row.stock));
@@ -108,7 +123,7 @@ function render() {
     const message = append(append(body, 'tr'), 'td',
       !available ? 'Could not load shop listings.' : listings.length ? 'No listings match your filters.' : 'No shops have listed items yet.',
       'shop-message');
-    message.colSpan = 5;
+    message.colSpan = 4;
   }
 }
 

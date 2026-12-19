@@ -15,7 +15,7 @@
 .shop-status { margin-top: 23px; }
 .shop-status[data-preview="true"] { color: #ffd79b; }
 .shop-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
-.shop-table { width: 100%; min-width: 620px; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+.shop-table { width: 100%; min-width: 540px; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
 .shop-table th, .shop-table td { padding: 14px 17px; border-bottom: 1px solid var(--line); }
 .shop-table thead th { background: var(--panel2); color: var(--muted); font-size: .8rem; white-space: nowrap; }
 .shop-table tbody tr:last-child > * { border-bottom: 0; }
@@ -24,7 +24,9 @@
 .shop-item { display: flex; align-items: center; gap: 12px; }
 .shop-icon { width: 38px; height: 38px; flex: 0 0 38px; padding: 4px; background: var(--panel2); border-radius: 7px; object-fit: contain; image-rendering: pixelated; }
 .shop-map { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
-.shop-price { color: #a8efff; }
+.shop-price { display: inline-flex; align-items: center; gap: 5px; color: var(--text); }
+.shop-price-icon { width: 19px; height: 19px; object-fit: contain; image-rendering: pixelated; }
+.shop-price-divider { color: var(--muted); margin-inline: 3px; }
 .shop-meta { display: block; margin-top: 4px; color: var(--muted); font-size: .75rem; }
 .shop-empty { color: #ffc0cb; }
 .shop-table .shop-message { text-align: center; padding: 30px 16px; color: var(--muted); }
