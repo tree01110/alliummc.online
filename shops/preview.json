@@ -3,42 +3,47 @@
     {
       "itemId": "firework_rocket",
       "item": "Firework Rockets",
-      "shop": "Railway Supply Co.",
+      "shop": "Example 1",
       "saleQuantity": 32,
       "diamonds": 1,
-      "stock": 448
+      "stock": 448,
+      "owner": "ExamplePlayer1"
     },
     {
       "itemId": "glass",
       "item": "Glass",
-      "shop": "The Glassworks",
+      "shop": "Example 2",
       "saleQuantity": 64,
       "diamonds": 2,
-      "stock": 192
+      "stock": 192,
+      "owner": "ExamplePlayer2"
     },
     {
       "itemId": "sea_lantern",
       "item": "Sea Lanterns",
-      "shop": "Harbor Lights",
+      "shop": "Example 3",
       "saleQuantity": 16,
       "diamonds": 1,
-      "stock": 96
+      "stock": 96,
+      "owner": "ExamplePlayer3"
     },
     {
       "itemId": "enchanted_book",
       "item": "Mending Book",
-      "shop": "The Scriptorium",
+      "shop": "Example 4",
       "saleQuantity": 1,
       "diamonds": 3,
-      "stock": 0
+      "stock": 0,
+      "owner": "ExamplePlayer4"
     },
     {
       "itemId": "redstone",
       "item": "Redstone Dust",
-      "shop": "Redstone Works",
+      "shop": "Example 5",
       "saleQuantity": 64,
       "diamonds": 1,
-      "stock": 512
+      "stock": 512,
+      "owner": "ExamplePlayer5"
     }
   ]
 }

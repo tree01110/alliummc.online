@@ -21,9 +21,11 @@
   <h1 class="gradient-text">SHOPS</h1>
   <p class="shops-intro">Find what you need, then visit the shop in-game to pay and pick it up.</p>
   <div class="shop-tools">
-    <label>Find an item or shop <input id="shop-search" type="search" placeholder="Search rockets, glass, shop names…"></label>
+    <label>Find an item, shop, or owner <input id="shop-search" type="search" placeholder="Search items, shops, or owners…"></label>
     <label>Sort by <select id="shop-sort">
       <option value="item">Item name</option>
+      <option value="shop">Shop name</option>
+      <option value="owner">Owner name</option>
       <option value="price">Lowest price per item</option>
       <option value="stock">Highest stock</option>
     </select></label>
@@ -32,7 +34,7 @@
   <p id="shop-status" class="shop-status" role="status">Checking shop stock…</p>
   <div class="shop-table-wrap" tabindex="0" role="region" aria-label="Shop listings">
     <table class="shop-table">
-      <thead><tr><th scope="col">Item</th><th scope="col">Shop</th><th scope="col">Price</th><th scope="col">Total stock</th></tr></thead>
+      <thead><tr><th scope="col"><button type="button" data-sort="item">Item<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="shop">Shop<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="owner">Owner<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="price">Price<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="stock">Total stock<span aria-hidden="true" class="sort-arrow"></span></button></th></tr></thead>
       <tbody id="shop-rows"></tbody>
     </table>
   </div>

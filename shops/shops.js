@@ -9,6 +9,8 @@ const status = document.querySelector('#shop-status');
 const body = document.querySelector('#shop-rows');
 const number = new Intl.NumberFormat('en-US');
 let listings = [];
+let direction = 1;
+const sortHeaders = document.querySelectorAll('[data-sort]');
 let preview = false;
 let available = false;
 
@@ -87,6 +89,8 @@ function addRow(row) {
     const link = append(shop, 'a', 'View on map', 'shop-meta shop-map');
     link.href = map;
   }
+  const owner = append(tr, 'td');
+  append(owner, 'span', row.owner || '—', 'shop-owner');
   const price = append(append(tr, 'td'), 'span', undefined, 'shop-price');
   append(price, 'strong', number.format(row.diamonds));
   addPriceIcon(price, 'diamond', 'diamonds');
@@ -105,14 +109,28 @@ function render() {
   body.replaceChildren();
   const query = search.value.trim().toLocaleLowerCase();
   const visible = listings.filter(row => {
-    const matches = `${row.item} ${row.shop}`.toLocaleLowerCase().includes(query);
+    const matches = `${row.item} ${row.shop} ${row.owner ?? ''}`.toLocaleLowerCase().includes(query);
     return matches && (!stockOnly.checked || (row.stock !== null && row.stock >= row.saleQuantity));
   });
+  const key = sort.value;
   visible.sort((a, b) => {
-    if (sort.value === 'price') return a.diamonds / a.saleQuantity - b.diamonds / b.saleQuantity;
-    if (sort.value === 'stock') return (b.stock ?? -1) - (a.stock ?? -1);
-    return a.item.localeCompare(b.item) || a.shop.localeCompare(b.shop);
+    let difference;
+    if (key === 'price') difference = a.diamonds / a.saleQuantity - b.diamonds / b.saleQuantity;
+    else if (key === 'stock') {
+      if ((a.stock === null) !== (b.stock === null)) return a.stock === null ? 1 : -1;
+      difference = (a.stock ?? 0) - (b.stock ?? 0);
+    } else {
+      difference = String(a[key] ?? '').localeCompare(String(b[key] ?? ''), undefined, { numeric: true, sensitivity: 'base' });
+    }
+    return direction * difference || a.item.localeCompare(b.item) || a.shop.localeCompare(b.shop);
   });
+  for (const button of sortHeaders) {
+    const active = button.dataset.sort === key;
+    const column = button.closest('th');
+    if (active) column.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');
+    else column.removeAttribute('aria-sort');
+    button.querySelector('.sort-arrow').textContent = active ? (direction === 1 ? ' ↑' : ' ↓') : '';
+  }
   status.dataset.preview = String(preview);
   status.textContent = available
     ? `${preview ? 'Preview · Sample listings · ' : ''}${visible.length} of ${listings.length} listings`
@@ -123,7 +141,7 @@ function render() {
     const message = append(append(body, 'tr'), 'td',
       !available ? 'Could not load shop listings.' : listings.length ? 'No listings match your filters.' : 'No shops have listed items yet.',
       'shop-message');
-    message.colSpan = 4;
+    message.colSpan = 5;
   }
 }
 
@@ -142,7 +160,18 @@ async function loadStock() {
 }
 
 search.addEventListener('input', render);
-sort.addEventListener('change', render);
+sort.addEventListener('change', () => {
+  direction = sort.value === 'stock' ? -1 : 1;
+  render();
+});
+for (const button of sortHeaders) {
+  button.addEventListener('click', () => {
+    const key = button.dataset.sort;
+    direction = sort.value === key ? -direction : key === 'stock' ? -1 : 1;
+    sort.value = key;
+    render();
+  });
+}
 stockOnly.addEventListener('change', render);
 loadStock();
 setInterval(loadStock, 300000);
