@@ -51,3 +51,28 @@
     })
     .catch(() => showEmpty('The player roster could not be loaded right now. Please try again later.'));
 })();
+
+(async () => {
+  const section = document.getElementById('townDirectory');
+  const list = document.getElementById('townList');
+  if (!section || !list) return;
+  try {
+    const response = await fetch('/shops/stock.json', { cache: 'no-store' });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!Array.isArray(data.towns)) return;
+    for (const town of data.towns) {
+      const entry = document.createElement('li');
+      const name = document.createElement('strong');
+      name.textContent = town.name;
+      const members = document.createElement('p');
+      members.textContent = town.members.map(member => member.name).join(', ');
+      entry.append(name, members);
+      list.append(entry);
+    }
+    if (list.childElementCount === 0) list.textContent = 'No towns have been created yet.';
+    section.hidden = false;
+  } catch {
+    // Keep the existing player roster available if town data is unavailable.
+  }
+})();
