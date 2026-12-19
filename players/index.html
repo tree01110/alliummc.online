@@ -5,6 +5,23 @@
 <title>Players | Allium</title><meta name="theme-color" content="#0b0718">
 <meta name="description" content="Player roster for the Allium Minecraft server.">
 <link rel="icon" type="image/png" href="/assets/allium-flower.png"><link rel="stylesheet" href="/style.css">
+<style>
+.roster-controls{display:flex;flex-wrap:wrap;gap:1rem;margin:1.5rem 0 1rem}
+.roster-controls label{display:grid;gap:.35rem;color:var(--muted);font-size:.85rem}
+.roster-controls label:first-child{flex:1 1 220px}
+.roster-controls input,.roster-controls select{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:.65rem .75rem;border-radius:8px;color-scheme:dark;font:inherit}
+.roster-scroll{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+#rosterTable{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+#rosterTable th,#rosterTable td{text-align:left;padding:.65rem .85rem;border-bottom:1px solid var(--line)}
+#rosterTable thead{color:var(--muted);font-size:.85rem}
+#rosterTable img{vertical-align:middle;margin-right:.55rem;image-rendering:pixelated;border-radius:3px}
+#townDirectory{margin-top:2.5rem}
+#townList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.75rem;padding:0;list-style:none}
+#townList li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
+#townList span,#townList p{color:var(--muted);font-size:.85rem}
+#townList span{margin-left:.6rem}
+#townList p{margin:.4rem 0 0;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <nav class="site-nav"><div class="wrap nav-inner">
@@ -15,13 +32,18 @@
 <main class="page roster-page"><div class="wrap">
 <div class="eyebrow">ALLIUM COMMUNITY</div>
 <h1><span class="gradient-text">PLAYERS</span></h1>
-<p class="roster-lead">The Allium community roster includes accounts the tracker has seen across seasons. Hover over a head for the username and when it was first tracked.</p>
-<div class="roster-count" id="rosterCount" aria-live="polite">LOADING ROSTER…</div>
-<div class="roster-grid" id="rosterGrid" aria-live="polite"></div>
-<p class="roster-empty" id="rosterEmpty" hidden></p>
-<section id="townDirectory" hidden><h2>Season 14 towns</h2><ul id="townList"></ul></section>
+<p class="roster-lead">See Season 14 player stats and find the towns people call home.</p>
+<div class="roster-controls">
+  <label>Find a player or town<input id="rosterSearch" type="search" placeholder="Search names or towns"></label>
+  <label>Sort by<select id="rosterSort"><option value="playMinutes">Most playtime</option><option value="name">Player name</option><option value="mobKills">Most mob kills</option><option value="deaths">Most deaths</option></select></label>
+</div>
+<p class="roster-count" id="rosterCount" role="status">Loading player stats…</p>
+<div class="roster-scroll"><table id="rosterTable" aria-label="Season 14 player stats">
+<thead><tr><th scope="col">Player</th><th scope="col">Town</th><th scope="col">Playtime</th><th scope="col">Mob kills</th><th scope="col">Deaths</th></tr></thead>
+<tbody></tbody></table></div>
+<section id="townDirectory"><h2>Season 14 towns</h2><ul id="townList"></ul></section>
 </div></main>
 <footer><div class="wrap footer-inner"><span>ALLIUM SEASON 14</span><span>PLAY.ALLIUMMC.ONLINE</span></div></footer>
-<script src="/site.js?v=s14"></script><script src="/players/players.js?v=towncolors1"></script>
+<script src="/site.js?v=s14"></script><script src="/players/players.js?v=plugin-roster1"></script>
 </body>
 </html>
