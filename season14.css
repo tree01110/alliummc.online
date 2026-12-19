@@ -1,0 +1,12 @@
+.season-section { padding-block: 2rem; }
+.season-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:1rem; margin:1rem 0 2rem; }
+.season-grid > .card { padding:1.15rem; }
+.season-grid h3,.season-grid p { margin:.35rem 0; }
+.season-grid p,.season-steps p { color:var(--muted); }
+.season-grid a:hover { border-color:var(--cyan); }
+.season-art { display:grid; place-items:center; min-height:250px; border-radius:18px; background:radial-gradient(ellipse,#7423ab65,transparent 70%); }
+.season-art img { width:min(44%,230px); image-rendering:pixelated; filter:drop-shadow(0 12px 30px #ae3dff55); }
+.season-steps li { padding:0 0 1rem .5rem; }
+.season-jumps { display:flex; gap:1rem; flex-wrap:wrap; margin:1.5rem 0; }
+.season-jumps a { color:var(--cyan); text-decoration:underline; }
+@media(max-width:760px){.season-art{display:none}}
