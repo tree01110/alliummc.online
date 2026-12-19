@@ -86,3 +86,8 @@
 .market-stats small { color:var(--muted); font-size:.7rem; line-height:1.2; display:block; }
 @media(max-width:760px) { .shops-heading { grid-template-columns:1fr; gap:14px; } }
 @media(max-width:380px) { .market-stats > div { padding:8px 6px; } }
+
+.shop-owner, .shop-card-owner { align-items: center; gap: 4px; }
+.shop-owner { display: inline-flex; }
+.shop-card-owner { display: flex; }
+.shop-owner-face { flex: 0 0 16px; width: 16px; height: 16px; border-radius: 2px; image-rendering: pixelated; }
