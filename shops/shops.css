@@ -53,3 +53,8 @@
 .market-head p, #market-status { color: var(--muted); font-size: .85rem; }
 .market-head select { background: var(--panel2); color: var(--text); border: 1px solid var(--line); padding: 7px; border-radius: 7px; color-scheme: dark; }
 #market-chart svg { width: 100%; max-height: 210px; display: block; overflow: visible; }
+
+.market-prices { display: grid; grid-template-columns: repeat(auto-fit,minmax(165px,1fr)); gap: 8px; margin-top: 12px; }
+.market-price-card { border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); padding: 8px 10px; }
+.market-price-title { display: flex; align-items: center; gap: 5px; font-size: .85rem; }
+.market-price-title + .market-price-title { margin-top: 3px; }

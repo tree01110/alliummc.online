@@ -7,8 +7,8 @@
   <title>Shops | Allium Season 14</title>
   <link rel="icon" href="/assets/allium-flower.png">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/shops/shops.css?v=market1">
-  <script src="/shops/shops.js?v=market1" defer></script>
+  <link rel="stylesheet" href="/shops/shops.css?v=avg1">
+  <script src="/shops/shops.js?v=avg1" defer></script>
   <script src="/shops/market.js?v=1" defer></script>
 </head>
 <body>
@@ -25,6 +25,7 @@
     <div class="market-head"><div><h2 id="market-title">Market trends</h2><p>Listed stock by day · Last 14 days</p></div>
       <label>Item <select id="market-item"><option value="firework_rocket_flight_3">Firework Rockets (Flight 3)</option><option value="mending">Mending Books</option><option value="iron_ingot">Iron Ingots</option></select></label>
     </div>
+    <div id="market-prices" class="market-prices" aria-label="Current average asking prices"></div>
     <p id="market-status" role="status">Loading market history…</p>
     <div id="market-chart"></div>
   </section>

@@ -214,6 +214,37 @@ function render() {
   }
 }
 
+function renderMarketPrices() {
+  const panel = document.querySelector('#market-prices');
+  if (!panel) return;
+  panel.replaceChildren();
+  const items = [
+    ['firework_rocket_flight_3', 'Flight 3 Rockets', 64, 'firework_rocket'],
+    ['mending', 'Mending Books', 1, 'enchanted_book'],
+    ['iron_ingot', 'Iron Ingots', 64, 'iron_ingot']
+  ];
+  const formatPrice = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 3 });
+  for (const [key, label, quantity, material] of items) {
+    const card = append(panel, 'div', undefined, 'market-price-card');
+    const title = append(card, 'div', undefined, 'market-price-title');
+    addPriceIcon(title, material, '');
+    append(title, 'strong', label);
+    const offers = listings.filter(row => row.itemId.replace(/^minecraft:/, '') === material
+      && (key === 'iron_ingot' || row.marketKey === key)
+      && row.stock !== null && row.stock >= row.saleQuantity);
+    if (!offers.length) {
+      append(card, 'small', available ? 'No in-stock offers' : 'Price unavailable', 'shop-meta');
+      continue;
+    }
+    const average = offers.reduce((sum, row) => sum + row.diamonds / row.saleQuantity, 0) / offers.length * quantity;
+    const price = append(card, 'div', undefined, 'market-price-title');
+    append(price, 'strong', formatPrice.format(average));
+    addPriceIcon(price, 'diamond', 'diamonds');
+    append(price, 'span', quantity === 1 ? '/ book' : '/ 64 items');
+    append(card, 'small', `${preview ? 'Sample average' : 'Average asking price'} · ${offers.length} ${offers.length === 1 ? 'offer' : 'offers'}`, 'shop-meta');
+  }
+}
+
 async function loadStock() {
   try {
     const live = await getListings(stockUrl);
@@ -226,6 +257,7 @@ async function loadStock() {
     available = false;
   }
   render();
+  renderMarketPrices();
   updateSuggestions();
 }
 

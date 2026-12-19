@@ -2,7 +2,7 @@
   "listings": [
     {
       "itemId": "firework_rocket",
-      "item": "Firework Rockets",
+      "item": "Firework Rockets (Flight 3)",
       "shop": "Example 1",
       "saleQuantity": 32,
       "diamonds": 1,
@@ -13,7 +13,8 @@
         "x": 120,
         "y": 64,
         "z": -210
-      }
+      },
+      "marketKey": "firework_rocket_flight_3"
     },
     {
       "itemId": "glass",
@@ -51,14 +52,15 @@
       "shop": "Example 4",
       "saleQuantity": 1,
       "diamonds": 3,
-      "stock": 0,
+      "stock": 12,
       "owner": "ExamplePlayer4",
       "location": {
         "dimension": "Overworld",
         "x": 216,
         "y": 67,
         "z": -150
-      }
+      },
+      "marketKey": "mending"
     },
     {
       "itemId": "redstone",
@@ -73,6 +75,21 @@
         "x": 248,
         "y": 68,
         "z": -130
+      }
+    },
+    {
+      "itemId": "iron_ingot",
+      "item": "Iron Ingots",
+      "shop": "Example 3",
+      "saleQuantity": 64,
+      "diamonds": 2,
+      "stock": 320,
+      "owner": "ExamplePlayer3",
+      "location": {
+        "dimension": "Overworld",
+        "x": 184,
+        "y": 66,
+        "z": -170
       }
     }
   ]

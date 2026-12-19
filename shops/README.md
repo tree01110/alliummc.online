@@ -9,3 +9,5 @@ The page uses inventory renders from Owen1212055/mc-assets and falls back to the
 A listing may include location with integer x, y, and z and an optional public dimension label. Use the shop entrance coordinates.
 
 Publish daily snapshots at /shops/market-history.json as {"series":{"firework_rocket_flight_3":[{"date":"2026-12-19","stock":320}]}}. Dates use YYYY-MM-DD. Aggregate publicly listed stock by featured item once per day. Use firework_rocket_flight_3 only for rockets with flight duration 3, and iron_ingot only for iron ingots. Use the mending key for plain Mending books only and exclude multi-enchantment variants. Omit missing snapshots rather than treating them as zero. The example history is visibly labeled and only used when the feed returns 404.
+
+Current average asking prices use all listings with at least one full sale bundle in stock. Each offer is weighted equally and normalized to 64 rockets or ingots, or one book. Send marketKey firework_rocket_flight_3 or mending on exact matching variants. Iron uses the material ID directly.
