@@ -1,10 +1,15 @@
 {
-  "updatedAt": "2026-12-12T23:26:20Z",
+  "updatedAt": "2026-12-19T13:37:13Z",
   "players": [
     {
       "name": "jinguyhy",
       "firstSeen": "2026-12-08T20:20:24Z",
       "uuid": "ff0247c3-d4d1-4933-8d03-12163cd441a9"
+    },
+    {
+      "name": "Rxvalne",
+      "firstSeen": "2026-12-19T13:37:13Z",
+      "uuid": "bf2c41df-5558-4fd1-ba70-aa8f6b54e7ff"
     },
     {
       "name": "watermelonmarcus",
