@@ -136,15 +136,11 @@ function addRow(row, badge) {
   append(stock, 'small', preview ? 'Example stock' : stockAge(row.checkedAt), 'shop-meta');
 
   const shop = append(tr, 'td', row.shop);
-  const location = row.location;
-  if (location && [location.x, location.y, location.z].every(Number.isSafeInteger)) {
-    const dimension = typeof location.dimension === 'string' ? location.dimension + ' · ' : '';
-    append(shop, 'small', `${dimension}X ${location.x}  Y ${location.y}  Z ${location.z}`, 'shop-meta');
-  }
-  const map = httpsUrl(row.mapUrl);
+  const map = httpsUrl(row.mapUrl) ?? (preview ? '/map/' : null);
   if (map) {
     const link = append(shop, 'a', 'View on map', 'shop-meta shop-map');
     link.href = map;
+    if (preview && !row.mapUrl) link.title = 'Example listing · Opens the Allium map';
   }
   const owner = append(tr, 'td');
   append(owner, 'span', row.owner || '—', 'shop-owner');
