@@ -60,6 +60,19 @@ function validListing(row) {
     && (row.stock === null || (Number.isSafeInteger(row.stock) && row.stock >= 0));
 }
 
+function ownerFace(parent, name) {
+  if (typeof name !== 'string' || !/^[A-Za-z0-9_]{1,16}$/.test(name)) return;
+  const face = document.createElement('img');
+  face.className = 'shop-owner-face';
+  face.alt = '';
+  face.width = 16;
+  face.height = 16;
+  face.loading = 'lazy';
+  face.addEventListener('error', () => face.remove(), { once: true });
+  face.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(name) + '/32';
+  parent.append(face);
+}
+
 function append(parent, tag, text, className) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -188,7 +201,9 @@ function addRow(row, badge) {
     addChestLocations(details, row);
   }
   const owner = append(tr, 'td');
-  append(owner, 'span', row.owner || '—', 'shop-owner');
+  const ownerBadge = append(owner, 'span', null, 'shop-owner');
+  ownerFace(ownerBadge, row.owner);
+  ownerBadge.append(row.owner || '—');
   addPrice(append(tr, 'td'), row, badge);
 }
 
@@ -234,7 +249,9 @@ function addCard(row, badge) {
 
   const footer = append(content, 'div', undefined, 'shop-card-footer');
   append(footer, 'strong', row.shop);
-  append(footer, 'span', row.owner ? 'Owned by ' + row.owner : 'Owner unavailable', 'shop-meta');
+  const ownerLine = append(footer, 'span', null, 'shop-meta shop-card-owner');
+  ownerFace(ownerLine, row.owner);
+  append(ownerLine, 'span', row.owner ? 'Owned by ' + row.owner : 'Owner unavailable');
   const map = httpsUrl(row.mapUrl) ?? (preview ? '/map/' : null);
   if (map) {
     const link = append(footer, 'a', 'View on map', 'shop-meta shop-map');
