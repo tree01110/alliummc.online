@@ -21,7 +21,14 @@
   <h1 class="gradient-text">SHOPS</h1>
   <p class="shops-intro">Find what you need, then visit the shop in-game to pay and pick it up.</p>
   <div class="shop-tools">
-    <label>Find an item, shop, or owner <input id="shop-search" type="search" placeholder="Search items, shops, or owners…"></label>
+    <div class="shop-search">
+      <label for="shop-search">Find an item, shop, or owner</label>
+      <div class="shop-search-field">
+        <span id="shop-search-icon" aria-hidden="true"></span>
+        <input id="shop-search" type="search" placeholder="Search items, shops, or owners…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="shop-suggestions">
+      </div>
+      <ul id="shop-suggestions" class="shop-suggestions" role="listbox" aria-label="Matching items" hidden></ul>
+    </div>
     <label>Sort by <select id="shop-sort">
       <option value="item">Item name</option>
       <option value="shop">Shop name</option>

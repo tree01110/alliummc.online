@@ -8,6 +8,11 @@ const stockOnly = document.querySelector('#stock-only');
 const status = document.querySelector('#shop-status');
 const body = document.querySelector('#shop-rows');
 const number = new Intl.NumberFormat('en-US');
+const suggestions = document.querySelector('#shop-suggestions');
+const searchIcon = document.querySelector('#shop-search-icon');
+let matches = [];
+let activeSuggestion = -1;
+let selectedItem = null;
 let listings = [];
 let direction = 1;
 const sortHeaders = document.querySelectorAll('[data-sort]');
@@ -105,12 +110,69 @@ function addRow(row) {
   append(stock, 'small', preview ? 'Example stock' : stockAge(row.checkedAt), 'shop-meta');
 }
 
+function closeSuggestions() {
+  suggestions.hidden = true;
+  search.setAttribute('aria-expanded', 'false');
+  search.removeAttribute('aria-activedescendant');
+  activeSuggestion = -1;
+}
+
+function setActiveSuggestion(index) {
+  activeSuggestion = index;
+  for (const [i, option] of Array.from(suggestions.children).entries()) {
+    option.setAttribute('aria-selected', String(i === index));
+  }
+  const option = suggestions.children[index];
+  search.setAttribute('aria-activedescendant', option.id);
+  option.scrollIntoView({ block: 'nearest' });
+}
+
+function chooseItem(item) {
+  selectedItem = item;
+  search.value = item.item;
+  searchIcon.replaceChildren();
+  addPriceIcon(searchIcon, item.itemId, '');
+  searchIcon.parentElement.classList.add('has-item');
+  closeSuggestions();
+  render();
+}
+
+function updateSuggestions() {
+  closeSuggestions();
+  suggestions.replaceChildren();
+  const query = search.value.trim().toLocaleLowerCase();
+  if (!query || selectedItem || document.activeElement !== search) return;
+  const unique = new Map();
+  for (const row of listings) {
+    const name = row.item.toLocaleLowerCase();
+    if (name.includes(query)) unique.set(row.itemId + ':' + name, row);
+  }
+  matches = Array.from(unique.values()).sort((a, b) =>
+    Number(b.item.toLocaleLowerCase().startsWith(query)) - Number(a.item.toLocaleLowerCase().startsWith(query))
+    || a.item.localeCompare(b.item)).slice(0, 8);
+  for (const [index, item] of matches.entries()) {
+    const option = append(suggestions, 'li', undefined, 'shop-suggestion');
+    option.id = 'shop-suggestion-' + index;
+    option.role = 'option';
+    option.setAttribute('aria-selected', 'false');
+    addPriceIcon(option, item.itemId, '');
+    append(option, 'span', item.item);
+    option.addEventListener('pointerdown', event => event.preventDefault());
+    option.addEventListener('click', () => chooseItem(item));
+  }
+  if (matches.length) {
+    suggestions.hidden = false;
+    search.setAttribute('aria-expanded', 'true');
+  }
+}
+
 function render() {
   body.replaceChildren();
   const query = search.value.trim().toLocaleLowerCase();
   const visible = listings.filter(row => {
     const matches = `${row.item} ${row.shop} ${row.owner ?? ''}`.toLocaleLowerCase().includes(query);
-    return matches && (!stockOnly.checked || (row.stock !== null && row.stock >= row.saleQuantity));
+    const exactItem = !selectedItem || (row.itemId === selectedItem.itemId && row.item === selectedItem.item);
+    return matches && exactItem && (!stockOnly.checked || (row.stock !== null && row.stock >= row.saleQuantity));
   });
   const key = sort.value;
   visible.sort((a, b) => {
@@ -157,9 +219,34 @@ async function loadStock() {
     available = false;
   }
   render();
+  updateSuggestions();
 }
 
-search.addEventListener('input', render);
+search.addEventListener('input', () => {
+  selectedItem = null;
+  searchIcon.replaceChildren();
+  searchIcon.parentElement.classList.remove('has-item');
+  render();
+  updateSuggestions();
+});
+search.addEventListener('focus', updateSuggestions);
+search.addEventListener('blur', closeSuggestions);
+search.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !suggestions.hidden) {
+    event.preventDefault();
+    closeSuggestions();
+  } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    if (suggestions.hidden) updateSuggestions();
+    if (suggestions.hidden) return;
+    event.preventDefault();
+    const step = event.key === 'ArrowDown' ? 1 : -1;
+    const next = activeSuggestion < 0 && step < 0 ? matches.length - 1 : activeSuggestion + step;
+    setActiveSuggestion((next + matches.length) % matches.length);
+  } else if (event.key === 'Enter' && !suggestions.hidden && activeSuggestion >= 0) {
+    event.preventDefault();
+    chooseItem(matches[activeSuggestion]);
+  }
+});
 sort.addEventListener('change', () => {
   direction = sort.value === 'stock' ? -1 : 1;
   render();

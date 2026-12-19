@@ -4,7 +4,14 @@
 .shops-intro { margin: 12px 0 30px; }
 .shop-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; }
 .shop-tools label { display: grid; gap: 7px; color: var(--muted); font-size: .85rem; }
-.shop-tools label:first-child { flex: 1 1 270px; }
+.shop-search { position: relative; flex: 1 1 270px; }
+.shop-search-field { position: relative; margin-top: 7px; }
+.shop-search-field input { width: 100%; }
+.shop-search-field.has-item input { padding-left: 39px; }
+#shop-search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); display: flex; pointer-events: none; }
+.shop-suggestions { position: absolute; z-index: 10; top: calc(100% + 5px); inset-inline: 0; margin: 0; padding: 4px; list-style: none; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); box-shadow: 0 12px 24px #0008; max-height: 260px; overflow: auto; }
+.shop-suggestion { display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 5px; cursor: pointer; }
+.shop-suggestion:hover, .shop-suggestion[aria-selected="true"] { background: var(--panel2); color: var(--cyan); }
 .shop-tools input[type="search"], .shop-tools select {
   color: var(--text); background: var(--panel); border: 1px solid var(--line);
   border-radius: 8px; padding: 11px 13px; font: inherit; color-scheme: dark;
