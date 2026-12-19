@@ -1,85 +1,73 @@
 (() => {
-  const grid = document.getElementById('rosterGrid');
-  const count = document.getElementById('rosterCount');
-  const empty = document.getElementById('rosterEmpty');
-  const rosterUrl = 'https://raw.githubusercontent.com/tree01110/alliummc.online/main/players.json?v=' + Math.floor(Date.now() / 300000);
+  const body = document.querySelector('#rosterTable tbody');
+  if (!body) return;
+  const status = document.getElementById('rosterCount');
+  const filter = document.getElementById('rosterSearch');
+  const sort = document.getElementById('rosterSort');
+  const directory = document.getElementById('townList');
+  const number = new Intl.NumberFormat();
+  const text = (element, value) => { element.textContent = value; return element; };
 
-  function escapeHtml(value) {
-    return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
-  function formatDate(value) {
-    if (!value) return '';
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return '';
-    return new Intl.DateTimeFormat(undefined, {year:'numeric',month:'short',day:'numeric'}).format(date);
-  }
-  function showEmpty(message) {
-    count.textContent = '';
-    grid.replaceChildren();
-    empty.hidden = false;
-    empty.textContent = message;
+  function duration(minutes) {
+    const days = Math.floor(minutes / 1440);
+    const hours = Math.floor(minutes / 60) % 24;
+    return days ? days + 'd ' + hours + 'h' : hours ? hours + 'h ' + minutes % 60 + 'm' : minutes + 'm';
   }
 
-  fetch(rosterUrl, {cache:'no-store'})
-    .then(response => {
-      if (!response.ok) throw new Error('Roster request failed');
-      return response.json();
-    })
-    .then(data => {
-      const players = Array.isArray(data.players) ? data.players.filter(p => p && p.name) : [];
-      players.sort((a,b) => a.name.localeCompare(b.name, undefined, {sensitivity:'base'}));
-      if (!players.length) {
-        showEmpty('No players have been recorded yet. The roster will fill in as the tracker sees people online.');
-        return;
-      }
-      count.textContent = players.length.toLocaleString() + (players.length === 1 ? ' PLAYER TRACKED' : ' PLAYERS TRACKED');
-      empty.hidden = true;
-      grid.innerHTML = players.map(player => {
-        const name = String(player.name);
-        const identity = player.uuid || name;
-        const head = 'https://api.mcskin.me/head/' + encodeURIComponent(identity) + '?size=64';
-        const firstSeen = formatDate(player.firstSeen);
-        const aliases = Array.isArray(player.previousNames) ? player.previousNames.filter(Boolean) : [];
-        return '<span class="roster-player" tabindex="0" aria-label="' + escapeHtml(name) + '">' +
-          '<img src="' + escapeHtml(head) + '" alt="" loading="lazy" onerror="this.src=\'/assets/allium-flower.png\'">' +
-          '<span class="roster-player-tooltip" role="tooltip"><b>' + escapeHtml(name) + '</b>' +
-          (firstSeen ? '<small>First tracked: ' + escapeHtml(firstSeen) + '</small>' : '') +
-          (player.uuid ? '<small>UUID: ' + escapeHtml(player.uuid) + '</small>' : '') +
-          (aliases.length ? '<small>Also known as: ' + escapeHtml(aliases.join(', ')) + '</small>' : '') +
-          '</span></span>';
-      }).join('');
-    })
-    .catch(() => showEmpty('The player roster could not be loaded right now. Please try again later.'));
-})();
-
-(async () => {
-  const section = document.getElementById('townDirectory');
-  const list = document.getElementById('townList');
-  if (!section || !list) return;
-  try {
-    const response = await fetch('/shops/stock.json', { cache: 'no-store' });
-    if (!response.ok) return;
-    const data = await response.json();
-    if (!Array.isArray(data.towns)) return;
-    for (const town of data.towns) {
-      const entry = document.createElement('li');
-      const name = document.createElement('strong');
-      name.textContent = town.name;
-      const colors = Array.isArray(town.colors) ? town.colors : [];
-      if (colors.length === 1 && /^#[0-9a-f]{6}$/i.test(colors[0])) name.style.color = colors[0];
-      if (colors.length === 2 && colors.every(color => /^#[0-9a-f]{6}$/i.test(color))) {
-        name.style.backgroundImage = 'linear-gradient(90deg, ' + colors.join(', ') + ')';
-        name.style.backgroundClip = 'text';
-        name.style.color = 'transparent';
-      }
-      const members = document.createElement('p');
-      members.textContent = town.members.map(member => member.name).join(', ');
-      entry.append(name, members);
-      list.append(entry);
+  fetch('/shops/stock.json', { cache: 'no-store' }).then(response => {
+    if (!response.ok) throw new Error('Roster unavailable');
+    return response.json();
+  }).then(data => {
+    if (!Array.isArray(data.players)) {
+      status.textContent = 'Waiting for the Minecraft server to publish its player roster.';
+      return;
     }
-    if (list.childElementCount === 0) list.textContent = 'No towns have been created yet.';
-    section.hidden = false;
-  } catch {
-    // Keep the existing player roster available if town data is unavailable.
-  }
+    const towns = new Map();
+    for (const town of Array.isArray(data.towns) ? data.towns : []) {
+      if (!Array.isArray(town.members) || town.members.length < 3) continue;
+      towns.set(town.name, town);
+      const card = document.createElement('li');
+      const heading = text(document.createElement('strong'), town.name);
+      const colors = Array.isArray(town.colors) ? town.colors.filter(color => /^#[0-9a-f]{6}$/i.test(color)) : [];
+      if (colors.length === 1) heading.style.color = colors[0];
+      if (colors.length === 2) {
+        heading.style.backgroundImage = 'linear-gradient(90deg, ' + colors.join(', ') + ')';
+        heading.style.backgroundClip = 'text';
+        heading.style.color = 'transparent';
+      }
+      card.append(heading, text(document.createElement('span'), number.format(town.members.length) + ' members'),
+        text(document.createElement('p'), town.members.map(member => member.name).join(', ')));
+      directory.append(card);
+    }
+    if (!towns.size) directory.append(text(document.createElement('li'), 'No public towns yet.'));
+
+    function render() {
+      const query = filter.value.trim().toLowerCase();
+      const field = sort.value;
+      const rows = data.players.filter(player => player.name.toLowerCase().includes(query)
+        || (towns.has(player.town) && player.town.toLowerCase().includes(query)));
+      rows.sort((a, b) => (field === 'name' ? 0 : b[field] - a[field]) || a.name.localeCompare(b.name));
+      body.replaceChildren(...rows.map(player => {
+        const row = document.createElement('tr');
+        const identity = document.createElement('th');
+        identity.scope = 'row';
+        const head = document.createElement('img');
+        head.alt = '';
+        head.width = head.height = 24;
+        head.loading = 'lazy';
+        head.src = 'https://api.mcskin.me/head/' + encodeURIComponent(player.uuid) + '?size=32';
+        head.addEventListener('error', () => head.remove(), { once: true });
+        identity.append(head, player.name);
+        row.append(identity, text(document.createElement('td'), towns.has(player.town) ? player.town : '—'),
+          text(document.createElement('td'), duration(player.playMinutes)),
+          text(document.createElement('td'), number.format(player.mobKills)),
+          text(document.createElement('td'), number.format(player.deaths)));
+        return row;
+      }));
+      status.textContent = number.format(rows.length) + ' of ' + number.format(data.players.length) + ' players';
+    }
+    filter.addEventListener('input', render);
+    sort.addEventListener('change', render);
+    render();
+  }).catch(() => { status.textContent = 'The server roster is temporarily unavailable.'; });
 })();
