@@ -43,3 +43,13 @@
 .shop-table thead button:hover, .sort-arrow { color: var(--cyan); }
 .shop-owner { display: inline-block; padding: 2px 7px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font-size: .8rem; }
 .shop-table .shop-meta { margin-top: 1px; }
+
+.shop-table tr > :nth-child(2) { white-space: nowrap; }
+.shop-table tr > :nth-child(3), .shop-table tr > :nth-child(4) { text-align: left; }
+.shop-stock { display: inline-flex; gap: 5px; align-items: center; }
+.market-trends { margin: 0 0 24px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.market-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.market-head h2, .market-head p { margin: 0; }
+.market-head p, #market-status { color: var(--muted); font-size: .85rem; }
+.market-head select { background: var(--panel2); color: var(--text); border: 1px solid var(--line); padding: 7px; border-radius: 7px; color-scheme: dark; }
+#market-chart svg { width: 100%; max-height: 210px; display: block; overflow: visible; }

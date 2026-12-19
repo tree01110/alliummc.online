@@ -7,8 +7,9 @@
   <title>Shops | Allium Season 14</title>
   <link rel="icon" href="/assets/allium-flower.png">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/shops/shops.css">
-  <script src="/shops/shops.js" defer></script>
+  <link rel="stylesheet" href="/shops/shops.css?v=market1">
+  <script src="/shops/shops.js?v=market1" defer></script>
+  <script src="/shops/market.js?v=1" defer></script>
 </head>
 <body>
 <nav class="site-nav"><div class="wrap nav-inner">
@@ -20,6 +21,13 @@
   <p class="eyebrow">SEASON 14 MARKET</p>
   <h1 class="gradient-text">SHOPS</h1>
   <p class="shops-intro">Find what you need, then visit the shop in-game to pay and pick it up.</p>
+  <section class="market-trends" aria-labelledby="market-title">
+    <div class="market-head"><div><h2 id="market-title">Market trends</h2><p>Listed stock by day · Last 14 days</p></div>
+      <label>Item <select id="market-item"><option value="firework_rocket">Firework Rockets</option><option value="mending">Mending Books</option><option value="shulker_shell">Shulker Shells</option><option value="golden_carrot">Golden Carrots</option><option value="glass">Glass</option><option value="iron_ingot">Iron Ingots</option></select></label>
+    </div>
+    <p id="market-status" role="status">Loading market history…</p>
+    <div id="market-chart"></div>
+  </section>
   <div class="shop-tools">
     <div class="shop-search">
       <label for="shop-search">Find an item, shop, or owner</label>
@@ -41,7 +49,7 @@
   <p id="shop-status" class="shop-status" role="status">Checking shop stock…</p>
   <div class="shop-table-wrap" tabindex="0" role="region" aria-label="Shop listings">
     <table class="shop-table">
-      <thead><tr><th scope="col"><button type="button" data-sort="item">Item<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="shop">Shop<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="owner">Owner<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="price">Price<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="stock">Total stock<span aria-hidden="true" class="sort-arrow"></span></button></th></tr></thead>
+      <thead><tr><th scope="col"><button type="button" data-sort="item">Item<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="stock">Total stock<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="shop">Shop<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="owner">Owner<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="price">Price<span aria-hidden="true" class="sort-arrow"></span></button></th></tr></thead>
       <tbody id="shop-rows"></tbody>
     </table>
   </div>

@@ -88,7 +88,20 @@ function addRow(row) {
   image.src = icons + row.itemId.replace(/^minecraft:/, '').toUpperCase() + '.png';
   append(item, 'span', row.item);
 
+  const stock = append(tr, 'td');
+  const count = append(stock, 'span', undefined, 'shop-stock');
+  addPriceIcon(count, row.itemId, '');
+  append(count, 'strong', row.stock === null ? 'Unknown' : number.format(row.stock));
+  const bundles = row.stock === null ? null : Math.floor(row.stock / row.saleQuantity);
+  if (bundles === 0) append(stock, 'small', row.stock === 0 ? 'Sold out' : 'Below sale qty', 'shop-meta shop-empty');
+  append(stock, 'small', preview ? 'Example stock' : stockAge(row.checkedAt), 'shop-meta');
+
   const shop = append(tr, 'td', row.shop);
+  const location = row.location;
+  if (location && [location.x, location.y, location.z].every(Number.isSafeInteger)) {
+    const dimension = typeof location.dimension === 'string' ? location.dimension + ' · ' : '';
+    append(shop, 'small', `${dimension}X ${location.x}  Y ${location.y}  Z ${location.z}`, 'shop-meta');
+  }
   const map = httpsUrl(row.mapUrl);
   if (map) {
     const link = append(shop, 'a', 'View on map', 'shop-meta shop-map');
@@ -102,12 +115,6 @@ function addRow(row) {
   append(price, 'span', '/', 'shop-price-divider');
   append(price, 'strong', number.format(row.saleQuantity));
   addPriceIcon(price, row.itemId, row.item);
-
-  const stock = append(tr, 'td');
-  append(stock, 'strong', row.stock === null ? 'Unknown' : number.format(row.stock));
-  const bundles = row.stock === null ? null : Math.floor(row.stock / row.saleQuantity);
-  if (bundles === 0) append(stock, 'small', row.stock === 0 ? 'Sold out' : 'Below sale qty', 'shop-meta shop-empty');
-  append(stock, 'small', preview ? 'Example stock' : stockAge(row.checkedAt), 'shop-meta');
 }
 
 function closeSuggestions() {
