@@ -244,8 +244,11 @@ function render() {
     ? `${preview ? 'Preview · Sample listings · ' : ''}${visible.length} of ${listings.length} listings`
     : 'Shop stock is temporarily unavailable.';
   if (visible.length) {
-    const badges = priceBadges();
-    visible.forEach(row => addRow(row, badges.get(row)));
+    const legacyBadges = listings.some(row => !Object.hasOwn(row, 'priceBadge')) ? priceBadges() : null;
+    for (const row of visible) {
+      const badge = Object.hasOwn(row, 'priceBadge') ? row.priceBadge : legacyBadges?.get(row);
+      addRow(row, badge === 'overpriced' || badge === 'underpriced' ? badge : null);
+    }
   } else {
     const message = append(append(body, 'tr'), 'td',
       !available ? 'Could not load shop listings.' : listings.length ? 'No listings match your filters.' : 'No shops have listed items yet.',
