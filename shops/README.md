@@ -10,3 +10,5 @@ A listing may include location with integer x, y, and z and an optional public d
 
 
 Price badges compare normalized asking prices against the median of each other owner's cheapest in-stock offer for the same item. A badge appears at a 20% difference. Send a stable variantKey for listings with distinguishing metadata. Books and rockets require variantKey or an exact marketKey for comparisons.
+
+Market stats read the optional season totals `sales: { itemsSold, topSeller: { name, itemsSold } }` from the live snapshot. Top seller means the owner who sold the most individual items this season. Only publish totals from a sales record. Stock differences do not prove a sale. Active shops are counted from offers with at least one purchase in stock. `shopId` can identify shops independently of their owner and name.

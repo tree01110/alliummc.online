@@ -41,7 +41,7 @@ const sortHeaders = document.querySelectorAll('[data-sort]');
 let preview = false;
 let available = false;
 
-async function getListings(url) {
+async function getStock(url) {
   const response = await fetch(url, { cache: 'no-store' });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error('Stock feed unavailable');
@@ -49,7 +49,7 @@ async function getListings(url) {
   if (!Array.isArray(data.listings) || !data.listings.every(validListing)) {
     throw new Error('Invalid stock feed');
   }
-  return data.listings;
+  return data;
 }
 
 function validListing(row) {
@@ -346,17 +346,42 @@ function render() {
   }
 }
 
+function showMarketStats(data) {
+  const sales = available && !preview ? data?.sales : null;
+  const total = Number.isSafeInteger(sales?.itemsSold) && sales.itemsSold >= 0 ? sales.itemsSold : null;
+  const top = sales?.topSeller;
+  const hasLeader = total !== null && typeof top?.name === 'string' && top.name.trim() &&
+    Number.isSafeInteger(top.itemsSold) && top.itemsSold > 0 && top.itemsSold <= total;
+  const active = new Set();
+  if (available && !preview) {
+    for (const row of listings) {
+      if (row.stock === null || row.stock < row.saleQuantity) continue;
+      active.add(row.shopId || JSON.stringify([row.owner ?? '', row.shop]));
+    }
+  }
+  const byId = id => document.getElementById(id);
+  byId('market-top-seller').textContent = hasLeader ? top.name : '—';
+  byId('market-top-note').textContent = hasLeader ? number.format(top.itemsSold) + ' items sold'
+    : total === null ? 'Sales tracking pending' : total === 0 ? 'No sales yet' : 'No seller data';
+  byId('market-items-sold').textContent = total === null ? '—' : number.format(total);
+  byId('market-sold-note').textContent = total === null ? 'Sales tracking pending' : 'This season';
+  byId('market-active').textContent = available && !preview ? number.format(active.size) : '—';
+}
+
 async function loadStock() {
+  let data = null;
   try {
-    const live = await getListings(stockUrl);
+    const live = await getStock(stockUrl);
     preview = live === null;
-    listings = live ?? await getListings(previewUrl) ?? [];
+    data = live ?? await getStock(previewUrl);
+    listings = data?.listings ?? [];
     available = true;
   } catch {
     preview = false;
     listings = [];
     available = false;
   }
+  showMarketStats(data);
   render();
   updateSuggestions();
 }

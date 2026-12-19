@@ -77,3 +77,13 @@
 .shop-card-footer strong { font-size:.8rem; }
 .shop-grid-empty { grid-column:1/-1; text-align:center; padding:26px; background:var(--panel); border:1px solid var(--line); border-radius:12px; color:var(--muted); }
 @media(max-width:460px) { .shop-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .shop-card-art { min-height:110px; } .shop-card-icon { width:55px;height:55px; } }
+
+.shops-heading { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:center; margin-bottom:24px; }
+.shops-heading .shops-intro { margin-bottom:0; }
+.market-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0; }
+.market-stats > div { min-width:0; padding:11px 12px; background:var(--panel); border:1px solid var(--line); border-radius:10px; }
+.market-stats dt { color:var(--muted); font-size:.72rem; font-weight:750; }
+.market-stats dd { margin:5px 0 3px; color:var(--text); font-size:1.1rem; font-weight:850; overflow-wrap:anywhere; }
+.market-stats small { color:var(--muted); font-size:.7rem; line-height:1.2; display:block; }
+@media(max-width:760px) { .shops-heading { grid-template-columns:1fr; gap:14px; } }
+@media(max-width:380px) { .market-stats > div { padding:8px 6px; } }
