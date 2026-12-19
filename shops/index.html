@@ -7,8 +7,8 @@
   <title>Shops | Allium Season 14</title>
   <link rel="icon" href="/assets/allium-flower.png">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/shops/shops.css?v=table1">
-  <script src="/shops/shops.js?v=server-badges1" defer></script>
+  <link rel="stylesheet" href="/shops/shops.css?v=grid1">
+  <script src="/shops/shops.js?v=grid1" defer></script>
 </head>
 <body>
 <nav class="site-nav"><div class="wrap nav-inner">
@@ -38,8 +38,15 @@
     </select></label>
     <label class="stock-filter"><input id="stock-only" type="checkbox"> In stock only</label>
   </div>
-  <p id="shop-status" class="shop-status" role="status">Checking shop stock…</p>
-  <div class="shop-table-wrap" tabindex="0" role="region" aria-label="Shop listings">
+  <div class="shop-results-bar">
+    <p id="shop-status" class="shop-status" role="status">Checking shop stock…</p>
+    <div class="shop-view-toggle" role="group" aria-label="Listing view">
+      <button type="button" data-view="grid" aria-pressed="true" aria-controls="shop-grid"><span aria-hidden="true">▦</span> Grid</button>
+      <button type="button" data-view="list" aria-pressed="false" aria-controls="shop-list"><span aria-hidden="true">☰</span> List</button>
+    </div>
+  </div>
+  <section id="shop-grid" class="shop-grid" aria-label="Shop listings"></section>
+  <div id="shop-list" class="shop-table-wrap" hidden tabindex="0" role="region" aria-label="Shop listings">
     <table class="shop-table">
       <thead><tr><th scope="col"><button type="button" data-sort="item">Item<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="stock">Total stock<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="shop">Shop<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="owner">Owner<span aria-hidden="true" class="sort-arrow"></span></button></th><th scope="col"><button type="button" data-sort="price">Price<span aria-hidden="true" class="sort-arrow"></span></button></th></tr></thead>
       <tbody id="shop-rows"></tbody>

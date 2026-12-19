@@ -6,6 +6,28 @@ const search = document.querySelector('#shop-search');
 const sort = document.querySelector('#shop-sort');
 const stockOnly = document.querySelector('#stock-only');
 const status = document.querySelector('#shop-status');
+const grid = document.querySelector('#shop-grid');
+const list = document.querySelector('#shop-list');
+const viewButtons = document.querySelectorAll('[data-view]');
+let view = 'grid';
+try {
+  if (localStorage.getItem('allium-shops-view') === 'list') view = 'list';
+} catch { /* The view still works when browser storage is unavailable. */ }
+
+function selectView(next) {
+  view = next;
+  grid.hidden = view !== 'grid';
+  list.hidden = view !== 'list';
+  for (const button of viewButtons) button.setAttribute('aria-pressed', String(button.dataset.view === view));
+}
+for (const button of viewButtons) {
+  button.addEventListener('click', () => {
+    selectView(button.dataset.view);
+    try { localStorage.setItem('allium-shops-view', view); } catch {}
+    render();
+  });
+}
+selectView(view);
 const body = document.querySelector('#shop-rows');
 const number = new Intl.NumberFormat('en-US');
 const suggestions = document.querySelector('#shop-suggestions');
@@ -144,7 +166,11 @@ function addRow(row, badge) {
   }
   const owner = append(tr, 'td');
   append(owner, 'span', row.owner || '—', 'shop-owner');
-  const price = append(append(tr, 'td'), 'span', undefined, 'shop-price');
+  addPrice(append(tr, 'td'), row, badge);
+}
+
+function addPrice(parent, row, badge) {
+  const price = append(parent, 'span', undefined, 'shop-price');
   append(price, 'strong', number.format(row.diamonds));
   addPriceIcon(price, 'diamond', 'diamonds');
   append(price, 'span', '/', 'shop-price-divider');
@@ -153,6 +179,43 @@ function addRow(row, badge) {
   if (badge) {
     const label = append(price.parentElement, 'small', badge.toUpperCase(), 'shop-price-badge ' + badge);
     label.title = 'At least 20% different from the median price per item among other sellers with stock';
+  }
+}
+
+function addCard(row, badge) {
+  const card = append(grid, 'article', undefined, 'shop-card');
+  const art = append(card, 'div', undefined, 'shop-card-art');
+  const image = append(art, 'img', undefined, 'shop-card-icon');
+  image.alt = '';
+  image.loading = 'lazy';
+  image.addEventListener('error', () => { image.src = fallbackIcon; }, { once: true });
+  image.src = icons + row.itemId.replace(/^minecraft:/, '').toUpperCase() + '.png';
+
+  const available = row.stock !== null && row.stock >= row.saleQuantity;
+  const availability = row.stock === null ? 'Stock unknown' : row.stock === 0 ? 'Sold out'
+    : !available ? 'Below sale qty' : number.format(row.stock) + ' in stock';
+  const stock = append(art, 'span', availability, 'shop-stock-pill ' + (available ? 'in-stock' : 'limited-stock'));
+  stock.title = preview ? 'Example stock' : stockAge(row.checkedAt);
+
+  const content = append(card, 'div', undefined, 'shop-card-content');
+  append(content, 'h2', row.item);
+  const price = append(content, 'div', undefined, 'shop-card-price');
+  addPrice(price, row, badge);
+
+  const details = append(content, 'details', undefined, 'shop-card-details');
+  append(details, 'summary', 'Stock details');
+  append(details, 'p', 'Total stock: ' + (row.stock === null ? 'Unknown' : number.format(row.stock)));
+  append(details, 'p', 'Items per purchase: ' + number.format(row.saleQuantity));
+  append(details, 'p', preview ? 'Example stock' : stockAge(row.checkedAt));
+
+  const footer = append(content, 'div', undefined, 'shop-card-footer');
+  append(footer, 'strong', row.shop);
+  append(footer, 'span', row.owner ? 'Owned by ' + row.owner : 'Owner unavailable', 'shop-meta');
+  const map = httpsUrl(row.mapUrl) ?? (preview ? '/map/' : null);
+  if (map) {
+    const link = append(footer, 'a', 'View on map', 'shop-meta shop-map');
+    link.href = map;
+    if (preview && !row.mapUrl) link.title = 'Example listing · Opens the Allium map';
   }
 }
 
@@ -214,6 +277,7 @@ function updateSuggestions() {
 
 function render() {
   body.replaceChildren();
+  grid.replaceChildren();
   const query = search.value.trim().toLocaleLowerCase();
   const visible = listings.filter(row => {
     const matches = `${row.item} ${row.shop} ${row.owner ?? ''}`.toLocaleLowerCase().includes(query);
@@ -247,13 +311,14 @@ function render() {
     const legacyBadges = listings.some(row => !Object.hasOwn(row, 'priceBadge')) ? priceBadges() : null;
     for (const row of visible) {
       const badge = Object.hasOwn(row, 'priceBadge') ? row.priceBadge : legacyBadges?.get(row);
-      addRow(row, badge === 'overpriced' || badge === 'underpriced' ? badge : null);
+      const show = view === 'grid' ? addCard : addRow;
+      show(row, badge === 'overpriced' || badge === 'underpriced' ? badge : null);
     }
   } else {
-    const message = append(append(body, 'tr'), 'td',
-      !available ? 'Could not load shop listings.' : listings.length ? 'No listings match your filters.' : 'No shops have listed items yet.',
-      'shop-message');
-    message.colSpan = 5;
+    const message = !available ? 'Could not load shop listings.' : listings.length
+      ? 'No listings match your filters.' : 'No shops have listed items yet.';
+    if (view === 'grid') append(grid, 'p', message, 'shop-grid-empty');
+    else append(append(body, 'tr'), 'td', message, 'shop-message').colSpan = 5;
   }
 }
 
