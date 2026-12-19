@@ -1,0 +1,44 @@
+{
+  "listings": [
+    {
+      "itemId": "firework_rocket",
+      "item": "Firework Rockets",
+      "shop": "Railway Supply Co.",
+      "saleQuantity": 32,
+      "diamonds": 1,
+      "stock": 448
+    },
+    {
+      "itemId": "glass",
+      "item": "Glass",
+      "shop": "The Glassworks",
+      "saleQuantity": 64,
+      "diamonds": 2,
+      "stock": 192
+    },
+    {
+      "itemId": "sea_lantern",
+      "item": "Sea Lanterns",
+      "shop": "Harbor Lights",
+      "saleQuantity": 16,
+      "diamonds": 1,
+      "stock": 96
+    },
+    {
+      "itemId": "enchanted_book",
+      "item": "Mending Book",
+      "shop": "The Scriptorium",
+      "saleQuantity": 1,
+      "diamonds": 3,
+      "stock": 0
+    },
+    {
+      "itemId": "redstone",
+      "item": "Redstone Dust",
+      "shop": "Redstone Works",
+      "saleQuantity": 64,
+      "diamonds": 1,
+      "stock": 512
+    }
+  ]
+}
