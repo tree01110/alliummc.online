@@ -8,6 +8,5 @@ The page uses inventory renders from Owen1212055/mc-assets and falls back to the
 
 A listing may include location with integer x, y, and z and an optional public dimension label. Use the shop entrance coordinates.
 
-Publish daily snapshots at /shops/market-history.json as {"series":{"firework_rocket_flight_3":[{"date":"2026-12-19","stock":320}]}}. Dates use YYYY-MM-DD. Aggregate publicly listed stock by featured item once per day. Use firework_rocket_flight_3 only for rockets with flight duration 3, and iron_ingot only for iron ingots. Use the mending key for plain Mending books only and exclude multi-enchantment variants. Omit missing snapshots rather than treating them as zero. The example history is visibly labeled and only used when the feed returns 404.
 
 Price badges compare normalized asking prices against the median of each other owner's cheapest in-stock offer for the same item. A badge appears at a 20% difference. Send a stable variantKey for listings with distinguishing metadata. Books and rockets require variantKey or an exact marketKey for comparisons.
