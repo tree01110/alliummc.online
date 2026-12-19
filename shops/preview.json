@@ -91,6 +91,22 @@
         "y": 66,
         "z": -170
       }
+    },
+    {
+      "itemId": "firework_rocket",
+      "item": "Firework Rockets (Flight 3)",
+      "shop": "Example 2",
+      "saleQuantity": 32,
+      "diamonds": 2,
+      "stock": 128,
+      "owner": "ExamplePlayer2",
+      "location": {
+        "dimension": "Overworld",
+        "x": 152,
+        "y": 65,
+        "z": -190
+      },
+      "marketKey": "firework_rocket_flight_3"
     }
   ]
 }

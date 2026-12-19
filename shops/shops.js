@@ -76,7 +76,46 @@ function addPriceIcon(parent, itemId, label) {
   image.src = icons + itemId.replace(/^minecraft:/, '').toUpperCase() + '.png';
 }
 
-function addRow(row) {
+function comparableItem(row) {
+  const material = row.itemId.replace(/^minecraft:/, '');
+  const variant = row.variantKey || row.marketKey;
+  if (!variant && ['enchanted_book', 'firework_rocket'].includes(material)) return null;
+  return JSON.stringify([material, variant ?? row.item]);
+}
+
+function seller(row) {
+  return typeof row.owner === 'string' ? row.owner.trim().toLowerCase() || null : null;
+}
+
+function priceBadges() {
+  const groups = new Map();
+  for (const row of listings) {
+    const key = comparableItem(row);
+    const owner = seller(row);
+    if (!key || !owner || row.stock === null || row.stock < row.saleQuantity) continue;
+    if (!groups.has(key)) groups.set(key, new Map());
+    const offers = groups.get(key);
+    const unit = row.diamonds / row.saleQuantity;
+    offers.set(owner, Math.min(offers.get(owner) ?? Infinity, unit));
+  }
+  const badges = new Map();
+  for (const row of listings) {
+    const owner = seller(row);
+    const offers = groups.get(comparableItem(row));
+    if (!owner || !offers || row.stock === null || row.stock < row.saleQuantity) continue;
+    const peers = Array.from(offers).filter(([name]) => name !== owner)
+      .map(([, unit]) => unit).sort((a, b) => a - b);
+    if (!peers.length) continue;
+    const middle = Math.floor(peers.length / 2);
+    const benchmark = peers.length % 2 ? peers[middle] : (peers[middle - 1] + peers[middle]) / 2;
+    const unit = row.diamonds / row.saleQuantity;
+    if (unit >= benchmark * 1.2) badges.set(row, 'overpriced');
+    else if (unit <= benchmark * 0.8) badges.set(row, 'underpriced');
+  }
+  return badges;
+}
+
+function addRow(row, badge) {
   const tr = append(body, 'tr');
   const heading = append(tr, 'th');
   heading.scope = 'row';
@@ -115,6 +154,10 @@ function addRow(row) {
   append(price, 'span', '/', 'shop-price-divider');
   append(price, 'strong', number.format(row.saleQuantity));
   addPriceIcon(price, row.itemId, row.item);
+  if (badge) {
+    const label = append(price.parentElement, 'small', badge.toUpperCase(), 'shop-price-badge ' + badge);
+    label.title = 'At least 20% different from the median price per item among other sellers with stock';
+  }
 }
 
 function closeSuggestions() {
@@ -205,43 +248,13 @@ function render() {
     ? `${preview ? 'Preview · Sample listings · ' : ''}${visible.length} of ${listings.length} listings`
     : 'Shop stock is temporarily unavailable.';
   if (visible.length) {
-    visible.forEach(addRow);
+    const badges = priceBadges();
+    visible.forEach(row => addRow(row, badges.get(row)));
   } else {
     const message = append(append(body, 'tr'), 'td',
       !available ? 'Could not load shop listings.' : listings.length ? 'No listings match your filters.' : 'No shops have listed items yet.',
       'shop-message');
     message.colSpan = 5;
-  }
-}
-
-function renderMarketPrices() {
-  const panel = document.querySelector('#market-prices');
-  if (!panel) return;
-  panel.replaceChildren();
-  const items = [
-    ['firework_rocket_flight_3', 'Flight 3 Rockets', 64, 'firework_rocket'],
-    ['mending', 'Mending Books', 1, 'enchanted_book'],
-    ['iron_ingot', 'Iron Ingots', 64, 'iron_ingot']
-  ];
-  const formatPrice = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 3 });
-  for (const [key, label, quantity, material] of items) {
-    const card = append(panel, 'div', undefined, 'market-price-card');
-    const title = append(card, 'div', undefined, 'market-price-title');
-    addPriceIcon(title, material, '');
-    append(title, 'strong', label);
-    const offers = listings.filter(row => row.itemId.replace(/^minecraft:/, '') === material
-      && (key === 'iron_ingot' || row.marketKey === key)
-      && row.stock !== null && row.stock >= row.saleQuantity);
-    if (!offers.length) {
-      append(card, 'small', available ? 'No in-stock offers' : 'Price unavailable', 'shop-meta');
-      continue;
-    }
-    const average = offers.reduce((sum, row) => sum + row.diamonds / row.saleQuantity, 0) / offers.length * quantity;
-    const price = append(card, 'div', undefined, 'market-price-title');
-    append(price, 'strong', formatPrice.format(average));
-    addPriceIcon(price, 'diamond', 'diamonds');
-    append(price, 'span', quantity === 1 ? '/ book' : '/ 64 items');
-    append(card, 'small', `${preview ? 'Sample average' : 'Average asking price'} · ${offers.length} ${offers.length === 1 ? 'offer' : 'offers'}`, 'shop-meta');
   }
 }
 
@@ -257,7 +270,6 @@ async function loadStock() {
     available = false;
   }
   render();
-  renderMarketPrices();
   updateSuggestions();
 }
 
