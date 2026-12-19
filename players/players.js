@@ -65,6 +65,13 @@
       const entry = document.createElement('li');
       const name = document.createElement('strong');
       name.textContent = town.name;
+      const colors = Array.isArray(town.colors) ? town.colors : [];
+      if (colors.length === 1 && /^#[0-9a-f]{6}$/i.test(colors[0])) name.style.color = colors[0];
+      if (colors.length === 2 && colors.every(color => /^#[0-9a-f]{6}$/i.test(color))) {
+        name.style.backgroundImage = 'linear-gradient(90deg, ' + colors.join(', ') + ')';
+        name.style.backgroundClip = 'text';
+        name.style.color = 'transparent';
+      }
       const members = document.createElement('p');
       members.textContent = town.members.map(member => member.name).join(', ');
       entry.append(name, members);
