@@ -137,6 +137,24 @@ function priceBadges() {
   return badges;
 }
 
+function stockText(row) {
+  if (row.stock === null) return 'Unknown';
+  return (row.stockPartial ? '≥' : '') + number.format(row.stock);
+}
+
+function addChestLocations(details, row) {
+  if (!Array.isArray(row.stockLocations) || row.stockLocations.length < 2) return;
+  for (const [i, chest] of row.stockLocations.entries()) {
+    if (!chest) continue;
+    const line = append(details, 'div');
+    const url = httpsUrl(chest.mapUrl);
+    const title = 'Chest ' + (i + 1);
+    if (url) append(line, 'a', title, 'shop-map').href = url;
+    else append(line, 'span', title);
+    append(line, 'span', ' · ' + (chest.stock === null ? 'Stock unknown' : number.format(chest.stock) + ' items'));
+  }
+}
+
 function addRow(row, badge) {
   const tr = append(body, 'tr');
   const heading = append(tr, 'th');
@@ -152,9 +170,9 @@ function addRow(row, badge) {
   const stock = append(tr, 'td');
   const count = append(stock, 'span', undefined, 'shop-stock');
   addPriceIcon(count, row.itemId, '');
-  append(count, 'strong', row.stock === null ? 'Unknown' : number.format(row.stock));
+  append(count, 'strong', stockText(row));
   const bundles = row.stock === null ? null : Math.floor(row.stock / row.saleQuantity);
-  if (bundles === 0) append(stock, 'small', row.stock === 0 ? 'Sold out' : 'Below sale qty', 'shop-meta shop-empty');
+  if (bundles === 0 && !row.stockPartial) append(stock, 'small', row.stock === 0 ? 'Sold out' : 'Below sale qty', 'shop-meta shop-empty');
   append(stock, 'small', preview ? 'Example stock' : stockAge(row.checkedAt), 'shop-meta');
 
   const shop = append(tr, 'td', row.shop);
@@ -163,6 +181,11 @@ function addRow(row, badge) {
     const link = append(shop, 'a', 'View on map', 'shop-meta shop-map');
     link.href = map;
     if (preview && !row.mapUrl) link.title = 'Example listing · Opens the Allium map';
+  }
+  if (Array.isArray(row.stockLocations) && row.stockLocations.length > 1) {
+    const details = append(shop, 'details', undefined, 'shop-meta');
+    append(details, 'summary', row.stockLocations.length + ' stock chests');
+    addChestLocations(details, row);
   }
   const owner = append(tr, 'td');
   append(owner, 'span', row.owner || '—', 'shop-owner');
@@ -192,7 +215,7 @@ function addCard(row, badge) {
   image.src = icons + row.itemId.replace(/^minecraft:/, '').toUpperCase() + '.png';
 
   const available = row.stock !== null && row.stock >= row.saleQuantity;
-  const availability = row.stock === null ? 'Stock unknown' : row.stock === 0 ? 'Sold out'
+  const availability = row.stock === null ? 'Stock unknown' : row.stockPartial ? stockText(row) + ' checked' : row.stock === 0 ? 'Sold out'
     : !available ? 'Below sale qty' : number.format(row.stock) + ' in stock';
   const stock = append(art, 'span', availability, 'shop-stock-pill ' + (available ? 'in-stock' : 'limited-stock'));
   stock.title = preview ? 'Example stock' : stockAge(row.checkedAt);
@@ -204,9 +227,10 @@ function addCard(row, badge) {
 
   const details = append(content, 'details', undefined, 'shop-card-details');
   append(details, 'summary', 'Stock details');
-  append(details, 'p', 'Total stock: ' + (row.stock === null ? 'Unknown' : number.format(row.stock)));
+  append(details, 'p', 'Total stock: ' + stockText(row));
   append(details, 'p', 'Items per purchase: ' + number.format(row.saleQuantity));
   append(details, 'p', preview ? 'Example stock' : stockAge(row.checkedAt));
+  addChestLocations(details, row);
 
   const footer = append(content, 'div', undefined, 'shop-card-footer');
   append(footer, 'strong', row.shop);
