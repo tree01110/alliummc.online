@@ -69,6 +69,7 @@
 .shop-stock-pill.limited-stock { color:#ffacb5; }
 .shop-card-content { padding:6px 8px 8px; }
 .shop-card h2 { font:inherit; font-size:.84rem; font-weight:850; overflow-wrap:anywhere; margin:0 0 4px; }
+.shop-card :is(summary, small) { overflow-wrap: anywhere; }
 .shop-card-price { min-height:20px; flex-wrap:wrap; }
 .shop-card-details { margin:4px 0; color:var(--muted); font-size:.75rem; }
 .shop-card-details summary { cursor:pointer; }
@@ -85,6 +86,9 @@
 .market-stats dd { margin:5px 0 3px; color:var(--text); font-size:1.1rem; font-weight:850; overflow-wrap:anywhere; }
 .market-stats small { color:var(--muted); font-size:.7rem; line-height:1.2; display:block; }
 @media(max-width:760px) { .shops-heading { grid-template-columns:1fr; gap:14px; } }
+@media(max-width:420px) {
+  .market-stats { grid-template-columns: repeat(auto-fit,minmax(95px,1fr)); }
+}
 @media(max-width:380px) { .market-stats > div { padding:8px 6px; } }
 
 .shop-owner, .shop-card-owner { align-items: center; gap: 4px; }

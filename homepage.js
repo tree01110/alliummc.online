@@ -20,8 +20,12 @@
       <section class="home-side-section" aria-labelledby="discord-heading">
         <div class="home-side-heading">
           <span class="home-icon home-icon-violet"><img src="/assets/discord-icon.png" alt="" width="22" height="22"></span>
-          <div><h2 id="discord-heading">Allium Discord</h2><small id="discordOnline">Applications &amp; community</small></div>
+          <div><h2 id="discord-heading">Allium Discord</h2></div>
         </div>
+        <dl class="home-discord-counts" aria-label="Discord member counts">
+          <div><dt>Online</dt><dd id="discordOnline">—</dd></div>
+          <div><dt>Total members</dt><dd id="discordTotal">—</dd></div>
+        </dl>
         <a class="home-side-link" href="https://discord.gg/eySfvMJ">Join Discord <span aria-hidden="true">↗</span></a>
       </section>
     </aside>`;
@@ -40,6 +44,7 @@
   const serverDot = document.getElementById('serverDot');
   const serverVersion = document.getElementById('serverVersion');
   const discordOnline = document.getElementById('discordOnline');
+  const discordTotal = document.getElementById('discordTotal');
   const copyFeedback = document.getElementById('copyFeedback');
 
   async function getJson(url) {
@@ -118,7 +123,10 @@
     try {
       const invite = await getJson('https://discord.com/api/v10/invites/eySfvMJ?with_counts=true');
       if (typeof invite.approximate_presence_count === 'number') {
-        discordOnline.textContent = invite.approximate_presence_count.toLocaleString() + ' online on Discord';
+        discordOnline.textContent = invite.approximate_presence_count.toLocaleString();
+      }
+      if (typeof invite.approximate_member_count === 'number') {
+        discordTotal.textContent = invite.approximate_member_count.toLocaleString();
       }
     } catch {
       // The invite link stays usable without a presence count.
