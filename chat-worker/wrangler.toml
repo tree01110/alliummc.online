@@ -8,6 +8,10 @@ preview_urls = false
 pattern = "alliummc.online/api/chat"
 zone_name = "alliummc.online"
 
+[[routes]]
+pattern = "alliummc.online/api/chat/bridge"
+zone_name = "alliummc.online"
+
 [[durable_objects.bindings]]
 name = "CHAT"
 class_name = "AlliumChat"

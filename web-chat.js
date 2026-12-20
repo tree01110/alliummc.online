@@ -10,7 +10,7 @@
   let renderedIds = '';
 
   async function request(options) {
-    const response = await fetch('/api/chat', { cache: 'no-store', signal: AbortSignal.timeout(7000), ...options });
+    const response = await fetch('/api/chat', { cache: 'no-store', signal: AbortSignal.timeout(15000), ...options });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Chat unavailable.');
     if (!Array.isArray(result.messages)) throw new Error('Chat unavailable.');
@@ -27,7 +27,7 @@
     const rows = messages.map(message => {
       const row = document.createElement('li');
       const name = document.createElement('strong');
-      name.textContent = message.name + ' · Guest';
+      name.textContent = message.name + (message.source === 'minecraft' ? '' : ' · Web');
       row.append(name, document.createTextNode('  ' + message.text));
       return row;
     });
@@ -41,9 +41,12 @@
   }
 
   async function refresh() {
-    if (document.hidden || requestInProgress) return;
+    if (document.hidden || requestInProgress || send.disabled) return;
     requestInProgress = true;
-    try { render(await request()); }
+    try {
+      const messages = await request();
+      if (!send.disabled) render(messages);
+    }
     catch { /* Keep the last visible messages through transient failures. */ }
     finally { requestInProgress = false; }
   }
@@ -51,18 +54,19 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     send.disabled = true;
-    status.textContent = '';
+    status.textContent = 'Sending…';
     try {
       render(await request({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: nameField.value.trim(), text: textField.value.trim() }),
+        body: JSON.stringify({ name: nameField.value.trim() || 'Guest', text: textField.value.trim() }),
       }));
       textField.value = '';
       status.textContent = 'Message sent.';
       textField.focus();
     } catch (error) {
-      status.textContent = error instanceof SyntaxError ? 'Chat unavailable.' : error.message;
+      status.textContent = error.name === 'TimeoutError' ? 'Sending timed out. Check the chat before retrying.'
+        : error instanceof SyntaxError ? 'The chat server returned an unexpected response.' : error.message;
     } finally {
       send.disabled = false;
     }
