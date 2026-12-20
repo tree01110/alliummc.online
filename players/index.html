@@ -10,12 +10,22 @@
 .roster-controls label{display:grid;gap:.35rem;color:var(--muted);font-size:.85rem}
 .roster-controls label:first-child{flex:1 1 220px}
 .roster-controls input,.roster-controls select{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:.65rem .75rem;border-radius:8px;color-scheme:dark;font:inherit}
-.roster-scroll{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-#rosterTable{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
-#rosterTable th,#rosterTable td{text-align:left;padding:.65rem .85rem;border-bottom:1px solid var(--line)}
-#rosterTable thead{color:var(--muted);font-size:.85rem}
-#rosterTable img{vertical-align:middle;margin-right:.55rem;image-rendering:pixelated;border-radius:3px}
-#townDirectory{margin-top:2.5rem}
+#townDirectory{margin-top:1.75rem}
+#playersDirectory{margin-top:2.75rem}
+#townStatus{color:var(--muted)}
+#rosterGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,184px),1fr));gap:.65rem;padding:0;margin:0;list-style:none}
+.player-card{position:relative;min-width:0}
+.player-card-main{display:flex;align-items:center;gap:.65rem;width:100%;min-height:78px;text-align:left;padding:.7rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}
+.player-card-main:hover,.player-card-main:focus-visible,.player-card-main[aria-expanded="true"]{border-color:#9b75d3;background:var(--panel2,var(--panel))}
+.player-card-main img{flex:none;border-radius:5px;image-rendering:pixelated}
+.player-card-identity{display:grid;min-width:0;gap:.1rem}
+.player-card-name,.player-card-town{overflow-wrap:anywhere}
+.player-card-town,.player-card-time{color:var(--muted);font-size:.8rem}
+.player-card-stats{position:absolute;z-index:5;left:0;right:0;top:100%;display:none;grid-template-columns:1fr auto;gap:.35rem .8rem;margin:0;padding:.65rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:0 10px 20px #0008;font-size:.83rem}
+.player-card-stats dt{color:var(--muted)}
+.player-card-stats dd{margin:0;font-variant-numeric:tabular-nums}
+.player-card-main:focus-visible+.player-card-stats,.player-card-main[aria-expanded="true"]+.player-card-stats{display:grid}
+@media(hover:hover){.player-card:hover .player-card-stats{display:grid}}
 #townList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.75rem;padding:0;list-style:none}
 #townList li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
 #townList span,#townList p{color:var(--muted);font-size:.85rem}
@@ -33,17 +43,17 @@
 <div class="eyebrow">ALLIUM COMMUNITY</div>
 <h1><span class="gradient-text">PLAYERS</span></h1>
 <p class="roster-lead">See Season 14 player stats and find the towns people call home.</p>
+<section id="townDirectory"><h2>Season 14 towns</h2><p id="townStatus" role="status">Loading towns…</p><ul id="townList"></ul></section>
+<section id="playersDirectory"><h2>Players</h2>
 <div class="roster-controls">
   <label>Find a player or town<input id="rosterSearch" type="search" placeholder="Search names or towns"></label>
   <label>Sort by<select id="rosterSort"><option value="playMinutes">Most playtime</option><option value="name">Player name</option><option value="mobKills">Most mob kills</option><option value="deaths">Most deaths</option></select></label>
 </div>
 <p class="roster-count" id="rosterCount" role="status">Loading player stats…</p>
-<div class="roster-scroll"><table id="rosterTable" aria-label="Season 14 player stats">
-<thead><tr><th scope="col">Player</th><th scope="col">Town</th><th scope="col">Playtime</th><th scope="col">Mob kills</th><th scope="col">Deaths</th></tr></thead>
-<tbody></tbody></table></div>
-<section id="townDirectory"><h2>Season 14 towns</h2><ul id="townList"></ul></section>
+<ul id="rosterGrid" aria-label="Season 14 player roster"></ul>
+</section>
 </div></main>
 <footer><div class="wrap footer-inner"><span>ALLIUM SEASON 14</span><span>PLAY.ALLIUMMC.ONLINE</span></div></footer>
-<script src="/site.js?v=s14"></script><script src="/players/players.js?v=town-palette3"></script>
+<script src="/site.js?v=s14"></script><script src="/players/players.js?v=player-cards1"></script>
 </body>
 </html>
