@@ -4,3 +4,5 @@
 .github/**
 .gitignore
 wrangler.jsonc
+chat-worker
+chat-worker/**

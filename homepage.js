@@ -1,4 +1,38 @@
 (() => {
+  const main = document.querySelector('main');
+  if (!main) return;
+  const panel = document.createElement('template');
+  panel.innerHTML = `<aside class="home-sidebar" aria-label="Live server and Discord">
+      <section class="home-side-section" aria-labelledby="server-heading">
+        <div class="home-side-heading">
+          <span class="home-icon" aria-hidden="true">▤</span>
+          <div><h2 id="server-heading">Minecraft server</h2><span class="home-server-state" role="status"><i class="status-dot unknown" id="serverDot" aria-hidden="true"></i><span id="serverState">Checking…</span></span></div>
+        </div>
+        <small class="home-version" id="serverVersion">Minecraft Java Edition</small>
+        <div class="home-address"><code>play.alliummc.online</code><button type="button" data-copy-address aria-label="Copy server address">Copy</button></div>
+        <span id="copyFeedback" class="home-sr-only" role="status"></span>
+      </section>
+      <section class="home-side-section" aria-labelledby="online-heading">
+        <div class="home-online-title"><h2 id="online-heading">Online now</h2><span id="onlineCount" class="home-player-count" aria-live="polite">—</span></div>
+        <div id="playerHeads" class="home-player-list"><p>Checking player list…</p></div>
+        <a class="home-side-link" href="/players/">Players &amp; towns <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="home-side-section" aria-labelledby="discord-heading">
+        <div class="home-side-heading">
+          <span class="home-icon home-icon-violet"><img src="/assets/discord-icon.png" alt="" width="22" height="22"></span>
+          <div><h2 id="discord-heading">Allium Discord</h2><small id="discordOnline">Applications &amp; community</small></div>
+        </div>
+        <a class="home-side-link" href="https://discord.gg/eySfvMJ">Join Discord <span aria-hidden="true">↗</span></a>
+      </section>
+    </aside>`;
+  if (main.matches('[data-homepage]')) {
+    main.querySelector('.home-hero').after(panel.content);
+  } else {
+    const layout = document.createElement('div');
+    layout.className = 'wrap sitewide-panel-layout';
+    main.before(layout);
+    layout.append(main, panel.content);
+  }
   const serverAddress = 'play.alliummc.online';
   const heads = document.getElementById('playerHeads');
   const count = document.getElementById('onlineCount');
@@ -6,7 +40,6 @@
   const serverDot = document.getElementById('serverDot');
   const serverVersion = document.getElementById('serverVersion');
   const discordOnline = document.getElementById('discordOnline');
-  const copyButton = document.getElementById('homeCopyAddress');
   const copyFeedback = document.getElementById('copyFeedback');
 
   async function getJson(url) {
@@ -23,7 +56,7 @@
 
   function renderPlayers(players) {
     const online = Number(players?.online ?? 0);
-    const capacity = Number(players?.max ?? 0);
+    const capacity = 35;
     const sample = Array.isArray(players?.list) ? players.list : [];
     const uniquePlayers = new Map();
     for (const player of sample) {
@@ -31,7 +64,7 @@
       if (/^[A-Za-z0-9_]{1,16}$/.test(name ?? '')) uniquePlayers.set(name.toLowerCase(), player);
     }
     const shown = [...uniquePlayers.values()].slice(0, Math.min(online, 50));
-    count.textContent = capacity > 0 ? online + ' / ' + capacity : String(online);
+    count.textContent = online + ' / ' + capacity;
     heads.replaceChildren();
     if (online === 0) {
       playerNotice('Nobody is online right now.');
@@ -92,7 +125,8 @@
     }
   }
 
-  let copyTimer;
+  for (const copyButton of document.querySelectorAll('[data-copy-address]')) {
+    let copyTimer;
   copyButton.addEventListener('click', async () => {
     clearTimeout(copyTimer);
     try {
@@ -105,6 +139,7 @@
     }
     copyTimer = setTimeout(() => { copyButton.textContent = 'Copy'; }, 1600);
   });
+  }
 
   refreshMinecraft();
   loadDiscord();

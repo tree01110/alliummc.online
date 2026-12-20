@@ -33,39 +33,26 @@
       <img class="home-flower" src="/assets/allium-flower.png" alt="" width="148" height="148">
     </section>
 
-    <aside class="home-sidebar" aria-label="Live server and Discord">
-      <section class="home-side-section" aria-labelledby="server-heading">
-        <div class="home-side-heading">
-          <span class="home-icon" aria-hidden="true">▤</span>
-          <div><h2 id="server-heading">Minecraft server</h2><span class="home-server-state" role="status"><i class="status-dot unknown" id="serverDot" aria-hidden="true"></i><span id="serverState">Checking…</span></span></div>
-        </div>
-        <small class="home-version" id="serverVersion">Minecraft Java Edition</small>
-        <div class="home-address"><code>play.alliummc.online</code><button type="button" id="homeCopyAddress" aria-label="Copy server address">Copy</button></div>
-        <span id="copyFeedback" class="home-sr-only" role="status"></span>
-      </section>
-      <section class="home-side-section" aria-labelledby="online-heading">
-        <div class="home-online-title"><h2 id="online-heading">Online now</h2><span id="onlineCount" class="home-player-count" aria-live="polite">—</span></div>
-        <div id="playerHeads" class="home-player-list"><p>Checking player list…</p></div>
-        <a class="home-side-link" href="/players/">Players &amp; towns <span aria-hidden="true">↗</span></a>
-      </section>
-      <section class="home-side-section" aria-labelledby="discord-heading">
-        <div class="home-side-heading">
-          <span class="home-icon home-icon-violet"><img src="/assets/discord-icon.png" alt="" width="22" height="22"></span>
-          <div><h2 id="discord-heading">Allium Discord</h2><small id="discordOnline">Applications &amp; community</small></div>
-        </div>
-        <a class="home-side-link" href="https://discord.gg/eySfvMJ">Join Discord <span aria-hidden="true">↗</span></a>
-      </section>
-    </aside>
 
     <div class="home-content">
+      <section class="home-greylist home-chat" id="webChat" aria-labelledby="web-chat-title" hidden>
+        <h2 id="web-chat-title">Live chat</h2>
+        <p>Public website chat. Anyone can post as a guest.</p>
+        <ol id="webChatMessages" aria-label="Recent chat messages"></ol>
+        <form id="webChatForm">
+          <label>Guest name <input name="name" maxlength="20" required></label>
+          <label>Message <input name="text" maxlength="240" required></label>
+          <button type="submit" class="button">Send</button>
+        </form>
+        <p id="webChatStatus" role="status"></p>
+      </section>
       <section class="home-greylist" id="how-to-join" aria-labelledby="greylist-title">
         <h2 id="greylist-title">How the greylist works</h2>
         <ol class="home-steps">
-          <li><span class="home-icon" aria-hidden="true">⌁</span><div><h3>Visit the server</h3><p>Add <strong>play.alliummc.online</strong> in Minecraft Java Edition. You can join and look around while you wait for approval. No modpack required.</p></div></li>
-          <li><span class="home-icon home-icon-violet" aria-hidden="true">✎</span><div><h3>Apply on Discord</h3><p>Join the Discord and follow the greylist application instructions.</p></div></li>
+          <li><span class="home-icon" aria-hidden="true">⌁</span><div><h3>Visit the server</h3><p>Join Allium in Minecraft Java Edition. You can look around while you wait for approval.</p><div class="home-address home-step-address"><code>play.alliummc.online</code><button type="button" data-copy-address aria-label="Copy server address">Copy</button></div></div></li>
+          <li><span class="home-icon home-icon-violet" aria-hidden="true">✎</span><div><h3>Apply on Discord</h3><p>Join Discord and fill out a quick application. It takes 5–10 minutes and helps keep Allium a community people want to build in.</p><a class="button home-step-discord" href="https://discord.gg/eySfvMJ">Join Discord <span aria-hidden="true">↗</span></a></div></li>
           <li><span class="home-icon home-icon-green" aria-hidden="true">✓</span><div><h3>Start playing</h3><p>Once staff approve your application, you can build, break blocks, and interact as a member.</p></div></li>
         </ol>
-        <a class="button" href="https://discord.gg/eySfvMJ">Apply on Discord <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="home-explore" aria-labelledby="explore-title">
@@ -85,7 +72,7 @@
     </div>
   </main>
   <footer><div class="wrap footer-inner"><span>ALLIUM SEASON 14</span><span>PLAY.ALLIUMMC.ONLINE</span></div></footer>
-  <script src="/site.js?v=homepage-sidebar"></script>
-  <script src="/homepage.js" defer></script>
+  <script src="/site.js?v=sitewide-sidebar"></script>
+  <script src="/web-chat.js" defer></script>
 </body>
 </html>

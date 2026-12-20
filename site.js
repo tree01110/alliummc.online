@@ -10,39 +10,8 @@ function filterMods(){const input=document.getElementById('modSearch');if(!input
 async function loadMods(){const root=document.getElementById('modSections');if(!root||!window.ALLIUM_MODS)return;const total=window.ALLIUM_MODS.length;const tc=document.getElementById('totalModCount');if(tc)tc.textContent=`${total} MODS`;for(const key of ['content','client','dependencies','server']){const mods=window.ALLIUM_MODS.filter(x=>x.section===key);const sec=document.createElement('div');sec.className='mod-section';sec.id=key;sec.innerHTML=`<div class="mod-head"><div><h3>${sectionInfo[key][0]}</h3><p>${sectionInfo[key][1]}</p></div><span class="mod-count">${mods.length} MODS</span></div><div class="mod-grid"></div>`;root.appendChild(sec);const grid=sec.querySelector('.mod-grid');for(const mod of mods){const name=cleanFile(mod.file),a=document.createElement('a');a.className='mod-tile';a.dataset.id=mod.id||'';a.dataset.name=name;a.dataset.title=name;a.href=mod.id?`https://modrinth.com/project/${mod.id}`:`https://modrinth.com/mods?q=${encodeURIComponent(name)}`;a.target='_blank';a.rel='noopener';a.innerHTML=tileContents(name,null,mod.id?'Loading project information…':'Looking for the project page…');grid.appendChild(a)}}const ids=[...new Set(window.ALLIUM_MODS.map(x=>x.id).filter(Boolean))];for(let i=0;i<ids.length;i+=50){try{const r=await fetch('https://api.modrinth.com/v2/projects?ids='+encodeURIComponent(JSON.stringify(ids.slice(i,i+50))));if(!r.ok)continue;for(const p of await r.json()){document.querySelectorAll(`.mod-tile[data-id="${CSS.escape(p.id)}"]`).forEach(el=>{el.href='https://modrinth.com/mod/'+p.slug;el.dataset.title=p.title;el.innerHTML=tileContents(p.title,p.icon_url,p.description,'ON MODRINTH')})}}catch(e){console.warn('Modrinth metadata failed',e)}}const unmatched=[...document.querySelectorAll('.mod-tile[data-id=""]')];for(const el of unmatched)await searchModrinth(el,el.dataset.name);filterMods()}
 function setupModTools(){const input=document.getElementById('modSearch'),clear=document.getElementById('clearModSearch');if(input){input.addEventListener('input',filterMods);clear?.addEventListener('click',()=>{input.value='';filterMods();input.focus()});document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();input.focus()}if(e.key==='Escape'&&document.activeElement===input){input.value='';filterMods();input.blur()}})}}
 function setupNav(){const path=location.pathname;document.querySelectorAll('.nav-links a').forEach(a=>{const h=a.getAttribute('href');if((path==='/'&&h==='/')||(path.startsWith('/download')&&h.includes('download'))||(path.startsWith('/map')&&h.includes('map'))||(path.startsWith('/players')&&h.includes('players'))||(path.startsWith('/history')&&h.includes('history'))||(path!=='/'&&h!=='/'&&path.startsWith(h)))a.classList.add('active')});const nav=document.querySelector('.nav-inner');if(nav&&!nav.querySelector('.mobile-toggle')){const b=document.createElement('button');b.className='mobile-toggle';b.setAttribute('aria-label','Toggle navigation');b.textContent='☰';b.onclick=()=>nav.classList.toggle('mobile-open');nav.insertBefore(b,nav.querySelector('.nav-links'))}}
-async function loadLiveStats(){
-  const heads=document.getElementById('playerHeads'),state=document.getElementById('serverState'),dot=document.getElementById('serverDot'),ver=document.getElementById('serverVersion');
-  try{
-    const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),6000);
-    const r=await fetch('https://api.mcstatus.io/v2/status/java/play.alliummc.online',{cache:'no-store',signal:controller.signal});
-    clearTimeout(timer);
-    if(!r.ok)throw new Error('Minecraft status request failed');
-    const d=await r.json();
-    const online=Number(d.players?.online||0),max=Number(d.players?.max||20),list=Array.isArray(d.players?.list)?d.players.list:[];
-    if(state)state.textContent=d.online?'ONLINE':'OFFLINE';
-    if(dot)dot.className='status-dot '+(d.online?'online':'offline');
-    if(ver&&d.online&&d.version?.name_clean)ver.textContent=d.version.name_clean;
-    if(heads){
-      if(!d.online){heads.innerHTML='<strong>OFFLINE</strong>';}
-      else if(list.length){
-        const shown=list.slice(0,8);
-        heads.innerHTML=shown.map(p=>{const name=p.name_clean||p.name_raw||'Player',id=p.uuid||name;return `<span class="player-head-wrap" tabindex="0" aria-label="${esc(name)}"><img src="https://api.mcskin.me/head/${encodeURIComponent(id)}?size=28" alt="" loading="lazy"><span class="player-head-tooltip" role="tooltip">${esc(name)}</span></span>`}).join('')+`<span class="player-total">${online} / ${max}</span>`;
-      }else{
-        heads.innerHTML=`<strong class="player-count-only">${online} / ${max}</strong>`;
-        heads.title='The server is not exposing online player names.';
-      }
-    }
-  }catch(e){
-    if(state)state.textContent='UNKNOWN';
-    if(dot)dot.className='status-dot unknown';
-    if(heads){heads.innerHTML='<strong class="player-count-only">Unavailable</strong>';heads.title='Player count could not be loaded.'}
-  }
-  const dm=document.getElementById('discordMembers'),dol=document.getElementById('discordOnline');
-  try{const r=await fetch('https://discord.com/api/v10/invites/eySfvMJ?with_counts=true');const d=await r.json();const members=d.approximate_member_count??'—',online=d.approximate_presence_count??'—';if(dm)dm.textContent=Number(members).toLocaleString?.()||members;if(dol)dol.textContent=`${Number(online).toLocaleString?.()||online} online`;document.querySelectorAll('.nav-socials a[title="Discord"]').forEach(a=>a.title=`Discord · ${members} members · ${online} online`)}catch{if(dm)dm.textContent='Unavailable';if(dol)dol.textContent='Discord'}
-}
 function setupBackToTop(){const b=document.createElement('button');b.id='backToTop';b.className='back-to-top';b.textContent='↑ TOP';b.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(b);const f=()=>b.classList.toggle('visible',scrollY>900);addEventListener('scroll',f,{passive:true});f()}
-document.addEventListener('DOMContentLoaded',async()=>{setupNav();setupModTools();await loadMods();if(!document.querySelector("[data-homepage]"))loadLiveStats();setupBackToTop();document.querySelectorAll('code').forEach(c=>{if(c.textContent.trim()==='play.alliummc.online'){c.classList.add('click-copy');c.title='Click to copy';c.addEventListener('click',copyIP)}})});
+document.addEventListener('DOMContentLoaded',async()=>{setupNav();setupModTools();await loadMods();setupBackToTop();document.querySelectorAll('code').forEach(c=>{if(!c.closest('.home-address')&&c.textContent.trim()==='play.alliummc.online'){c.classList.add('click-copy');c.title='Click to copy';c.addEventListener('click',copyIP)}})});
 
 const HERO_SLIDES=['/assets/hero/season13-1.webp','/assets/hero/season13-2.webp','/assets/hero/season13-3.webp','/assets/hero/season13-4.webp','/assets/hero/season13-5.webp','/assets/hero/season13-6.webp'];
 function setupHeroSlideshow(){const img=document.getElementById('heroSlide'),link=document.querySelector('.hero-slideshow');if(!img)return;let i=0;setInterval(()=>{img.classList.add('fading');setTimeout(()=>{i=(i+1)%HERO_SLIDES.length;img.src=HERO_SLIDES[i];if(link)link.href=HERO_SLIDES[i];img.classList.remove('fading')},650)},5000)}
@@ -51,3 +20,16 @@ function setupArchiveCard(){const img=document.getElementById('archiveImage'),ca
 function setupHistoryLightbox(){const links=[...document.querySelectorAll('.history-lightbox-link')],lb=document.getElementById('historyLightbox');if(!links.length||!lb)return;const img=document.getElementById('lightboxImage'),cap=document.getElementById('lightboxCaption');let i=0;const show=n=>{i=(n+links.length)%links.length;img.src=links[i].href;cap.textContent=links[i].dataset.caption||'';lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};const close=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow=''};links.forEach((a,n)=>a.addEventListener('click',e=>{e.preventDefault();show(n)}));lb.querySelector('.lightbox-close').onclick=close;lb.querySelector('.lightbox-prev').onclick=()=>show(i-1);lb.querySelector('.lightbox-next').onclick=()=>show(i+1);lb.addEventListener('click',e=>{if(e.target===lb)close()});addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)})}
 function setupHistoryIndicator(){const sections=[...document.querySelectorAll('.era[id]')],links=[...document.querySelectorAll('.history-nav a')];if(!sections.length)return;const update=()=>{let cur=sections[0].id;for(const s of sections)if(s.getBoundingClientRect().top<180)cur=s.id;links.forEach(a=>a.classList.toggle('current',a.getAttribute('href')==='#'+cur))};addEventListener('scroll',update,{passive:true});update()}
 document.addEventListener('DOMContentLoaded',()=>{setupHeroSlideshow();updateAlliumAge();setupArchiveCard();setupHistoryLightbox();setupHistoryIndicator();const c=document.getElementById('copyText');if(c)c.addEventListener('click',()=>{c.textContent='COPIED ✓';c.classList.add('copied');setTimeout(()=>{c.textContent='COPY';c.classList.remove('copied')},1600)})});
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.querySelector('main')) return;
+  const style = document.createElement('link');
+  if (!document.querySelector('link[href="/homepage.css"]')) {
+    style.rel = 'stylesheet';
+    style.href = '/homepage.css';
+    document.head.append(style);
+  }
+  const panel = document.createElement('script');
+  panel.src = '/homepage.js?v=sitewide-sidebar';
+  document.head.append(panel);
+});
