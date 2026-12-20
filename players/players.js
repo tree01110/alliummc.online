@@ -30,7 +30,7 @@
       const heading = text(document.createElement('strong'), town.name);
       const colors = Array.isArray(town.colors) ? town.colors.filter(color => /^#[0-9a-f]{6}$/i.test(color)) : [];
       if (colors.length === 1) heading.style.color = colors[0];
-      if (colors.length === 2) {
+      if (colors.length === 2 || colors.length === 3) {
         heading.style.backgroundImage = 'linear-gradient(90deg, ' + colors.join(', ') + ')';
         heading.style.backgroundClip = 'text';
         heading.style.color = 'transparent';
