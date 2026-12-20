@@ -1,27 +1,91 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Allium | Season 14</title><meta name="description" content="A semi-vanilla Java survival server with player towns, shops, and community events."><meta name="theme-color" content="#0b0718">
-<link rel="icon" href="/assets/allium-flower.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/season14.css"></head>
-<body><nav class="site-nav"><div class="wrap nav-inner">
-<a class="brand" href="/"><img alt="Allium" src="/assets/allium-flower.png"/><span class="brand-allium">ALLIUM</span><b class="brand-season">SEASON 14</b></a>
-<div class="nav-links"><a href="/">HOME</a><a href="/plugins/">PLUGINS</a><a href="https://allium-bluemap.wilson-bnj.workers.dev/">MAP</a><a href="/players/">PLAYERS</a><a href="/shops/">SHOPS</a><a href="/history/">HISTORY</a></div>
-<div class="nav-socials"><a href="https://discord.gg/eySfvMJ" rel="noopener" target="_blank" title="Discord"><img alt="Discord" src="/assets/discord-icon.png"/></a><a href="https://www.instagram.com/allium.server/" rel="noopener" target="_blank" title="Instagram"><img alt="Instagram" src="/assets/instagram-icon.png"/></a><a href="https://alliummc.buycraft.net/" rel="noopener" target="_blank" title="Donate"><img alt="Donate" src="/assets/donate-icon.png"/></a></div>
-</div></nav><main><section class="hero"><div class="wrap hero-grid season-hero"><div>
-<div class="eyebrow">MINECRAFT JAVA SURVIVAL</div>
-<h1><span class="gradient-text hero-allium">ALLIUM</span><br><span class="hero-season">SEASON 14</span></h1>
-<p>Allium returns to semi-vanilla survival. Start a town, run a shop, build a railway, or head out on your own.</p>
-<div class="actions"><a class="button" href="#how-to-join">HOW TO JOIN</a><a class="button secondary" href="https://discord.gg/eySfvMJ" rel="noopener">JOIN DISCORD</a></div>
-<div class="server-status-bar">
-<div class="status-item server-state-item"><span class="stat-label">SERVER</span><strong class="server-state-line"><i class="status-dot unknown" id="serverDot"></i><span id="serverState">CHECKING</span></strong><small id="serverVersion">Minecraft Java Edition</small></div>
-<div class="status-item player-status"><span class="stat-label">PLAYERS</span><div class="player-heads" id="playerHeads">Checking…</div></div>
-<a class="status-item discord-status" href="https://discord.gg/eySfvMJ" rel="noopener" target="_blank"><span class="stat-label">DISCORD</span><div class="discord-main"><img alt="" src="/assets/discord-icon.png"/><div class="discord-numbers"><strong id="discordMembers">Checking…</strong><small id="discordOnline">members</small></div></div><span class="discord-join">JOIN</span></a>
-<div class="status-item age-status"><span class="stat-label">ALLIUM AGE</span><strong id="alliumAge">Calculating…</strong><small id="alliumAgeExtra">Est. June 6, 2019</small></div><div class="status-item address-status"><span class="stat-label">SERVER ADDRESS</span><code>play.alliummc.online</code><button class="copy-link" id="copyText" onclick="copyIP()">COPY</button></div>
-</div></div><div class="season-art"><img src="/assets/allium-flower.png" alt=""></div></div></section>
-<section class="wrap season-section"><h2 class="section-title">Season 14</h2><div class="season-grid">
-<a class="card" href="/shops/"><h3>Player shops</h3><p>Look up items and compare bundle prices. Visit the shop in-game to buy through the trust system.</p></a>
-<a class="card" href="/plugins/"><h3>Plugins &amp; crafting</h3><p>See what’s planned for the server and which recipes Allium changes.</p></a>
-</div></section><section class="wrap season-section" id="how-to-join"><h2 class="section-title">How to join</h2><p class="lead">Use Minecraft Java Edition. Season 14 doesn’t require a modpack.</p>
-<ol class="season-steps"><li><h2>Apply on Discord</h2><p>Join the Allium Discord and follow the greylist application instructions. Visitors can look around before approval. Members can build and interact.</p><a class="button" href="https://discord.gg/eySfvMJ" rel="noopener">JOIN DISCORD</a></li>
-<li><h2>Open Minecraft Java Edition</h2><p>Use the server version listed in Discord when you join.</p></li>
-<li><h2>Add Allium in Multiplayer</h2><p>Choose <strong>Multiplayer → Add Server</strong> and enter <code>play.alliummc.online</code>.</p></li></ol>
-</section><section class="archive-feature"><div class="wrap"><a class="archive-card" href="/history/" id="archiveCard"><div><div class="eyebrow">FROM THE ARCHIVES</div><h2>A random moment from Allium history</h2><p id="archiveCaption">Loading an archived screenshot…</p></div><img alt="Random screenshot from Allium history" id="archiveImage" loading="lazy"/></a></div></section></main><footer><div class="wrap footer-inner"><span>ALLIUM SEASON 14</span><span>PLAY.ALLIUMMC.ONLINE</span></div></footer><script src="/site.js?v=map-link-only"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Allium | Season 14</title>
+  <meta name="description" content="A semi-vanilla Java survival server with player towns, shops, and community events.">
+  <meta name="theme-color" content="#0b0718">
+  <link rel="icon" href="/assets/allium-flower.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/homepage.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><img alt="" src="/assets/allium-flower.png"><span class="brand-allium">ALLIUM</span><b class="brand-season">SEASON 14</b></a>
+      <div class="nav-links"><a href="/" aria-current="page">HOME</a><a href="/plugins/">PLUGINS</a><a href="https://allium-bluemap.wilson-bnj.workers.dev/">MAP</a><a href="/players/">PLAYERS</a><a href="/shops/">SHOPS</a><a href="/history/">HISTORY</a></div>
+      <div class="nav-socials">
+        <a href="https://discord.gg/eySfvMJ" rel="noopener" target="_blank" title="Discord"><img alt="Discord" src="/assets/discord-icon.png"></a>
+        <a href="https://www.instagram.com/allium.server/" rel="noopener" target="_blank" title="Instagram"><img alt="Instagram" src="/assets/instagram-icon.png"></a>
+        <a href="https://alliummc.buycraft.net/" rel="noopener" target="_blank" title="Donate"><img alt="Donate" src="/assets/donate-icon.png"></a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap home-layout" data-homepage>
+    <section class="home-hero" aria-labelledby="home-title">
+      <div>
+        <p class="eyebrow">MINECRAFT JAVA SURVIVAL</p>
+        <h1 id="home-title"><span class="gradient-text">ALLIUM</span><span class="home-season">Season 14</span></h1>
+        <p class="home-intro">Semi-vanilla survival with player-run towns and shops. Settle with friends, start a shop, or head out on your own.</p>
+      </div>
+      <img class="home-flower" src="/assets/allium-flower.png" alt="" width="148" height="148">
+    </section>
+
+    <aside class="home-sidebar" aria-label="Live server and Discord">
+      <section class="home-side-section" aria-labelledby="server-heading">
+        <div class="home-side-heading">
+          <span class="home-icon" aria-hidden="true">▤</span>
+          <div><h2 id="server-heading">Minecraft server</h2><span class="home-server-state" role="status"><i class="status-dot unknown" id="serverDot" aria-hidden="true"></i><span id="serverState">Checking…</span></span></div>
+        </div>
+        <small class="home-version" id="serverVersion">Minecraft Java Edition</small>
+        <div class="home-address"><code>play.alliummc.online</code><button type="button" id="homeCopyAddress" aria-label="Copy server address">Copy</button></div>
+        <span id="copyFeedback" class="home-sr-only" role="status"></span>
+      </section>
+      <section class="home-side-section" aria-labelledby="online-heading">
+        <div class="home-online-title"><h2 id="online-heading">Online now</h2><span id="onlineCount" class="home-player-count" aria-live="polite">—</span></div>
+        <div id="playerHeads" class="home-player-list"><p>Checking player list…</p></div>
+        <a class="home-side-link" href="/players/">Players &amp; towns <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="home-side-section" aria-labelledby="discord-heading">
+        <div class="home-side-heading">
+          <span class="home-icon home-icon-violet"><img src="/assets/discord-icon.png" alt="" width="22" height="22"></span>
+          <div><h2 id="discord-heading">Allium Discord</h2><small id="discordOnline">Applications &amp; community</small></div>
+        </div>
+        <a class="home-side-link" href="https://discord.gg/eySfvMJ">Join Discord <span aria-hidden="true">↗</span></a>
+      </section>
+    </aside>
+
+    <div class="home-content">
+      <section class="home-greylist" id="how-to-join" aria-labelledby="greylist-title">
+        <h2 id="greylist-title">How the greylist works</h2>
+        <ol class="home-steps">
+          <li><span class="home-icon" aria-hidden="true">⌁</span><div><h3>Visit the server</h3><p>Add <strong>play.alliummc.online</strong> in Minecraft Java Edition. You can join and look around while you wait for approval. No modpack required.</p></div></li>
+          <li><span class="home-icon home-icon-violet" aria-hidden="true">✎</span><div><h3>Apply on Discord</h3><p>Join the Discord and follow the greylist application instructions.</p></div></li>
+          <li><span class="home-icon home-icon-green" aria-hidden="true">✓</span><div><h3>Start playing</h3><p>Once staff approve your application, you can build, break blocks, and interact as a member.</p></div></li>
+        </ol>
+        <a class="button" href="https://discord.gg/eySfvMJ">Apply on Discord <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="home-explore" aria-labelledby="explore-title">
+        <h2 id="explore-title">Explore Allium</h2>
+        <div class="home-links">
+          <a class="card" href="/shops/"><span class="home-icon home-icon-gold" aria-hidden="true">◆</span><div><h3>Player shops</h3><p>Browse live stock and compare prices.</p></div><span class="home-link-arrow" aria-hidden="true">↗</span></a>
+          <a class="card" href="/players/"><span class="home-icon home-icon-violet" aria-hidden="true">⚑</span><div><h3>Players &amp; towns</h3><p>Meet the players and see who lives where.</p></div><span class="home-link-arrow" aria-hidden="true">↗</span></a>
+          <a class="card" href="https://allium-bluemap.wilson-bnj.workers.dev/"><span class="home-icon home-icon-green" aria-hidden="true">⌖</span><div><h3>BlueMap</h3><p>Explore the world from your browser.</p></div><span class="home-link-arrow" aria-hidden="true">↗</span></a>
+          <a class="card" href="/plugins/"><span class="home-icon" aria-hidden="true">⚒</span><div><h3>Plugins &amp; crafting</h3><p>See the plugins and recipe changes for Season 14.</p></div><span class="home-link-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <a class="card home-archive" href="/history/" id="archiveCard">
+        <div><span class="home-icon home-icon-violet" aria-hidden="true">◷</span><h2>Allium history</h2><p id="archiveCaption">Browse the server archive</p></div>
+        <img alt="Screenshot from the Allium archive" id="archiveImage" loading="lazy">
+      </a>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><span>ALLIUM SEASON 14</span><span>PLAY.ALLIUMMC.ONLINE</span></div></footer>
+  <script src="/site.js?v=homepage-sidebar"></script>
+  <script src="/homepage.js" defer></script>
+</body>
+</html>
