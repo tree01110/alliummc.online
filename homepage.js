@@ -125,6 +125,39 @@
     }
   }
 
+  async function loadWorldStats() {
+    const status = document.getElementById('liveWorldStatus');
+    if (!status) return;
+    try {
+      const stock = await getJson('/shops/stock.json');
+      if (!Array.isArray(stock.listings)) throw new Error('Invalid stock data');
+      const stockedShops = new Set();
+      for (const listing of stock.listings) {
+        if (Number.isSafeInteger(listing.stock) && Number.isSafeInteger(listing.saleQuantity)
+            && listing.saleQuantity > 0 && listing.stock >= listing.saleQuantity && listing.shop) {
+          stockedShops.add(listing.shopId || JSON.stringify([listing.owner ?? '', listing.shop]));
+        }
+      }
+      const playMinutes = Array.isArray(stock.players) && stock.players.every(player =>
+        Number.isSafeInteger(player.playMinutes) && player.playMinutes >= 0)
+        ? stock.players.reduce((sum, player) => sum + player.playMinutes, 0) : null;
+      const values = {
+        liveTownCount: Array.isArray(stock.towns) ? stock.towns.length : null,
+        livePlaytime: playMinutes === null ? null : Math.floor(playMinutes / 60),
+        liveShopCount: stockedShops.size,
+        liveItemsSold: Number.isSafeInteger(stock.sales?.itemsSold) && stock.sales.itemsSold >= 0
+          ? stock.sales.itemsSold : null,
+      };
+      for (const [id, value] of Object.entries(values)) {
+        if (value !== null) document.getElementById(id).textContent = value.toLocaleString();
+      }
+      status.textContent = '';
+      status.hidden = true;
+    } catch {
+      status.textContent = 'Server stats are temporarily unavailable.';
+    }
+  }
+
   for (const copyButton of document.querySelectorAll('[data-copy-address]')) {
     let copyTimer;
   copyButton.addEventListener('click', async () => {
@@ -143,6 +176,7 @@
 
   refreshMinecraft();
   loadDiscord();
+  loadWorldStats();
   setInterval(() => {
     if (!document.hidden) refreshMinecraft();
   }, 60000);

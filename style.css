@@ -1,9 +1,9 @@
 
 @font-face {
-  font-family: "Pixelify Sans";
-  src: url("/assets/fonts/pixelify-sans-latin.woff2") format("woff2");
+  font-family: "Minecraft Seven";
+  src: url("/assets/fonts/MinecraftSeven.woff") format("woff");
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400;
   font-display: swap;
 }
 
@@ -11,7 +11,7 @@
  --bg:#080616;--bg2:#0d0920;--panel:#100d24;--panel2:#17112f;
  --text:#f7f5ff;--muted:#b9b3cf;--cyan:#13cfff;--blue:#147cff;
  --purple:#8b31ff;--pink:#ed23ef;--line:#33275c;
- --pixel-font:"Pixelify Sans",ui-sans-serif,system-ui,sans-serif;
+ --pixel-font:"Minecraft Seven",ui-sans-serif,system-ui,sans-serif;
 }
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;color:var(--text);font-family:var(--pixel-font);background:

@@ -35,6 +35,16 @@
 
 
     <div class="home-content">
+      <section class="home-world" aria-labelledby="live-world-title">
+        <h2 id="live-world-title">Live from Allium</h2>
+        <dl class="home-world-stats" aria-label="Latest Season 14 stats">
+          <div><dt><a href="/players/">Public towns</a></dt><dd id="liveTownCount">—</dd></div>
+          <div><dt><a href="/players/">Hours played</a></dt><dd id="livePlaytime">—</dd></div>
+          <div><dt><a href="/shops/">Stocked shops</a></dt><dd id="liveShopCount">—</dd></div>
+          <div><dt><a href="/shops/">Items sold</a></dt><dd id="liveItemsSold">—</dd></div>
+        </dl>
+        <p id="liveWorldStatus" role="status">Loading server stats…</p>
+      </section>
       <section class="home-greylist" id="how-to-join" aria-labelledby="greylist-title">
         <h2 id="greylist-title">How the greylist works</h2>
         <ol class="home-steps">
@@ -61,6 +71,6 @@
     </div>
   </main>
   <footer><div class="wrap footer-inner"><span>ALLIUM SEASON 14</span><span>PLAY.ALLIUMMC.ONLINE</span></div></footer>
-  <script src="/site.js?v=sitewide-sidebar"></script>
+  <script src="/site.js?v=live-world"></script>
 </body>
 </html>

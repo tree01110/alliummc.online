@@ -30,6 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.append(style);
   }
   const panel = document.createElement('script');
-  panel.src = '/homepage.js?v=sitewide-sidebar';
+  panel.src = '/homepage.js?v=live-world';
   document.head.append(panel);
 });
