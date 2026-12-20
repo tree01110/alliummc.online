@@ -6,7 +6,7 @@
       <section class="home-side-section" aria-labelledby="server-heading">
         <div class="home-side-heading">
           <span class="home-icon" aria-hidden="true">▤</span>
-          <div><h2 id="server-heading">Minecraft server</h2><span class="home-server-state" role="status"><i class="status-dot unknown" id="serverDot" aria-hidden="true"></i><span id="serverState">Checking…</span></span></div>
+          <div><h2 id="server-heading">Allium Season 14</h2><span class="home-server-state" role="status"><i class="status-dot unknown" id="serverDot" aria-hidden="true"></i><span id="serverState">Checking…</span></span></div>
         </div>
         <small class="home-version" id="serverVersion">Minecraft Java Edition</small>
         <div class="home-address"><code>play.alliummc.online</code><button type="button" data-copy-address aria-label="Copy server address">Copy</button></div>
