@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 
 const root=new URL('../../',import.meta.url);
 const paths=new Set(['/claims/index.html','/claims/claims.css','/claims/claims.mjs','/claims/map.json',
-  '/claims/terrain.png','/assets/allium-flower.png','/style.css']);
+  '/claims/terrain.png','/claims/terrain-full.png','/assets/allium-flower.png','/style.css']);
 const mime={html:'text/html',css:'text/css',mjs:'text/javascript',json:'application/json',png:'image/png'};
 const server=http.createServer((request,response)=>{
   const path=new URL(request.url,'http://127.0.0.1').pathname;

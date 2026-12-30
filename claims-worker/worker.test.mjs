@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import worker,{Season14Claims} from './worker.mjs';
-import {rectangle,overlaps,MIN,MAX} from './rules.mjs';
+import {rectangle,overlaps,playerName,MIN,MAX} from './rules.mjs';
 
 test('reverse corners normalize and inclusive 15 × 15 is the maximum',()=>{
   assert.deepEqual(rectangle({x1:14,z1:14,x2:0,z2:0}),{x1:0,z1:0,x2:14,z2:14});
@@ -10,6 +10,15 @@ test('reverse corners normalize and inclusive 15 × 15 is the maximum',()=>{
   assert.equal(rectangle({x1:MIN-1,z1:0,x2:MAX,z2:0}),null);
   assert.equal(rectangle({x1:'0',z1:0,x2:0,z2:0}),null);
   assert.equal(overlaps({x1:0,z1:0,x2:2,z2:2},{x1:2,z1:2,x2:3,z2:3}),true);
+});
+
+test('only complete chunks within the block border are claimable',()=>{
+  assert.equal(MIN,-156);
+  assert.equal(MAX,155);
+  assert.ok(rectangle({x1:MIN,z1:MAX,x2:MIN,z2:MAX}));
+  assert.equal(rectangle({x1:MAX+1,z1:MAX,x2:MAX+1,z2:MAX}),null);
+  assert.equal(playerName(' Allium_123 '),'Allium_123');
+  assert.equal(playerName('Allium player'),null);
 });
 
 function fixture(){
@@ -20,7 +29,7 @@ function fixture(){
     stmt.run(...params);
   }}}});
   const request=(method,id,claim)=>target.fetch(new Request('https://local/mine',{
-    method,body:JSON.stringify({user:{id,label:'Player '+id},claim})}));
+    method,body:JSON.stringify({user:{id,label:'Discord name'},name:'Minecraft_'+id,claim})}));
   const list=()=>target.fetch(new Request('https://local/list')).then(response=>response.json());
   return {target,request,list};
 }

@@ -1,4 +1,4 @@
-import {rectangle} from './rules.mjs';
+import {playerName,rectangle} from './rules.mjs';
 
 const root='/api/season14-claims';
 const page='/claims/';
@@ -106,14 +106,20 @@ export default {
     const user=await session(request,env.SESSION_SECRET);
     if(!user) return json({error:'Sign in with Discord to save a reservation.'},401);
     let claim=null;
+    let name=null;
     if(request.method==='PUT') {
       const body=await request.text();
       if(body.length>1024) return json({error:'Invalid selection.'},400);
-      try {claim=rectangle(JSON.parse(body));} catch {}
+      try {
+        const input=JSON.parse(body);
+        claim=rectangle(input);
+        name=playerName(input?.playerName);
+      } catch {}
       if(!claim) return json({error:'Select an area inside the map up to 15 × 15 chunks.'},400);
+      if(!name) return json({error:'Enter a Minecraft Java username with 3–16 letters, digits, or underscores.'},400);
     }
     return storage.fetch('https://internal/mine',{method:request.method,
-      body:JSON.stringify({user,claim})});
+      body:JSON.stringify({user,claim,name})});
   }
 };
 
@@ -128,7 +134,7 @@ export class Season14Claims {
       return json(this.sql.exec('SELECT owner,label,x1,z1,x2,z2 FROM claims ORDER BY label').toArray());
     }
     if(path!=='/mine' || !['PUT','DELETE'].includes(request.method)) return json({error:'Not found.'},404);
-    const {user,claim}=await request.json();
+    const {user,claim,name}=await request.json();
     if(request.method==='DELETE') {
       this.sql.exec('DELETE FROM claims WHERE owner=?',user.id);
       return json({ok:true});
@@ -139,7 +145,7 @@ export class Season14Claims {
       user.id,x2,x1,z2,z1).toArray().length;
     if(collision) return json({error:'That selection overlaps another reservation.'},409);
     this.sql.exec('INSERT INTO claims VALUES (?,?,?,?,?,?) ON CONFLICT(owner) DO UPDATE SET label=excluded.label,x1=excluded.x1,z1=excluded.z1,x2=excluded.x2,z2=excluded.z2',
-      user.id,user.label,x1,z1,x2,z2);
+      user.id,name,x1,z1,x2,z2);
     return json({ok:true});
   }
 }

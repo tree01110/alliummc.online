@@ -1,8 +1,8 @@
 # Allium Season 14 land reservations
 
-The public page lives at /claims/. It renders from a small static PNG exported
-from a fresh Purpur 26.4.1 overworld. The renderer reads completed region chunks
-and stops if the requested area is incomplete.
+The public page lives at /claims/. It renders the full 5,000 × 5,000-block border
+from a static PNG sampled from the local Purpur 26.4.1 terrain generator.
+Only whole chunks inside the border are reservable.
 
 ## Local preview
 
@@ -14,10 +14,14 @@ reservation list. Use Node 22.13 or newer for the SQLite-based backend tests:
 node --test claims-worker/worker.test.mjs
 ```
 
-Regenerate the PNG and bounds metadata from a generated overworld:
+The overview sampler is scripts/claims/SurveyTerrain.java. It runs against
+the unpacked Purpur server and its runtime libraries, verifies the world seed,
+and samples the requested block bounds without loading all the chunks.
+
+For a detail raster from already generated chunks, use:
 
 ```sh
-node scripts/claims/render.mjs /path/to/world/dimensions/minecraft/overworld/region claims
+node scripts/claims/render.mjs /path/to/world/dimensions/minecraft/overworld/region claims -40 39
 ```
 
 ## Open the live reservation window
@@ -38,6 +42,6 @@ node scripts/claims/render.mjs /path/to/world/dimensions/minecraft/overworld/reg
 
 Only the signed-in role holder can create, replace or release their reservation.
 The SQL stores one rectangle per Discord account and rejects overlaps. The
-display publishes the owner's Discord nickname/name and coordinates, and it
-does not include their account ID. Website reservations require separate action
+display publishes the entered Minecraft Java username and coordinates, and it
+does not include their Discord account ID. Website reservations require separate action
 to turn them into any in-game claim.

@@ -7,8 +7,8 @@
   <title>Season 14 Land Claims | Allium</title>
   <link rel="icon" href="/assets/allium-flower.png">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="./claims.css">
-  <script type="module" src="./claims.mjs"></script>
+  <link rel="stylesheet" href="./claims.css?v=border-5000">
+  <script type="module" src="./claims.mjs?v=border-5000"></script>
 </head>
 <body class="claims-page">
   <header class="claims-header">
@@ -21,23 +21,27 @@
       <a class="claims-button claims-primary" id="sign-in" href="/api/season14-claims/login" hidden>Sign in with Discord</a>
       <form id="sign-out" method="post" action="/api/season14-claims/logout" hidden><button type="submit">Sign out</button></form>
     </div>
-    <p class="claims-lede">Pick two corners to reserve up to 15 × 15 chunks. This is a temporary planning map.</p>
+    <p class="claims-lede">Explore the 5,000 × 5,000-block world. Pick two corners to reserve up to 15 × 15 chunks.</p>
     <div class="claims-workspace">
       <section class="claims-map" aria-label="Season 14 map">
         <div class="claims-toolbar">
           <span><b>↑ North</b> <span id="map-position">Chunk coordinates</span></span>
-          <div><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset-map">Reset view</button></div>
+          <div><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset-map">Fit border</button></div>
         </div>
-        <canvas id="terrain" aria-label="Terrain and land claim preview. Use the chunk coordinate fields for keyboard selection."></canvas>
+        <canvas id="terrain" tabindex="0" aria-label="Terrain map. Use plus and minus to zoom, arrow keys to pan, and the chunk fields to select."></canvas>
         <div class="claims-legend">
           <span><i class="legend-reserved"></i> Reserved</span><span><i class="legend-mine"></i> Yours</span><span><i class="legend-selected"></i> Selection</span>
-          <span>Drag to pan · Scroll to zoom</span>
+          <span>Drag to pan · Pinch or scroll to zoom</span>
         </div>
       </section>
       <aside class="claims-controls" aria-label="Claim controls">
         <h2>Your selection</h2>
         <p id="selection-info">Click the first corner on the map.</p>
         <form id="claim-form">
+          <label class="claims-player-name">Minecraft username
+            <input id="player-name" name="playerName" type="text" required minlength="3" maxlength="16"
+              pattern="[A-Za-z0-9_]{3,16}" autocapitalize="none" spellcheck="false" autocomplete="off">
+          </label>
           <div class="claims-inputs">
             <label>Start X <input id="x1" type="number" required></label>
             <label>Start Z <input id="z1" type="number" required></label>

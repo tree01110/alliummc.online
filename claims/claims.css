@@ -26,8 +26,8 @@ body.claims-page{margin:0;background:#100d1c;color:#eee9f8;font-family:system-ui
 .claims-legend i{display:inline-block;width:.65rem;height:.65rem;border-radius:2px;margin-right:.35rem}
 .legend-reserved{background:#f6a986}.legend-mine{background:#70e4e1}.legend-selected{background:#cda4ff}
 .claims-inputs{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:.9rem 0}
-.claims-inputs label{font-size:.83rem;color:#ddd0f0}
-.claims-inputs input{display:block;width:100%;box-sizing:border-box;color:#eee9f8;background:#0f0d19;border:1px solid #51415f;padding:.5rem;border-radius:5px;font:inherit}
+.claims-inputs label,.claims-player-name{font-size:.83rem;color:#ddd0f0}
+.claims-inputs input,.claims-player-name input{display:block;width:100%;box-sizing:border-box;color:#eee9f8;background:#0f0d19;border:1px solid #51415f;padding:.5rem;border-radius:5px;font-size:1rem}
 #claim-form button{display:block;width:100%;margin-bottom:.55rem}
 #claim-status{min-height:2.5em}
 #reserved-areas{padding:0;list-style:none;max-height:265px;overflow:auto;margin:0}

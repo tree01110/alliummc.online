@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {inflateSync,gunzipSync,deflateSync} from 'node:zlib';
-import {MIN,MAX} from '../../claims-worker/rules.mjs';
-
-const [regionDir,outputDir]=process.argv.slice(2);
-if (!regionDir || !outputDir) throw Error('Usage: node render.mjs WORLD_REGION_DIRECTORY OUTPUT_DIRECTORY');
+const [regionDir,outputDir,minArg='-40',maxArg='39']=process.argv.slice(2);
+const MIN=Number(minArg),MAX=Number(maxArg);
+if (!regionDir || !outputDir || !Number.isInteger(MIN) || !Number.isInteger(MAX) || MAX<MIN) {
+  throw Error('Usage: node render.mjs WORLD_REGION_DIRECTORY OUTPUT_DIRECTORY [MIN_CHUNK MAX_CHUNK]');
+}
 
 function readNbt(buffer) {
   let at=0;
@@ -139,9 +140,8 @@ for(let z=0;z<size;z++) for(let x=0;x<size;x++) {
   for(let c=0;c<3;c++) pixels[offset+c]=Math.max(0,Math.min(255,Math.round(rgb[c]+light)));
 }
 fs.mkdirSync(outputDir,{recursive:true});
-fs.writeFileSync(path.join(outputDir,'terrain.png'),Buffer.concat([
+fs.writeFileSync(path.join(outputDir,'terrain-detail.png'),Buffer.concat([
   Buffer.from([137,80,78,71,13,10,26,10]),pngChunk('IHDR',header),
   pngChunk('IDAT',deflateSync(pixels,{level:9})),pngChunk('IEND',Buffer.alloc(0))
 ]));
-fs.writeFileSync(path.join(outputDir,'map.json'),JSON.stringify({min:MIN,max:MAX})+'\n');
 console.log('Rendered '+samples.length+' terrain samples from '+(MAX-MIN+1)**2+' completed chunks.');
