@@ -70,9 +70,9 @@ function update() {
   let error='';
   if(selection) {
     const [w,h]=span(selection);
-    if(w>15||h>15) error='Maximum is 15 x 15 chunks.';
+    if(w>15||h>15) error='Maximum is 15 × 15 chunks.';
     else if(claims.some(claim=>!claim.mine && conflict(selection,claim))) error='Overlaps a reservation.';
-    $('selection-info').textContent=w+' x '+h+' chunks � '+(w*h)+' total'+(error?' � '+error:'');
+    $('selection-info').textContent=w+' × '+h+' chunks · '+(w*h)+' total'+(error?' · '+error:'');
   } else $('selection-info').textContent=anchor?'Click the opposite corner.':'Click the first corner on the map.';
   $('save-claim').disabled=busy||!open||!user||!selection||Boolean(error);
   $('release-claim').hidden=!open||!claims.some(claim=>claim.mine);
@@ -88,7 +88,7 @@ function syncList() {
   for(const claim of claims) {
     const li=document.createElement('li'),button=document.createElement('button'), detail=document.createElement('small');
     button.textContent=claim.label+(claim.mine?' (you)':'');
-    detail.textContent='X '+claim.x1+' to '+claim.x2+' � Z '+claim.z1+' to '+claim.z2;
+    detail.textContent='X '+claim.x1+' to '+claim.x2+' · Z '+claim.z1+' to '+claim.z2;
     button.append(detail);
     button.addEventListener('click',()=>{
       zoom=Math.max(zoom,2);
@@ -131,7 +131,7 @@ canvas.addEventListener('pointerdown',event=>{
 canvas.addEventListener('pointermove',event=>{
   if(!bounds) return;
   const pos=pointer(event);hover=at(pos.x,pos.y);
-  if(hover) $('map-position').textContent='X '+hover.x+' � Z '+hover.z;
+  if(hover) $('map-position').textContent='X '+hover.x+' · Z '+hover.z;
   if(gesture?.id===event.pointerId) {
     const dx=pos.x-gesture.x,dy=pos.y-gesture.y;
     if(gesture.drag||Math.hypot(dx,dy)>5) {
@@ -186,13 +186,14 @@ try {
   bounds=await map.json();
   fields.forEach(field=>{field.min=bounds.min;field.max=bounds.max;});
   image.src='./terrain.png';await image.decode();ready=true;resize();
-  try {await refresh();} catch {
-    status('Reservations aren't open yet. You can explore the map and preview a selection.');
-    return;
+  try {
+    await refresh();
+    status(messages[new URL(location.href).searchParams.get('notice')]||
+      (preview?'Local preview · Select an area to preview its dimensions.':!open?'Reservations are closed.':
+        user?'Signed in as '+user.label+'.':'Sign in with Discord to save a reservation.'));
+  } catch {
+    status('Reservations are not open yet. You can explore the map and preview a selection.');
   }
-  status(messages[new URL(location.href).searchParams.get('notice')]||
-    (preview?'Local preview � Select an area to preview its dimensions.':!open?'Reservations are closed.':
-      user?'Signed in as '+user.label+'.':'Sign in with Discord to save a reservation.'));
 } catch(error) {
   $('sign-in').hidden=true;status(error.message);
 }

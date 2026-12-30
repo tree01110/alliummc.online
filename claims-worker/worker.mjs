@@ -110,7 +110,7 @@ export default {
       const body=await request.text();
       if(body.length>1024) return json({error:'Invalid selection.'},400);
       try {claim=rectangle(JSON.parse(body));} catch {}
-      if(!claim) return json({error:'Select an area inside the map up to 15 x 15 chunks.'},400);
+      if(!claim) return json({error:'Select an area inside the map up to 15 × 15 chunks.'},400);
     }
     return storage.fetch('https://internal/mine',{method:request.method,
       body:JSON.stringify({user,claim})});

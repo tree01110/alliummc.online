@@ -4,7 +4,7 @@ import {DatabaseSync} from 'node:sqlite';
 import worker,{Season14Claims} from './worker.mjs';
 import {rectangle,overlaps,MIN,MAX} from './rules.mjs';
 
-test('reverse corners normalize and inclusive 15 x 15 is the maximum',()=>{
+test('reverse corners normalize and inclusive 15 × 15 is the maximum',()=>{
   assert.deepEqual(rectangle({x1:14,z1:14,x2:0,z2:0}),{x1:0,z1:0,x2:14,z2:14});
   assert.equal(rectangle({x1:0,z1:0,x2:15,z2:14}),null);
   assert.equal(rectangle({x1:MIN-1,z1:0,x2:MAX,z2:0}),null);

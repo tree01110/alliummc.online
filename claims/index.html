@@ -13,7 +13,7 @@
 <body class="claims-page">
   <header class="claims-header">
     <a href="/"><img src="/assets/allium-flower.png" alt="" width="24" height="24"> Allium</a>
-    <a href="http://play.alliummc.online:8486/">Live BlueMap ?</a>
+    <a href="http://play.alliummc.online:8486/">Live BlueMap ↗</a>
   </header>
   <main>
     <div class="claims-title">
@@ -21,17 +21,17 @@
       <a class="claims-button claims-primary" id="sign-in" href="/api/season14-claims/login" hidden>Sign in with Discord</a>
       <form id="sign-out" method="post" action="/api/season14-claims/logout" hidden><button type="submit">Sign out</button></form>
     </div>
-    <p class="claims-lede">Pick two corners to reserve up to 15 x 15 chunks. This is a temporary planning map.</p>
+    <p class="claims-lede">Pick two corners to reserve up to 15 × 15 chunks. This is a temporary planning map.</p>
     <div class="claims-workspace">
       <section class="claims-map" aria-label="Season 14 map">
         <div class="claims-toolbar">
-          <span><b> North</b> <span id="map-position">Chunk coordinates</span></span>
-          <div><button id="zoom-out" aria-label="Zoom out">-</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset-map">Reset view</button></div>
+          <span><b>↑ North</b> <span id="map-position">Chunk coordinates</span></span>
+          <div><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset-map">Reset view</button></div>
         </div>
         <canvas id="terrain" aria-label="Terrain and land claim preview. Use the chunk coordinate fields for keyboard selection."></canvas>
         <div class="claims-legend">
           <span><i class="legend-reserved"></i> Reserved</span><span><i class="legend-mine"></i> Yours</span><span><i class="legend-selected"></i> Selection</span>
-          <span>Drag to pan � Scroll to zoom</span>
+          <span>Drag to pan · Scroll to zoom</span>
         </div>
       </section>
       <aside class="claims-controls" aria-label="Claim controls">
@@ -48,7 +48,7 @@
           <button class="claims-button" id="release-claim" type="button" hidden>Release reservation</button>
           <button class="claims-button" id="clear-selection" type="button">Clear selection</button>
         </form>
-        <p id="claim-status" role="status" aria-live="polite">Loading reservations.</p>
+        <p id="claim-status" role="status" aria-live="polite">Loading reservations…</p>
         <h2>Reserved areas</h2>
         <ul id="reserved-areas"></ul>
       </aside>
