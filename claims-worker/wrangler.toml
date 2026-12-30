@@ -1,0 +1,24 @@
+name = "allium-season14-claims"
+main = "worker.mjs"
+compatibility_date = "2026-12-19"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "alliummc.online/api/season14-claims*"
+zone_name = "alliummc.online"
+
+[vars]
+SITE_ORIGIN = "https://alliummc.online"
+CLAIMS_OPEN = "false"
+DISCORD_CLIENT_ID = ""
+DISCORD_GUILD_ID = ""
+CLAIMER_ROLE_IDS = ""
+
+[[durable_objects.bindings]]
+name = "CLAIMS"
+class_name = "Season14Claims"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Season14Claims"]

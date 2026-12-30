@@ -6,3 +6,7 @@
 wrangler.jsonc
 chat-worker
 chat-worker/**
+claims-worker
+claims-worker/**
+scripts/claims
+scripts/claims/**
