@@ -28,6 +28,15 @@
 @media(max-width:650px){.home-hero.home-showcase{min-height:440px;padding:12px;align-items:flex-end}.home-showcase .showcase-copy{padding:17px;width:100%;max-width:none}.home-showcase h1{font-size:clamp(35px,11vw,60px)}.home-showcase .home-season{font-size:clamp(17px,5vw,25px);margin-top:8px}.home-showcase .home-intro{font-size:14px;margin-top:13px}.home-showcase .showcase-copy p:last-child{margin-top:14px}.home-showcase .showcase-copy .button{max-width:100%;white-space:normal;font-size:13px;line-height:1.3;text-align:center}.home-showcase .showcase-controls{top:10px;right:10px}}
 @media(prefers-reduced-motion:reduce){.home-showcase .showcase-photos img{transition:none}}
 </style>
+<style>
+.home-layout .button,.home-layout .home-address button,.home-layout .home-sidebar .home-side-link[href*="discord.gg"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 15px;border:1px solid #795db4;border-radius:6px;background:linear-gradient(90deg,#16d7ff,#b72fff,#ef2ce5);color:#080615;font:750 14px/1.3 system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:none;text-align:center}
+.home-layout .button:hover,.home-layout .home-address button:hover,.home-layout .home-sidebar .home-side-link[href*="discord.gg"]:hover{filter:brightness(1.12);text-decoration:none}
+.home-layout .button img{width:22px;height:22px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}
+.home-layout .home-address{gap:8px}.home-layout .home-address button{min-height:36px;padding:7px 12px;font-size:13px}
+.home-layout .home-sidebar .home-side-link[href*="discord.gg"]::before{content:"";width:22px;height:22px;background:url('/assets/discord-icon.png') center/contain no-repeat;flex-shrink:0}
+.home-layout .home-steps li p{margin-top:0}.home-layout .home-steps li h3+p{margin-top:4px}.home-layout .home-step-discord{margin-top:12px}
+@media(max-width:650px){.home-layout .home-address{max-width:100%}.home-layout .home-address code{font-size:13px}.home-layout .home-address button{min-height:36px}}
+</style>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main navigation">
@@ -51,7 +60,7 @@
       <div class="showcase-copy">
         <p class="eyebrow">MINECRAFT JAVA SURVIVAL</p>
         <h1 id="home-title"><span class="gradient-text">ALLIUM</span><span class="home-season">Season 14</span></h1>
-        <p class="home-intro">Semi-vanilla survival with player-run towns and shops. Settle with friends, start a shop, or head out on your own.</p>
+        <p class="home-intro">Vanilla SMP focused on a (somewhat) mature tight knit community, towns, building, technical redstone, and economy.</p>
         <p><a class="button" href="/claims/">Explore the Season 14 claim map</a></p>
       </div>
       <div class="showcase-controls" aria-label="Archive slideshow controls" hidden>
@@ -74,10 +83,10 @@
         <p id="liveWorldStatus" role="status">Loading server stats…</p>
       </section>
       <section class="home-greylist" id="how-to-join" aria-labelledby="greylist-title">
-        <h2 id="greylist-title">How the greylist works</h2>
+        <h2 id="greylist-title">Want to join us?</h2>
         <ol class="home-steps">
-          <li><span class="home-icon" aria-hidden="true">⌁</span><div><h3>Visit the server</h3><p>Join Allium in Minecraft Java Edition. You can look around while you wait for approval.</p><div class="home-address home-step-address"><code>play.alliummc.online</code><button type="button" data-copy-address aria-label="Copy server address">Copy</button></div></div></li>
-          <li><span class="home-icon home-icon-violet" aria-hidden="true">✎</span><div><h3>Apply on Discord</h3><p>Join Discord and fill out a quick application. It takes 5–10 minutes and helps keep Allium a community people want to build in.</p><a class="button home-step-discord" href="https://discord.gg/eySfvMJ">Join Discord <span aria-hidden="true">↗</span></a></div></li>
+          <li><span class="home-icon" aria-hidden="true">⌁</span><div><p>We use a greylist. You're welcome to join and look around, but you won't be able to interact with the world until staff approve your application.</p><div class="home-address home-step-address"><code>play.alliummc.online</code><button class="button" type="button" data-copy-address aria-label="Copy server address">Copy</button></div></div></li>
+          <li><span class="home-icon home-icon-violet" aria-hidden="true">✎</span><div><p>Join our Discord and complete a quick application. It takes less than two minutes.</p><a class="button home-step-discord" href="https://discord.gg/eySfvMJ"><img src="/assets/discord-icon.png" alt="" width="22" height="22">Join Discord</a></div></li>
           <li><span class="home-icon home-icon-green" aria-hidden="true">✓</span><div><h3>Start playing</h3><p>Once staff approve your application, you can build, break blocks, and interact as a member.</p></div></li>
         </ol>
       </section>
