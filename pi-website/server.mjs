@@ -61,6 +61,25 @@ export function createWebsite({base=BASE,config=null,env=process.env,fetcher=fet
   const mapFile=path.join(base,'public','claims','reservations.json');
   const protectedAreas=fs.existsSync(mapFile)?JSON.parse(fs.readFileSync(mapFile,'utf8')).protectedAreas:[];
   const claims=createClaimsHandler({cfg,flowersDir,protectedAreas,store:createClaimStore(path.join(base,'data','claims.json')),env,fetcher,ipSecret:loadIPSecret(path.join(base,'data','claim-ip.key'))});
+  // Check the separate HTTPS map origin at most once every 30 seconds.
+  // The browser fetches tiles directly from that origin, never from the website API.
+  let mapProbe={available:false,expires:0},mapPending=null;
+  async function mapStatus(){
+    if(Date.now()<mapProbe.expires)return mapProbe.available;
+    if(mapPending)return mapPending;
+    mapPending=(async()=>{
+      let available=false;
+      try{
+        const response=await fetcher('https://map.alliummc.online/',{method:'GET',redirect:'error',signal:AbortSignal.timeout(4000)});
+        if(response.ok&&(response.headers.get('content-type')||'').includes('text/html')&&response.body){
+          const reader=response.body.getReader();let html='',read=0;
+          try{while(read<32768){const {value,done}=await reader.read();if(done)break;read+=value.byteLength;html+=new TextDecoder().decode(value);if(/bluemap/i.test(html)){available=true;break;}}}finally{await reader.cancel().catch(()=>{});}
+        }else await response.body?.cancel();
+      }catch{}
+      mapProbe={available,expires:Date.now()+30000};return available;
+    })().finally(()=>{mapPending=null;});
+    return mapPending;
+  }
   const server=http.createServer({requestTimeout:20000,headersTimeout:10000,maxHeaderSize:16384},async(req,res)=>{
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
@@ -68,6 +87,7 @@ export function createWebsite({base=BASE,config=null,env=process.env,fetcher=fet
     try{
       const url=new URL(req.url,'http://localhost');
       if(url.pathname==='/healthz')return reply(res,200,{ok:true,leaderboard:Boolean(levels(new URL('http://localhost/'))),reservationsConfigured:protectedConfigured(protectedAreas)});
+      if(url.pathname==='/api/map-status'&&req.method==='GET')return reply(res,200,{available:await mapStatus()});
       if(url.pathname==='/api/levels'&&req.method==='GET'){
         const data=levels(url);return reply(res,data?200:503,data??{error:'Waiting for Flowers to export the leaderboard.'});
       }

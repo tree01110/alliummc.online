@@ -1,4 +1,4 @@
-const pages=[['/','HOME'],['/plugins/','PLUGINS'],['http://play.alliummc.online:8486/','MAP'],['/players/','PLAYERS'],['/levels/','LEVELS'],['/shops/','SHOPS'],['/claims/','CLAIMS'],['/history/','HISTORY']];
+const pages=[['/','HOME'],['/plugins/','PLUGINS'],['/map/','MAP'],['/players/','PLAYERS'],['/levels/','LEVELS'],['/shops/','SHOPS'],['/claims/','CLAIMS'],['/history/','HISTORY']];
 const css=`<style id="allium-unified-nav-style">
 .allium-unified-nav .nav-inner{gap:14px;flex-wrap:wrap;justify-content:space-between}
 .allium-unified-nav .nav-links{display:flex;gap:clamp(8px,1.2vw,18px);flex-wrap:wrap;justify-content:center}

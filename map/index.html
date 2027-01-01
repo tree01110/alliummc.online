@@ -1,47 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Map | Allium</title><meta name="theme-color" content="#0b0718"><meta name="description" content="Open the standalone BlueMap viewer for Allium Season 14."><meta property="og:title" content="World map | Allium Season 14"><meta property="og:description" content="Explore the Allium world in the standalone BlueMap viewer."><meta property="og:image" content="https://alliummc.online/assets/allium-flower.png"><meta property="og:type" content="website"><meta property="og:url" content="https://alliummc.online/map/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/assets/allium-flower.png"><link rel="stylesheet" href="/style.css">
-<style id="history-mobile-hamburger-fix">
-@media (max-width: 760px) {
-  .hamburger,
-  .menu-toggle,
-  .mobile-menu-toggle,
-  .nav-toggle {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    position: relative;
-    z-index: 10002;
-  }
-  .site-nav.open,
-  .nav-links.open,
-  .mobile-nav.open {
-    display: flex !important;
-  }
-}
-</style>
-
-<meta http-equiv="refresh" content="0; url=https://allium-bluemap.wilson-bnj.workers.dev/">
-</head><body>
-<nav class="site-nav"><div class="wrap nav-inner">
-<a class="brand" href="/"><img alt="Allium" src="/assets/allium-flower.png"/><span class="brand-allium">ALLIUM</span><b class="brand-season">SEASON 14</b></a>
-<div class="nav-links"><a href="/">HOME</a><a href="/plugins/">PLUGINS</a><a href="https://allium-bluemap.wilson-bnj.workers.dev/">MAP</a><a href="/players/">PLAYERS</a><a href="/shops/">SHOPS</a><a href="/history/">HISTORY</a></div>
-<div class="nav-socials"><a href="https://discord.gg/eySfvMJ" rel="noopener" target="_blank" title="Discord"><img alt="Discord" src="/assets/discord-icon.png"/></a><a href="https://www.instagram.com/allium.server/" rel="noopener" target="_blank" title="Instagram"><img alt="Instagram" src="/assets/instagram-icon.png"/></a><a href="https://alliummc.buycraft.net/" rel="noopener" target="_blank" title="Donate"><img alt="Donate" src="/assets/donate-icon.png"/></a></div>
-</div></nav><main class="page"><div class="wrap">
-<div class="eyebrow">SEASON 14</div>
-<h1><span class="gradient-text">World map</span></h1>
-<p class="lead">Explore Allium in the standalone BlueMap viewer.</p>
-<a class="button" href="https://allium-bluemap.wilson-bnj.workers.dev/" target="_blank" rel="noopener noreferrer">OPEN BLUEMAP ↗</a>
-</div></main><script src="/site.js?v=map-link-only"></script><script id="history-mobile-hamburger-js">
-document.addEventListener('DOMContentLoaded', function () {
-  const btn = document.querySelector('.hamburger, .menu-toggle, .mobile-menu-toggle, .nav-toggle');
-  const nav = document.querySelector('.site-nav, .nav-links, .mobile-nav');
-  if (!btn || !nav) return;
-  btn.addEventListener('click', function () {
-    const open = nav.classList.toggle('open');
-    btn.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-});
-</script>
-
-</body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>World map | Allium</title><meta name="theme-color" content="#0b0718"><meta name="description" content="Explore Allium's live world map."><link rel="icon" href="/assets/allium-flower.png"><link rel="stylesheet" href="/style.css"><style>
+html{height:100%;scroll-padding-top:0}body.map-page{min-height:100dvh;display:flex;flex-direction:column}.map-page .site-nav{flex:none}.map-page main{flex:1;display:flex;flex-direction:column;min-height:0}.map-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:12px 0}.map-toolbar h1{margin:0;font-size:clamp(20px,3vw,28px);letter-spacing:0}.map-toolbar p{font-size:13px;margin:3px 0 0;color:var(--muted)}.map-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.map-action{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #625092;border-radius:6px;background:#201635;color:#f2e9ff;font:650 13px/1.4 system-ui;padding:8px 12px;cursor:pointer;text-decoration:none}.map-action:hover,.map-action:focus-visible{border-color:#65e2ff;color:#65e2ff}.map-action[hidden]{display:none}.map-shell{position:relative;background:#0b0a16;border-top:1px solid #493269;flex:1;min-height:60dvh;display:flex;align-items:stretch}.map-shell iframe{display:block;width:100%;border:0;min-height:60dvh;flex:1}.map-shell iframe[hidden],.map-fallback[hidden]{display:none}.map-fallback{min-height:60dvh;display:grid;place-items:center;width:100%;padding:20px;background:linear-gradient(0deg,#080615e8,#080615a0),url('/assets/history/season-13-spawn-boats.webp') center/cover}.map-message{width:min(100%,470px);border:1px solid #584777;background:#100b22ee;padding:clamp(20px,4vw,35px);border-radius:9px;box-shadow:0 12px 45px #0005}.map-message h2{font-size:23px;margin:0 0 8px}.map-message p{color:var(--muted);line-height:1.55;margin:0 0 18px}.map-message .map-actions{gap:8px}.map-live-dot{display:inline-block;width:7px;height:7px;background:#49e4aa;border-radius:50%;margin-right:6px}.map-shell:fullscreen{height:100%;width:100%}.map-shell:fullscreen iframe{height:100%}@media(max-width:600px){.map-toolbar{padding:10px 0;gap:8px}.map-toolbar p{display:none}.map-actions{gap:5px}.map-action{padding:7px 9px;font-size:12px}.map-shell,.map-shell iframe,.map-fallback{min-height:65dvh}}
+</style></head><body class="map-page">
+<nav class="site-nav"><div class="wrap nav-inner"><a class="brand" href="/"><img alt="" src="/assets/allium-flower.png"><span class="brand-allium">ALLIUM</span><b class="brand-season">SEASON 14</b></a><div class="nav-links"><a href="/">HOME</a><a href="/map/">MAP</a><a href="/claims/">CLAIMS</a></div></div></nav>
+<main><div class="wrap map-toolbar"><div><h1>World map</h1><p>Explore the live Season 14 world in 3D.</p></div><div class="map-actions"><a class="map-action" href="/claims/">Land claims</a><button type="button" id="mapFull" class="map-action" hidden>Full screen</button><a class="map-action" id="mapOpen" href="http://play.alliummc.online:8486/" target="_blank" rel="noopener noreferrer">Open separately ↗</a></div></div>
+<section class="map-shell" id="mapShell" aria-label="Live world map"><iframe id="mapFrame" title="Allium BlueMap world viewer" allow="fullscreen" allowfullscreen referrerpolicy="no-referrer" hidden></iframe><div class="map-fallback" id="mapFallback"><div class="map-message"><h2 id="mapHeading">Connecting to BlueMap…</h2><p id="mapStatus" role="status">Checking the secure map connection.</p><div class="map-actions"><a class="map-action" href="http://play.alliummc.online:8486/" target="_blank" rel="noopener noreferrer">Open original map ↗</a><button type="button" class="map-action" id="mapRetry">Retry</button></div></div></div></section></main>
+<script>
+(() => {
+ const endpoint='https://map.alliummc.online/';
+ const frame=document.getElementById('mapFrame'),fallback=document.getElementById('mapFallback'),heading=document.getElementById('mapHeading'),status=document.getElementById('mapStatus'),open=document.getElementById('mapOpen'),full=document.getElementById('mapFull'),shell=document.getElementById('mapShell'),retry=document.getElementById('mapRetry');
+ let checking=false;
+ async function connect(){
+  if(checking)return;checking=true;retry.disabled=true;heading.textContent='Connecting to BlueMap…';status.textContent='Checking the secure map connection.';
+  try{const response=await fetch('/api/map-status',{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!response.ok)throw Error();const result=await response.json();if(!result.available)throw Error();
+   frame.src=endpoint;frame.hidden=false;fallback.hidden=true;open.href=endpoint;full.hidden=!document.fullscreenEnabled;
+  }catch{heading.textContent='Embedded map is unavailable';status.textContent='The secure map connection is not ready. You can still open the original BlueMap viewer directly.';}finally{checking=false;retry.disabled=false;}
+ }
+ retry.addEventListener('click',connect);
+ full.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await shell.requestFullscreen();}catch{}});
+ document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'Exit full screen':'Full screen';});
+ connect();
+})();
+</script></body></html>

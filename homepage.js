@@ -61,7 +61,7 @@
 
   function renderPlayers(players) {
     const online = Number(players?.online ?? 0);
-    const capacity = 35;
+    const capacity = Number.isInteger(players?.max) && players.max > 0 ? players.max : null;
     const sample = Array.isArray(players?.list) ? players.list : [];
     const uniquePlayers = new Map();
     for (const player of sample) {
@@ -69,7 +69,7 @@
       if (/^[A-Za-z0-9_]{1,16}$/.test(name ?? '')) uniquePlayers.set(name.toLowerCase(), player);
     }
     const shown = [...uniquePlayers.values()].slice(0, Math.min(online, 50));
-    count.textContent = online + ' / ' + capacity;
+    count.textContent = capacity === null ? String(online) : online + ' / ' + capacity;
     heads.replaceChildren();
     if (online === 0) {
       playerNotice('Nobody is online right now.');

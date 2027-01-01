@@ -21,3 +21,18 @@ policy is a disclaimer only, not an automated expiry.
 Witch hut reservation: 20x20 chunks, X 81..100 and Z -13..6, or block
 coordinates X 1296..1615 and Z -208..111. This is a map reservation for a
 community perimeter to bedrock, not Minecraft region protection.
+
+## Embedded BlueMap (no Workers)
+
+The website's /map/ page uses a separate HTTPS map origin, not a Worker:
+- In the existing Cloudflare Tunnel, publish `map.alliummc.online` to
+  `http://play.alliummc.online:8486` (HTTP).
+- Keep the hostname proxied by the tunnel and do not attach a Workers route
+  or Pages Function to it. Confirm the HTTPS address displays BlueMap.
+- Do not cache live player/marker data or event streams. Honor BlueMap's
+  cache headers; optionally configure cache rules for static assets/tiles only.
+- The Pi relays map requests to the game server; no map rendering occurs on
+  the Pi. The viewer uses an iframe so its controls and WebGL remain intact.
+- The /api/map-status endpoint checks the fixed HTTPS map origin, coalesces
+  requests and caches the status for 30 seconds. If unavailable, /map/ offers
+  the original standalone HTTP map instead of displaying a broken iframe.
