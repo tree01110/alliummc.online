@@ -9,6 +9,25 @@
   <link rel="icon" href="/assets/allium-flower.png">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/homepage.css">
+<style>
+.home-hero.home-showcase{display:flex;align-items:flex-end;justify-content:flex-start;min-height:clamp(390px,42vw,550px);padding:clamp(18px,3vw,36px);background:#130d24;isolation:isolate}
+.home-showcase .showcase-photos{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.home-showcase .showcase-photos img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;opacity:0;transition:opacity 1s ease}
+.home-showcase .showcase-photos img.is-current{opacity:1}
+.home-showcase::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0805148c 0%,#08051414 58%,transparent 100%);pointer-events:none}
+.home-showcase .showcase-copy{position:relative;max-width:min(100%,550px);padding:clamp(20px,3vw,30px);background:linear-gradient(115deg,#0c081bd4,#0c081b8c);border:1px solid #ece4ff24;border-radius:4px;box-shadow:0 10px 35px #0004;backdrop-filter:blur(3px);color:#fff}
+.home-showcase .eyebrow{color:#cbdbff;text-shadow:0 1px 7px #000}
+.home-showcase h1{font-size:clamp(42px,6vw,82px);line-height:.97}
+.home-showcase .home-season{color:#f3eaff;text-shadow:0 2px 6px #0008}
+.home-showcase .home-intro{color:#f6f0ff;max-width:44ch}
+.home-showcase .showcase-copy p:last-child{margin:18px 0 0}
+.home-showcase .showcase-controls{position:absolute;top:14px;right:14px;display:flex;gap:5px;align-items:center;background:#0c081bd0;border:1px solid #ece4ff24;border-radius:5px;padding:4px;z-index:2}
+.home-showcase .showcase-controls button{border:0;background:transparent;color:white;font:700 17px/1 system-ui,sans-serif;width:34px;height:34px;cursor:pointer;border-radius:3px}
+.home-showcase .showcase-controls button:hover,.home-showcase .showcase-controls button:focus-visible{background:#8a56c9;outline:2px solid #fff;outline-offset:1px}
+.home-showcase .showcase-controls[hidden]{display:none}
+@media(max-width:650px){.home-hero.home-showcase{min-height:440px;padding:12px;align-items:flex-end}.home-showcase .showcase-copy{padding:17px;width:100%;max-width:none}.home-showcase h1{font-size:clamp(35px,11vw,60px)}.home-showcase .home-season{font-size:clamp(17px,5vw,25px);margin-top:8px}.home-showcase .home-intro{font-size:14px;margin-top:13px}.home-showcase .showcase-copy p:last-child{margin-top:14px}.home-showcase .showcase-copy .button{max-width:100%;white-space:normal;font-size:13px;line-height:1.3;text-align:center}.home-showcase .showcase-controls{top:10px;right:10px}}
+@media(prefers-reduced-motion:reduce){.home-showcase .showcase-photos img{transition:none}}
+</style>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main navigation">
@@ -24,14 +43,22 @@
   </nav>
 
   <main class="wrap home-layout" data-homepage>
-    <section class="home-hero" aria-labelledby="home-title">
-      <div>
+    <section class="home-hero home-showcase" aria-labelledby="home-title">
+      <div class="showcase-photos" aria-hidden="true">
+        <img class="is-current" src="/assets/history/066f0964-2cd9-400f-ae5c-e9ac92a5851b.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+        <img alt="">
+      </div>
+      <div class="showcase-copy">
         <p class="eyebrow">MINECRAFT JAVA SURVIVAL</p>
         <h1 id="home-title"><span class="gradient-text">ALLIUM</span><span class="home-season">Season 14</span></h1>
         <p class="home-intro">Semi-vanilla survival with player-run towns and shops. Settle with friends, start a shop, or head out on your own.</p>
         <p><a class="button" href="/claims/">Explore the Season 14 claim map</a></p>
       </div>
-      <img class="home-flower" src="/assets/allium-flower.png" alt="" width="148" height="148">
+      <div class="showcase-controls" aria-label="Archive slideshow controls" hidden>
+        <button type="button" data-showcase-prev aria-label="Previous screenshot" title="Previous screenshot">‹</button>
+        <button type="button" data-showcase-pause aria-label="Pause slideshow" title="Pause slideshow">Ⅱ</button>
+        <button type="button" data-showcase-next aria-label="Next screenshot" title="Next screenshot">›</button>
+      </div>
     </section>
 
 
@@ -73,5 +100,55 @@
   </main>
   <footer><div class="wrap footer-inner"><span>ALLIUM SEASON 14</span><span>PLAY.ALLIUMMC.ONLINE</span></div></footer>
   <script src="/site.js?v=live-world"></script>
+<script>
+(() => {
+  const hero = document.querySelector('.home-showcase');
+  if (!hero) return;
+  const slides = ["/assets/history/066f0964-2cd9-400f-ae5c-e9ac92a5851b.webp","/assets/history/2025-06-29_20.29.13.webp","/assets/history/2023-10-14_18.23.45.webp","/assets/history/2023-04-03_21.06.59.webp","/assets/history/2025-06-19_19.50.19.webp","/assets/history/5bd25708-23b2-4533-bc5f-bc628bac2a62.webp","/assets/history/2024-01-19_15.21.28.webp"];
+  const photos = [...hero.querySelectorAll('.showcase-photos img')];
+  const controls = hero.querySelector('.showcase-controls');
+  const pauseButton = hero.querySelector('[data-showcase-pause]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0, front = 0, paused = motion.matches, timer, busy = false;
+  const interval = 7000;
+  const preload = i => { const img = new Image(); img.src = slides[(i + slides.length) % slides.length]; };
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused && !document.hidden) timer = setTimeout(() => show(current + 1), interval);
+  }
+  function syncPause() {
+    pauseButton.textContent = paused ? '▶' : 'Ⅱ';
+    const action = paused ? 'Play slideshow' : 'Pause slideshow';
+    pauseButton.setAttribute('aria-label', action);
+    pauseButton.title = action;
+    schedule();
+  }
+  async function show(n) {
+    if (busy) return;
+    busy = true;
+    clearTimeout(timer);
+    const next = (n + slides.length) % slides.length;
+    const back = 1 - front;
+    try {
+      photos[back].src = slides[next];
+      await photos[back].decode();
+      photos[back].classList.add('is-current');
+      photos[front].classList.remove('is-current');
+      front = back;
+      current = next;
+      preload(current + 1);
+    } catch { current = next; }
+    finally { busy = false; schedule(); }
+  }
+  hero.querySelector('[data-showcase-prev]').addEventListener('click', () => show(current - 1));
+  hero.querySelector('[data-showcase-next]').addEventListener('click', () => show(current + 1));
+  pauseButton.addEventListener('click', () => { paused = !paused; syncPause(); });
+  document.addEventListener('visibilitychange', schedule);
+  motion.addEventListener('change', () => { paused = motion.matches; syncPause(); });
+  controls.hidden = false;
+  preload(1);
+  syncPause();
+})();
+</script>
 </body>
 </html>
