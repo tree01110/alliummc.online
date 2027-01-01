@@ -6,13 +6,42 @@ const css=`<style id="allium-unified-nav-style">
 .allium-unified-nav .nav-socials{display:flex;align-items:center;gap:6px;margin-left:0}
 .allium-unified-nav .nav-socials .nav-donate{display:inline-flex;width:auto;min-width:0;height:34px;gap:6px;padding:0 10px;font:700 12px/1 system-ui,sans-serif;letter-spacing:.05em;color:#f6eaff;border:1px solid #9967dd;background:#352052;border-radius:7px;text-decoration:none;white-space:nowrap}
 .allium-unified-nav .nav-donate:hover{background:#553382;border-color:#d1a6ff}.allium-unified-nav .nav-donate span{font-size:16px;color:#e5b9ff}
-@media(max-width:1100px){.allium-unified-nav .nav-links{order:3;flex-basis:100%;margin:0;justify-content:center;padding-bottom:10px}.allium-unified-nav .nav-inner{gap:6px;padding-top:8px}.allium-unified-nav .nav-socials{margin-left:auto}}
-@media(max-width:500px){.allium-unified-nav .nav-links a{font-size:12px;line-height:20px}.allium-unified-nav .nav-inner{gap:5px}.allium-unified-nav .nav-socials{padding-left:5px;gap:3px}.allium-unified-nav .nav-socials .nav-donate{padding:0 7px;height:29px;font-size:11px}}
+.allium-unified-nav .allium-mobile-menu{display:none}
+.allium-unified-nav .allium-mobile-panel{display:none}
+.allium-unified-nav .allium-hamburger{display:grid;place-items:center;width:42px;height:42px;border:1px solid #4a3678;border-radius:7px;background:#17112f;color:#e8d9ff;cursor:pointer;list-style:none;font:700 23px/1 system-ui,sans-serif}
+.allium-unified-nav .allium-hamburger::-webkit-details-marker{display:none}
+.allium-unified-nav .allium-hamburger .menu-close{display:none}
+.allium-unified-nav .allium-mobile-menu[open] .menu-open{display:none}
+.allium-unified-nav .allium-mobile-menu[open] .menu-close{display:inline}
+.allium-unified-nav .allium-mobile-panel a{display:block;padding:11px 14px;border-radius:6px;color:#ded6f1;text-decoration:none;font:600 14px/20px system-ui,sans-serif}
+.allium-unified-nav .allium-mobile-panel a:hover,.allium-unified-nav .allium-mobile-panel a.active{background:#251a43;color:#75dfff}
+.allium-unified-nav .allium-mobile-socials{display:none}
+@media(max-width:1100px){
+.allium-unified-nav .nav-inner{min-height:66px;gap:8px;flex-wrap:nowrap;justify-content:flex-start}
+.allium-unified-nav .nav-links{display:none!important}
+.allium-unified-nav .nav-socials{margin-left:auto;flex-shrink:0}
+.allium-unified-nav .allium-mobile-menu{display:block;flex-shrink:0}
+.allium-unified-nav .allium-mobile-menu[open] .allium-mobile-panel{display:grid;position:absolute;top:100%;right:12px;left:12px;margin:6px auto 0;max-width:430px;max-height:calc(100dvh - 82px);overflow:auto;padding:8px;gap:3px;background:#0b081b;border:1px solid #49376f;border-radius:9px;box-shadow:0 12px 28px #0008;z-index:200}
+}
+@media(max-width:600px){
+.allium-unified-nav .nav-inner{min-height:60px;gap:6px}
+.allium-unified-nav .brand{gap:6px;flex-shrink:0}
+.allium-unified-nav .brand img{width:34px;height:34px}
+.allium-unified-nav .brand-allium{display:inline!important}
+.allium-unified-nav .brand-season{display:none!important}
+.allium-unified-nav .nav-socials{padding-left:0;border:0;gap:0}
+.allium-unified-nav .nav-socials>a:not(.nav-donate){display:none}
+.allium-unified-nav .nav-socials .nav-donate{padding:0 8px;height:34px;font-size:11px}
+.allium-unified-nav .allium-hamburger{width:38px;height:36px;font-size:21px}
+.allium-unified-nav .allium-mobile-socials{display:flex;gap:6px;border-top:1px solid #30254f;padding-top:5px;margin-top:3px}
+.allium-unified-nav .allium-mobile-socials a{display:flex;align-items:center;gap:7px;padding:9px 12px;font-size:12px;flex:1}
+.allium-unified-nav .allium-mobile-socials img{width:20px;height:20px;object-fit:contain}
+}
 </style>`;
 export function injectNavigation(html,pathname='/'){
  const path=pathname.replace(/index\.html$/i,'').replace(/\/$/,'')||'/';
  const links=pages.map(([href,label])=>`<a href="${href}"${(href.replace(/\/$/,'')||'/')===path?' aria-current="page" class="active"':''}>${label}</a>`).join('');
- const nav=`<nav class="site-nav allium-unified-nav" aria-label="Main navigation"><div class="wrap nav-inner"><a class="brand" href="/"><img alt="" src="/assets/allium-flower.png"><span class="brand-allium">ALLIUM</span><b class="brand-season">SEASON 14</b></a><div class="nav-links">${links}</div><div class="nav-socials"><a href="https://discord.gg/eySfvMJ" target="_blank" rel="noopener" title="Discord"><img alt="Discord" src="/assets/discord-icon.png"></a><a href="https://www.instagram.com/allium.server/" target="_blank" rel="noopener" title="Instagram"><img alt="Instagram" src="/assets/instagram-icon.png"></a><a class="nav-donate" href="https://alliummc.buycraft.net/" target="_blank" rel="noopener" title="Donate"><span aria-hidden="true">♥</span> DONATE</a></div></div></nav>`;
+ const nav=`<nav class="site-nav allium-unified-nav" aria-label="Main navigation"><div class="wrap nav-inner"><a class="brand" href="/"><img alt="" src="/assets/allium-flower.png"><span class="brand-allium">ALLIUM</span><b class="brand-season">SEASON 14</b></a><div class="nav-links">${links}</div><div class="nav-socials"><a href="https://discord.gg/eySfvMJ" target="_blank" rel="noopener" title="Discord"><img alt="Discord" src="/assets/discord-icon.png"></a><a href="https://www.instagram.com/allium.server/" target="_blank" rel="noopener" title="Instagram"><img alt="Instagram" src="/assets/instagram-icon.png"></a><a class="nav-donate" href="https://alliummc.buycraft.net/" target="_blank" rel="noopener" title="Donate"><span aria-hidden="true">♥</span> DONATE</a></div><details class="allium-mobile-menu"><summary class="allium-hamburger" aria-label="Toggle navigation"><span class="menu-open" aria-hidden="true">☰</span><span class="menu-close" aria-hidden="true">×</span></summary><div class="allium-mobile-panel">${links}<div class="allium-mobile-socials"><a href="https://discord.gg/eySfvMJ" target="_blank" rel="noopener"><img alt="" src="/assets/discord-icon.png">Discord</a><a href="https://www.instagram.com/allium.server/" target="_blank" rel="noopener"><img alt="" src="/assets/instagram-icon.png">Instagram</a></div></div></details></div></nav>`;
  const old=/<nav\b[^>]*class=["'][^"']*\bsite-nav\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i;
  const claims=/<header\b[^>]*class=["'][^"']*\bclaims-header\b[^"']*["'][^>]*>[\s\S]*?<\/header>/i;
  if(old.test(html))html=html.replace(old,nav);else if(claims.test(html))html=html.replace(claims,nav);else html=html.replace(/<body\b[^>]*>/i,m=>m+nav);
