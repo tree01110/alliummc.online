@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d1c">
+<title>Season 14 Land Claims | Allium</title>
+<link rel="icon" href="/assets/allium-flower.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="./claims.css?v=s14-claims-2">
+<script type="module" src="./claims.mjs?v=s14-claims-2"></script>
+</head>
+<body class="claims-page">
+<header class="claims-header"><a href="/"><img src="/assets/allium-flower.png" alt="" width="24" height="24"> Allium</a><a href="/levels/">Levels leaderboard</a></header>
+<main>
+<div class="claims-title"><div><p>Season 14</p><h1>Land Claims</h1></div><a class="claims-button claims-primary" id="sign-in" href="/api/season14-claims/login" hidden>Sign in with Discord</a><form id="sign-out" method="post" action="/api/season14-claims/logout" hidden><button type="submit">Sign out</button></form></div>
+<p class="claims-lede">Explore the 5,000 × 5,000-block world. Drop a pin or select up to 150 individual chunks.</p>
+<div class="claims-guidelines"><p>Please make sure you actually scout other the area, either using the provided seed, or by hopping onto Allium!</p>
+<p>Claims are intended to help players coordinate their base locations. They do not grant ownership or exclusive rights to land. Allium is a community server. Players with neighboring claims are expected to communicate, cooperate, and respect each other. Claims will expire after two weeks if construction has not begun.</p>
+<p class="claims-limits">One active claim per public IP address. Overlapping chunks cannot be claimed; neighboring claims are allowed.</p></div>
+<div class="claims-workspace">
+<section class="claims-map" aria-label="Season 14 map">
+<div class="claims-toolbar"><span><b>↑ North</b> <span id="map-position">X / Z coordinates</span></span><div><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset-map">Fit border</button></div></div>
+<div class="map-selection-toolbar"><div class="selection-modes" role="group" aria-label="Claim selection method"><button type="button" id="mode-pin" aria-pressed="true">Drop pin</button><button type="button" id="mode-chunks" aria-pressed="false">Select chunks</button></div>
+<div class="selection-count"><strong id="selection-count">0</strong><span> / 150 chunks</span></div>
+</div><canvas id="terrain" tabindex="0" aria-label="Terrain map. Click or tap to select. Plus and minus zoom; arrow keys pan."></canvas>
+<div class="claims-legend"><span><i class="legend-spawn"></i>Spawn</span><span><i class="legend-community"></i>Community build</span><span><i class="legend-witch"></i>Witch hut perimeter</span><span><i class="legend-reserved"></i>Claimed</span><span><i class="legend-mine"></i>Yours</span><span><i class="legend-selected"></i>Selection</span></div>
+<div class="claims-legend biome-legend"><span>Drag to pan · Pinch or scroll to zoom</span></div>
+<div class="claims-seed">World seed: <code>-5314529584326149366</code></div>
+</section>
+<aside class="claims-controls" aria-label="Claim controls">
+<h2>Your selection</h2>
+<p id="selection-info">Drop a pin to select a 4-chunk radius (up to 81 chunks).</p>
+<form id="claim-form">
+<label class="claims-player-name">Minecraft username<input id="player-name" name="playerName" type="text" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" autocapitalize="none" spellcheck="false" autocomplete="off"></label>
+<button class="claims-button claims-primary" id="save-claim" type="submit" disabled>Save reservation</button><button class="claims-button" id="release-claim" type="button" hidden>Release reservation</button><button class="claims-button" id="clear-selection" type="button">Clear selection</button>
+</form>
+<p id="claim-status" role="status" aria-live="polite">Loading reservations.</p>
+<h2>Points of interest</h2><ul class="map-list" id="poi-list"></ul>
+<h2>Reserved areas</h2><ul class="map-list" id="reserved-areas"></ul>
+</aside>
+</div>
+</main>
+</body></html>
+

@@ -1,0 +1,41 @@
+.levels-main{max-width:1060px;min-height:80vh;padding:42px 0 65px}
+.levels-heading{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-bottom:35px}
+.levels-heading h1{font-size:clamp(36px,6vw,68px);line-height:1.06;margin:0;letter-spacing:-.025em}
+.levels-heading p{color:var(--muted);margin:12px 0 0;font-size:1.08rem}
+.levels-flower{width:98px;height:98px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 20px #ad58ff88)}
+.levels-toolbar{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.levels-toolbar label{display:block;font-weight:650;font-size:.86rem;color:var(--muted);margin:0 0 6px}
+.levels-toolbar input{font:inherit;background:#100d24;border:1px solid #463666;border-radius:8px;color:white;padding:12px;width:min(350px,100%);outline:none}
+.levels-toolbar input:focus{border-color:#c69aff}
+.levels-toolbar p{margin:0;color:var(--muted);font-size:.91rem;text-align:right}
+.levels-board{background:#100d24;border:1px solid #463666;border-radius:14px;overflow:hidden}
+.levels-board table{border-collapse:collapse;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums;text-align:left}
+.levels-board thead{color:#b7a6d8;background:#1b1431;font-size:.85rem;letter-spacing:.025em}
+.levels-board th,.levels-board td{padding:14px 18px;border-bottom:1px solid #34264e;vertical-align:middle}
+.levels-board th.rank-col{width:12%}.levels-board th.level-col{width:12%}.levels-board th.xp-col{width:18%}.levels-board th.progress-col{width:23%}
+.levels-board td:first-child{font-weight:700;color:#bdb0d1}.levels-board .rank.rank-1{color:#ffd36a}.levels-board .rank.rank-2{color:#dce5ef}.levels-board .rank.rank-3{color:#e9a16e}
+.levels-board td:nth-child(2){overflow-wrap:anywhere;font-weight:650}
+.levels-board tbody tr:hover{background:#211735}
+.levels-board td:nth-child(3){color:#e1c6ff;font-weight:700}
+.levels-board .player-alt{display:block;color:#a59ab8;font-size:.75rem;font-weight:400;margin-top:3px}
+.levels-board progress{width:100%;height:8px;appearance:none;border:0;border-radius:9px;background:#302347;display:block}
+.levels-board progress::-webkit-progress-bar{background:#302347;border-radius:9px}
+.levels-board progress::-webkit-progress-value{background:linear-gradient(90deg,#8058d6,#bc84f9);border-radius:9px}
+.levels-board progress::-moz-progress-bar{background:#bc84f9;border-radius:9px}
+.levels-board .progress-label{display:block;color:#b7a8d0;font-size:.72rem;margin-top:4px}
+.levels-board .empty-row{text-align:center;color:var(--muted);padding:36px}
+.levels-pagination{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:10px}
+.levels-pagination button{background:#2a1e42;color:#eee5ff;font:inherit;border:1px solid #604687;border-radius:8px;padding:9px 15px;cursor:pointer}
+.levels-pagination button:disabled{opacity:.38;cursor:default}
+.levels-pagination span{font-size:.9rem;color:var(--muted)}
+.levels-note{font-style:italic;color:var(--muted);font-size:.85rem;line-height:1.55;margin:14px 2px 0}
+@media(max-width:700px){.levels-main{padding:25px 0 45px}.levels-flower{width:60px;height:60px}.levels-heading{margin-bottom:24px}.levels-toolbar{align-items:stretch;flex-direction:column}.levels-toolbar input{width:100%}.levels-toolbar p{text-align:left}.levels-board th,.levels-board td{padding:11px 8px}.levels-board th.rank-col{width:16%}.levels-board th.level-col{width:16%}.levels-board th.xp-col{width:25%}.levels-board th.progress-col,.levels-board td.progress-col{display:none}.levels-board table{font-size:.85rem}.levels-board .player-alt{font-size:.7rem}}
+
+.levels-toolbar>div{min-width:0}.levels-heading>div{min-width:0}.levels-toolbar input{max-width:100%}
+@media(max-width:450px){.levels-flower{display:none}.levels-main{width:calc(100% - 24px)}.levels-heading h1{font-size:clamp(28px,8.4vw,38px)}.levels-page .nav-inner{min-height:64px}.levels-page .mobile-toggle{display:block;margin-left:auto}.levels-board th,.levels-board td{padding:11px 7px}.levels-pagination{padding:10px}.levels-pagination button{padding:8px 11px}}
+
+/* Allium leaderboard player heads */
+.levels-board .player-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.levels-board .player-head{width:32px;height:32px;flex:0 0 32px;image-rendering:pixelated;object-fit:contain;border-radius:4px;background:#211735}
+.levels-board .player-names{min-width:0;overflow-wrap:anywhere}
+@media(max-width:700px){.levels-board .player-identity{gap:6px}.levels-board .player-head{width:24px;height:24px;flex-basis:24px}}

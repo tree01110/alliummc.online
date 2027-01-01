@@ -1,0 +1,63 @@
+body.claims-page{margin:0;background:#100d1c;color:#eee9f8;font-family:system-ui,sans-serif;line-height:1.5}
+.claims-page [hidden]{display:none!important}
+.claims-page main,.claims-header{max-width:1350px;margin:auto;padding:0 clamp(15px,4vw,52px)}
+.claims-header{display:flex;justify-content:space-between;align-items:center;min-height:66px;border-bottom:1px solid #3b304f}
+.claims-header a{display:inline-flex;gap:.65rem;align-items:center;color:#e8d9ff;text-decoration:none}
+.claims-header img{image-rendering:pixelated}
+.claims-title{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+.claims-title p{margin:0;color:#c3a8ff}
+.claims-title h1{margin:0;font-size:clamp(2rem,5vw,3.3rem);line-height:1.2}
+.claims-lede{color:#c8bfd8;margin:.65rem 0 1.5rem}
+.claims-workspace{display:grid;grid-template-columns:minmax(0,1fr) 282px;gap:1rem;padding-bottom:3rem}
+.claims-map,.claims-controls{background:#191429;border:1px solid #423556;border-radius:10px;overflow:hidden}
+.claims-controls{padding:1.05rem}
+.claims-controls h2{font-size:1rem;margin:0 0 .55rem}
+.claims-controls p{font-size:.9rem;color:#c8bfd8}
+.claims-toolbar,.claims-legend{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem .8rem;font-size:.86rem;flex-wrap:wrap}
+.claims-toolbar span span{color:#c8bfd8;margin-left:.6rem}
+.claims-toolbar button,.claims-button,.claims-page #sign-out button{font:inherit;color:#eee9f8;background:#262037;border:1px solid #59466e;border-radius:6px;padding:.4rem .65rem;cursor:pointer;text-decoration:none}
+.claims-page button:hover:not(:disabled),.claims-button:hover{border-color:#c69aff}
+.claims-button.claims-primary{background:#d2b8ff;color:#211433;border-color:#d2b8ff;font-weight:700}
+.claims-button:disabled{opacity:.45;cursor:default}
+.claims-page :focus-visible{outline:2px solid #75e6e2;outline-offset:3px}
+#terrain{width:100%;height:clamp(340px,66vh,780px);display:block;background:#0b111b;cursor:crosshair;touch-action:none;image-rendering:pixelated}
+.claims-legend{justify-content:flex-start;color:#d4cbe4}
+.claims-legend span:last-child{margin-left:auto}
+.claims-legend i{display:inline-block;width:.65rem;height:.65rem;border-radius:2px;margin-right:.35rem}
+.legend-reserved{background:#f6a986}.legend-mine{background:#70e4e1}.legend-selected{background:#cda4ff}
+.claims-inputs{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:.9rem 0}
+.claims-inputs label,.claims-player-name{font-size:.83rem;color:#ddd0f0}
+.claims-inputs input,.claims-player-name input{display:block;width:100%;box-sizing:border-box;color:#eee9f8;background:#0f0d19;border:1px solid #51415f;padding:.5rem;border-radius:5px;font-size:1rem}
+#claim-form button{display:block;width:100%;margin-bottom:.55rem}
+#claim-status{min-height:2.5em}
+#reserved-areas{padding:0;list-style:none;max-height:265px;overflow:auto;margin:0}
+#reserved-areas button{width:100%;text-align:left;border:none;border-bottom:1px solid #3d304c;background:transparent;color:#eee9f8;font:inherit;padding:.45rem 0;cursor:pointer}
+#reserved-areas small{display:block;color:#c8bfd8}
+@media(max-width:750px){.claims-workspace{grid-template-columns:1fr}#terrain{height:52vh}}
+
+.legend-spawn{background:#fff05b}
+
+.claims-page .claims-map{padding:0;min-width:0}.claims-controls{min-width:0}.claims-page main,.claims-header{width:100%;min-width:0}.claims-toolbar>div{display:flex;gap:4px;flex-wrap:wrap}.claims-legend span:last-child{margin-left:0}.claims-page input{min-width:0}
+@media(max-width:450px){.claims-header{gap:8px}.claims-header a{font-size:.85rem}.claims-title h1{font-size:2rem}.claims-toolbar{gap:.3rem}.claims-toolbar span span{margin-left:.15rem}.claims-toolbar>div button{padding:.35rem .45rem}.claims-page main{padding:0 12px}.claims-controls{padding:.85rem}}
+.legend-spawn{background:#e94f57}.legend-community{background:#ff972e}.legend-reserved{background:#66aaff}.legend-mushroom{background:#a378b2}.legend-dappled{background:#b94b45}
+.selection-modes{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:.75rem 0}
+.selection-modes button{font:inherit;font-size:.86rem;font-weight:600;border:1px solid #59466e;color:#eee9f8;background:#262037;border-radius:6px;padding:.65rem .2rem;cursor:pointer}
+.selection-modes button[aria-pressed=true]{background:#d2b8ff;color:#211433;border-color:#d2b8ff}
+.selection-count{color:#b8acd2;margin:1rem 0 .15rem}.selection-count strong{font-size:1.65rem;color:#ead9ff;line-height:1}
+#selection-info{min-height:3.2em;margin:.4rem 0 .9rem}
+.claims-player-name input{margin:.3rem 0 .9rem}
+.map-list{padding:0;list-style:none;margin:0 0 1rem;max-height:245px;overflow:auto}
+.map-list button{width:100%;text-align:left;border:none;border-bottom:1px solid #3d304c;background:transparent;color:#eee9f8;font:inherit;font-size:.88rem;padding:.48rem 0;cursor:pointer}
+.map-list button:hover{color:#d2b8ff}.map-list i{display:inline-block;border-radius:50%;width:8px;height:8px;margin-right:7px}.map-list small{display:block;color:#bdb0d1;margin-left:15px;font-size:.75rem}
+.biome-legend{border-top:1px solid #3d304c}
+@media(max-width:750px){.claims-workspace{display:flex;flex-direction:column}.claims-map{order:1}.claims-controls{order:2}.claims-controls #claim-status{min-height:1.5em}}
+.map-selection-toolbar{display:flex;gap:.7rem;align-items:center;justify-content:space-between;border-top:1px solid #3d304c;padding:.45rem .8rem}
+.map-selection-toolbar .selection-modes{margin:0;grid-template-columns:repeat(2,minmax(90px,1fr));max-width:100%}.map-selection-toolbar .selection-modes button{padding:.42rem .6rem}
+.map-selection-toolbar .selection-count{white-space:nowrap;font-size:.82rem;margin:0}.map-selection-toolbar .selection-count strong{font-size:1.15rem}
+@media(max-width:400px){.map-selection-toolbar{gap:.35rem;padding:.4rem .55rem}.map-selection-toolbar .selection-modes{grid-template-columns:repeat(2,minmax(72px,1fr))}.map-selection-toolbar .selection-modes button{font-size:.75rem;padding:.45rem .3rem}}
+@media(min-width:751px){#terrain{height:clamp(370px,calc(100vh - 410px),780px)}}
+
+.claims-guidelines{margin:0 0 1.3rem;color:#d4cbe4;font-size:.95rem;max-width:1000px}
+.claims-guidelines p{margin:.5rem 0}.claims-guidelines .claims-limits{color:#b8acd2;font-size:.86rem}
+.claims-seed{padding:.65rem .8rem;border-top:1px solid #3d304c;color:#c8bfd8;font-size:.9rem;overflow-wrap:anywhere}
+.claims-seed code{color:#e8d9ff;user-select:all}.legend-witch{background:#bb86ff}

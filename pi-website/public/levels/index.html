@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0718">
+<title>Leaderboard | Allium</title>
+<link rel="icon" href="/assets/allium-flower.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/levels/levels.css?v=player-heads-1">
+<script src="/levels/levels.js?v=player-heads-1" defer></script>
+</head>
+<body class="levels-page">
+<nav class="site-nav" aria-label="Main navigation"><div class="wrap nav-inner">
+<a class="brand" href="/"><img alt="" src="/assets/allium-flower.png"><span class="brand-allium">ALLIUM</span><b class="brand-season">SEASON 14</b></a>
+<button class="mobile-toggle" id="mobile-nav" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<div class="nav-links"><a href="/">HOME</a><a href="/plugins/">PLUGINS</a><a href="/players/">PLAYERS</a><a href="/levels/" aria-current="page" class="active">LEVELS</a><a href="/shops/">SHOPS</a><a href="/claims/">CLAIMS</a><a href="/history/">HISTORY</a></div>
+</div></nav>
+<main class="wrap levels-main">
+<header class="levels-heading"><div><h1><span class="gradient-text">LEADERBOARD</span></h1><p>Allium's Discord XP rankings.</p></div><img src="/assets/allium-flower.png" alt="" class="levels-flower"></header>
+<div class="levels-toolbar">
+<div><label for="search">Find a player</label><input id="search" type="search" placeholder="Search by name" maxlength="100" autocomplete="off"></div>
+<p id="summary" role="status">Connecting to Flowers...</p>
+</div>
+<div class="levels-board">
+<table aria-label="Discord XP leaderboard">
+<thead><tr><th scope="col" class="rank-col">Rank</th><th scope="col">Player</th><th scope="col" class="level-col">Level</th><th scope="col" class="xp-col">Total XP</th><th scope="col" class="progress-col">Next level</th></tr></thead>
+<tbody id="rows"><tr><td colspan="5" class="empty-row">Loading leaderboard...</td></tr></tbody>
+</table>
+<div class="levels-pagination"><button type="button" id="prev" disabled>Previous</button><span id="page" aria-live="polite">Page 1</span><button type="button" id="next" disabled>Next</button></div>
+</div>
+<p class="levels-note">XP is calculated from eligible Discord messages. Levels 1–10 retain the original MEE6 thresholds; every level after 10 requires 1,100 XP.</p>
+<p class="levels-note" id="updated"></p>
+</main>
+<footer><div class="wrap footer-inner"><span>ALLIUM SEASON 14</span><span>PLAY.ALLIUMMC.ONLINE</span></div></footer>
+</body>
+</html>
