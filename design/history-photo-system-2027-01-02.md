@@ -36,3 +36,7 @@ The Pi synced commit `3c4691bb8536ba160af1fb24bf3142d98d5dd4b8`. The live Histor
 ## Role setup continuation
 
 Confirmed from the existing Flowers setup script that `staffRoles` includes Owner, Admin, Subadmin, Watcher and a generic staff role; do not grant the whole array access to History. Added `pi-website/configure-history.mjs` to look up the exact three named roles through the existing Flowers bot, intersect with the current staff allowlist, and back up/atomically persist the website role mapping. The API fails closed unless all three distinct IDs are resolved. Isolated role resolution, authorization, and existing History/claims tests passed. The Pi LAN address and shared Obsidian vault are not reachable from this workspace. The helper must run on the Pi, and its redacted OAuth readiness output must be checked before claiming live sign-in is functional.
+
+## Pi role setup confirmation
+
+The operator ran `configure-history.mjs --apply` on the Pi and restarted the website service. The helper successfully resolved all three existing role IDs against Flowers and saved a timestamped configuration backup. Its redacted output showed both OAuth client ID and secret absent from the service launch environment and the website `.env`. Next step: register the existing callback on a dedicated website Discord OAuth application, load its credentials privately in the Pi's user systemd service, and test login and moderation. Do not reset the Flowers bot token or store secrets in this repository.
