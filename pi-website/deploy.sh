@@ -7,13 +7,23 @@ node_bin="$HOME/.local/flowers-node/bin/node"
 [[ -x "$node_bin" ]] || node_bin="$(command -v node)"
 exec 9>"$target/.website-deploy.lock"
 flock -n 9 || { echo "Another website deployment is running."; exit 0; }
-files=(history-api.mjs claims-api.mjs levels-api.mjs manage.mjs rules.mjs server.mjs storage.mjs navigation.mjs public/claims/index.html public/claims/claims.css public/claims/claims.mjs public/claims/map.json public/claims/reservations.json public/claims/terrain-full.png public/levels/index.html public/levels/levels.css public/levels/levels.js)
+files=(history-api.mjs claims-api.mjs levels-api.mjs manage.mjs rules.mjs server.mjs storage.mjs navigation.mjs public/claims/claims.mjs public/claims/claims.css public/claims/index.html public/claims/map.json public/claims/reservations.json public/claims/terrain-full.png public/levels/index.html public/levels/levels.css public/levels/levels.js)
 changed=()
 for f in "${files[@]}"; do
   [[ -f "$release/$f" ]] || { echo "Missing release file: $f" >&2; exit 1; }
   cmp -s "$release/$f" "$target/$f" || changed+=("$f")
 done
 (("${#changed[@]}")) || exit 0
+# These two static files are read per request, so an isolated map UI edit
+# does not need to interrupt active claims or invalidate Discord sessions.
+restart_required=0
+for f in "${changed[@]}"; do
+  case "$f" in
+    public/claims/index.html|public/claims/claims.mjs) ;;
+    *) restart_required=1 ;;
+  esac
+done
+"$node_bin" --check "$release/public/claims/claims.mjs"
 "$node_bin" "$release/verify.mjs"
 "$node_bin" --check "$release/server.mjs"
 "$node_bin" "$release/history.test.mjs"
@@ -38,7 +48,7 @@ rollback(){
   for f in "${changed[@]}"; do
     if [[ -f "$backup/$f" ]]; then cp -p "$backup/$f" "$target/$f"; else rm -f -- "$target/$f"; fi
   done
-  systemctl --user restart allium-website.service || true
+  if ((restart_required)); then systemctl --user restart allium-website.service || true; fi
 }
 trap rollback ERR
 for f in "${changed[@]}"; do
@@ -46,7 +56,7 @@ for f in "${changed[@]}"; do
   cp "$release/$f" "$target/$f.next"
   mv "$target/$f.next" "$target/$f"
 done
-systemctl --user restart allium-website.service
+if ((restart_required)); then systemctl --user restart allium-website.service; fi
 ok=0
 for _ in {1..15}; do
   if curl -fsS --max-time 2 http://127.0.0.1:8787/healthz >/dev/null && curl -fsS --max-time 2 http://127.0.0.1:8787/claims/ | grep -F 'allium-unified-nav' >/dev/null; then ok=1; break; fi
@@ -54,4 +64,4 @@ for _ in {1..15}; do
 done
 [[ "$ok" == 1 ]]
 trap - ERR
-echo "Allium website release installed and HTTP health verified."
+if ((restart_required)); then echo "Allium website release installed and HTTP health verified."; else echo "Allium claims UI updated without a service restart; HTTP health verified."; fi

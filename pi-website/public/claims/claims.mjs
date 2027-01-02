@@ -19,17 +19,29 @@ function overlay(tiles,color,fill){
     }
   }ctx.stroke();
 }
-function marker(x,z,label,color,selected=false,drawDot=true){
+function marker(x,z,label,color,selected=false,drawDot=true,centerLabel=false){
   const [px,py]=screen(x/16,z/16);if(px<-30||px>width+30||py<-30||py>height+30)return;
   if(drawDot){ctx.beginPath();ctx.arc(px,py,selected?6:4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#130e20';ctx.lineWidth=1.6;ctx.stroke();}
   if(label){
     ctx.font='600 11px system-ui';const w=ctx.measureText(label).width+10,h=17;
     const candidates=[[px+8,py-13],[px-w-8,py-13],[px-w/2,py+8],[px-w/2,py-h-8]];
+    if(centerLabel)candidates.unshift([px-w/2,py-h/2]);
     for(const [x,y] of candidates){const lx=Math.max(2,Math.min(width-w-2,x)),ly=Math.max(2,Math.min(height-h-2,y));const rect={x:lx,y:ly,w,h};
       if(labelBoxes.some(r=>r.x<lx+w+3&&r.x+r.w+3>lx&&r.y<ly+h+3&&r.y+r.h+3>ly))continue;
       labelBoxes.push(rect);ctx.fillStyle='#14101fe6';ctx.fillRect(lx,ly,w,h);ctx.fillStyle='#fff';ctx.fillText(label,lx+5,ly+12);break;
     }
   }
+}
+function claimLabel(c){
+  if(!c.tiles?.length||!c.label)return;
+  const n=c.tiles.length,x=c.tiles.reduce((s,t)=>s+t[0]+.5,0)/n,z=c.tiles.reduce((s,t)=>s+t[1]+.5,0)/n;
+  // Anchor to a visible claimed chunk nearest the center, including irregular claims.
+  let nearest=null,distance=Infinity;
+  for(const [tx,tz] of c.tiles){
+    const [px,py]=screen(tx+.5,tz+.5);if(px+scale/2<0||px-scale/2>width||py+scale/2<0||py-scale/2>height)continue;
+    const d=(tx+.5-x)**2+(tz+.5-z)**2;if(d<distance){nearest=[tx+.5,tz+.5];distance=d;}
+  }
+  if(nearest)marker(nearest[0]*16,nearest[1]*16,c.label,c.mine?'#70e4e1':'#66aaff',false,false,true);
 }
 function paint(){
   if(!bounds)return;labelBoxes=[];scale=Math.min(width,height)/limits()*zoom;ctx.clearRect(0,0,width,height);
@@ -45,8 +57,11 @@ function paint(){
   if(hover&&scale>=5){const [x,y]=screen(...hover);ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.strokeRect(x,y,scale,scale);}
   for(const p of pois){
     for(const t of p.members??[])marker(t[0],t[1],'',p.color);
-    marker(p.x,p.z,p.short??p.label,p.color,false,!p.members?.length);
+    if(!p.members?.length)marker(p.x,p.z,'',p.color);
   }
+  // Prioritize player names over other labels; zoom in to reveal crowded labels.
+  for(const c of [...claims].sort((a,b)=>Number(b.mine)-Number(a.mine)))claimLabel(c);
+  for(const p of pois)marker(p.x,p.z,p.short??p.label,p.color,false,false);
   if(pin)marker((pin[0]+.5)*16,(pin[1]+.5)*16,'Your pin','#f1d5ff',true);
 }
 function update(){
