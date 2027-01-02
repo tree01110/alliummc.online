@@ -18,7 +18,7 @@ body.minecraft-theme {
   --mc-panel: #24202be9;
   --mc-title: #e9c5fa;
   background: linear-gradient(180deg, #14111a48, #13101bc9 60%, #100d16eb),
-              url('/assets/hero/season10-megabase-original.png') center center / cover no-repeat fixed, var(--bg);
+              url('/assets/hero/season10-castle-landscape-original.webp') center center / cover no-repeat fixed, var(--bg);
   color: var(--text);
   min-height: 100vh;
 }
