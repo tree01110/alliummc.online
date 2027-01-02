@@ -41,7 +41,7 @@ const css=`<style id="allium-unified-nav-style">
 // Only the current Season 14 tabs receive this presentation layer. Historic
 // archive routes, standalone embeds, and the original preview stay unchanged.
 const themedPaths = new Set(pages.map(([href]) => href.replace(/\/$/,'') || '/'));
-const themeLink = '<link id="allium-minecraft-theme" rel="stylesheet" href="/assets/minecraft-theme.css?v=20270102.2">';
+const themeLink = '<link id="allium-minecraft-theme" rel="stylesheet" href="/assets/minecraft-theme.css?v=20270102.3">';
 function injectMinecraftTheme(html, path) {
  if (!themedPaths.has(path)) return html;
  html = html.replace(/<body\b[^>]*>/i, tag => {
