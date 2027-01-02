@@ -397,18 +397,21 @@ body.minecraft-theme {
 .minecraft-theme :is(.mod-search,.roster-controls input,.roster-controls select,.shop-tools input[type="search"],.shop-tools select,.levels-toolbar input,.claims-inputs input,.claims-player-name input):focus {
   border-color: #c5a7d9; outline: 2px solid #c4f7ee; outline-offset: 1px;
 }
-.minecraft-theme :is(.levels-pagination button,.map-action,.claims-toolbar button,.claims-button,.claims-page #sign-out button,.selection-modes button,.recipe-close) {
+.minecraft-theme :is(.levels-pagination button,.map-action,.claims-toolbar button,.claims-button,.selection-modes button,.recipe-close),
+.minecraft-theme.claims-page #sign-out button {
   background: #44354f; color: #f7eefc; border: 1px solid #9378a6; border-radius: 1px;
   box-shadow: inset 0 2px #ffffff20,inset 0 -3px #22182c,0 2px #120c1c;
 }
-.minecraft-theme :is(.levels-pagination button,.map-action,.claims-toolbar button,.claims-button,.claims-page #sign-out button,.selection-modes button,.recipe-close):not(:disabled):hover {
+.minecraft-theme :is(.levels-pagination button,.map-action,.claims-toolbar button,.claims-button,.selection-modes button,.recipe-close):not(:disabled):hover,
+.minecraft-theme.claims-page #sign-out button:not(:disabled):hover {
   background: #5b446c; color: #fff9ff; border-color: #d1a4e6;
 }
 .minecraft-theme :is(.claims-button.claims-primary,.selection-modes button[aria-pressed="true"]) {
   background: #684880; color: #fff8ff; border-color: #d1a4e6; font-weight: 700;
 }
 .minecraft-theme :is(.levels-pagination button,.claims-button):disabled { opacity: .5; cursor: default; }
-.minecraft-theme :is(.shop-table-wrap,.shop-card,.shop-grid-empty,.market-stats>div,.player-card-main,.player-card-stats,#townList li,.levels-board,.claims-map,.claims-controls,.history-shot,.recipe-dialog,.tip) {
+.minecraft-theme :is(.shop-table-wrap,.shop-card,.shop-grid-empty,.market-stats>div,.player-card-main,.player-card-stats,.levels-board,.claims-map,.claims-controls,.history-shot,.recipe-dialog,.tip),
+.minecraft-theme #townList li {
   background: var(--mc-panel); border: 1px solid var(--mc-edge); border-radius: 2px;
   box-shadow: inset 0 2px var(--mc-light),inset 0 -3px #0e0a165c,0 3px #100b1799;
 }
@@ -544,4 +547,18 @@ body.minecraft-theme.map-page {
   .minecraft-theme .levels-heading h1 { font-size: clamp(27px,7.8vw,40px); }
   .minecraft-theme .claims-controls { padding: 12px; }
   .minecraft-theme .claims-title h1 { font-size: clamp(27px,8vw,38px); }
+}
+
+/* Final visual checks: allow the catalog to adapt to the actual content width,
+   align player cards in each row, and clearly distinguish the selected tool. */
+.minecraft-theme #plugins .mod-grid {
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,108px),1fr));
+  gap: 8px;
+}
+.minecraft-theme #plugins .mod-tile { min-height: 112px; padding: 8px 5px; }
+.minecraft-theme #plugins .mod-tile .mod-name { font-size: 12px; min-height: 40px; height: auto; }
+.minecraft-theme .player-card-main { height: 100%; }
+.minecraft-theme.claims-page .selection-modes button[aria-pressed="true"] {
+  background: #b994d2; color: #21132e; border-color: #ecd2ff;
+  box-shadow: inset 0 2px #ffffff50,inset 0 -3px #75578d,0 2px #120c1c;
 }
