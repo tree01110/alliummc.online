@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Allium | Minecraft design preview</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="A vanilla Java SMP focused on community, towns, building, technical redstone, and economy.">
+  <meta name="theme-color" content="#0b0718">
+  <link rel="icon" href="/assets/allium-flower.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/homepage.css">
+<style>
+.home-hero.home-showcase{display:flex;align-items:flex-end;justify-content:flex-start;min-height:clamp(390px,42vw,550px);padding:clamp(18px,3vw,36px);background:#130d24;isolation:isolate}
+.home-showcase .showcase-photos{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.home-showcase .showcase-photos img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;opacity:0;transition:opacity 1s ease}
+.home-showcase .showcase-photos img.is-current{opacity:1}
+.home-showcase::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0805148c 0%,#08051414 58%,transparent 100%);pointer-events:none}
+.home-showcase .showcase-copy{position:relative;max-width:min(100%,550px);padding:clamp(20px,3vw,30px);background:linear-gradient(115deg,#0c081bd4,#0c081b8c);border:1px solid #ece4ff24;border-radius:4px;box-shadow:0 10px 35px #0004;backdrop-filter:blur(3px);color:#fff}
+.home-showcase .eyebrow{color:#cbdbff;text-shadow:0 1px 7px #000}
+.home-showcase h1{font-size:clamp(42px,6vw,82px);line-height:.97}
+.home-showcase .home-season{color:#f3eaff;text-shadow:0 2px 6px #0008}
+.home-showcase .home-intro{color:#f6f0ff;max-width:44ch}
+.home-showcase .showcase-copy p:last-child{margin:18px 0 0}
+.home-showcase .showcase-controls{position:absolute;top:14px;right:14px;display:flex;gap:5px;align-items:center;background:#0c081bd0;border:1px solid #ece4ff24;border-radius:5px;padding:4px;z-index:2}
+.home-showcase .showcase-controls button{border:0;background:transparent;color:white;font:700 17px/1 system-ui,sans-serif;width:34px;height:34px;cursor:pointer;border-radius:3px}
+.home-showcase .showcase-controls button:hover,.home-showcase .showcase-controls button:focus-visible{background:#8a56c9;outline:2px solid #fff;outline-offset:1px}
+.home-showcase .showcase-controls[hidden]{display:none}
+@media(max-width:650px){.home-hero.home-showcase{min-height:440px;padding:12px;align-items:flex-end}.home-showcase .showcase-copy{padding:17px;width:100%;max-width:none}.home-showcase h1{font-size:clamp(35px,11vw,60px)}.home-showcase .home-season{font-size:clamp(17px,5vw,25px);margin-top:8px}.home-showcase .home-intro{font-size:14px;margin-top:13px}.home-showcase .showcase-copy p:last-child{margin-top:14px}.home-showcase .showcase-copy .button{max-width:100%;white-space:normal;font-size:13px;line-height:1.3;text-align:center}.home-showcase .showcase-controls{top:10px;right:10px}}
+@media(prefers-reduced-motion:reduce){.home-showcase .showcase-photos img{transition:none}}
+</style>
+<style>
+.home-layout .button,.home-layout .home-address button,.home-layout .home-sidebar .home-side-link[href*="discord.gg"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 15px;border:1px solid #795db4;border-radius:6px;background:linear-gradient(90deg,#16d7ff,#b72fff,#ef2ce5);color:#080615;font:750 14px/1.3 system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:none;text-align:center}
+.home-layout .button:hover,.home-layout .home-address button:hover,.home-layout .home-sidebar .home-side-link[href*="discord.gg"]:hover{filter:brightness(1.12);text-decoration:none}
+.home-layout .button img{width:22px;height:22px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}
+.home-layout .home-address{gap:8px}.home-layout .home-address button{min-height:36px;padding:7px 12px;font-size:13px}
+.home-layout .home-sidebar .home-side-link[href*="discord.gg"]::before{content:"";width:22px;height:22px;background:url('/assets/discord-icon.png') center/contain no-repeat;flex-shrink:0}
+.home-layout .home-steps li p{margin-top:0}.home-layout .home-steps li h3+p{margin-top:4px}.home-layout .home-step-discord{margin-top:12px}
+@media(max-width:650px){.home-layout .home-address{max-width:100%}.home-layout .home-address code{font-size:13px}.home-layout .home-address button{min-height:36px}}
+</style>
+  <link rel="stylesheet" href="/assets/minecraft-preview/theme.css?v=1">
+</head>
+<body class="minecraft-theme">
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><img alt="" src="/assets/allium-flower.png"><span class="brand-allium">ALLIUM</span><b class="brand-season">SEASON 14</b></a>
+      <div class="nav-links"><a href="/" aria-current="page">HOME</a><a href="/plugins/">PLUGINS</a><a href="/map/">MAP</a><a href="/players/">PLAYERS</a><a href="/shops/">SHOPS</a><a href="/history/">HISTORY</a></div>
+      <div class="nav-socials">
+        <a href="https://discord.gg/eySfvMJ" rel="noopener" target="_blank" title="Discord"><img alt="Discord" src="/assets/discord-icon.png"></a>
+        <a href="https://www.instagram.com/allium.server/" rel="noopener" target="_blank" title="Instagram"><img alt="Instagram" src="/assets/instagram-icon.png"></a>
+        <a href="https://alliummc.buycraft.net/" rel="noopener" target="_blank" title="Donate"><img alt="Donate" src="/assets/donate-icon.png"></a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap home-layout" data-homepage>
+    <section class="home-hero home-showcase" aria-labelledby="home-title">
+      <div class="showcase-photos" aria-hidden="true">
+        <img class="is-current" src="/assets/history/066f0964-2cd9-400f-ae5c-e9ac92a5851b.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+        <img alt="">
+      </div>
+      <div class="showcase-copy">
+        <p class="eyebrow">MINECRAFT JAVA SURVIVAL</p>
+        <h1 id="home-title"><span class="gradient-text">ALLIUM</span><span class="home-season">Season 14</span></h1>
+        <p class="home-intro">Vanilla SMP focused on a (somewhat) mature tight knit community, towns, building, technical redstone, and economy.</p>
+        <p><a class="button" href="/claims/">Explore the Season 14 claim map</a></p>
+      </div>
+      <div class="showcase-controls" aria-label="Archive slideshow controls" hidden>
+        <button type="button" data-showcase-prev aria-label="Previous screenshot" title="Previous screenshot">‹</button>
+        <button type="button" data-showcase-pause aria-label="Pause slideshow" title="Pause slideshow">Ⅱ</button>
+        <button type="button" data-showcase-next aria-label="Next screenshot" title="Next screenshot">›</button>
+      </div>
+    </section>
+
+
+    <div class="home-content">
+      <section class="home-launch" aria-labelledby="season-release-title"><div class="home-launch-info"><span class="home-launch-kicker">SEASON 14</span><h2 id="season-release-title">Launch countdown</h2><p id="seasonReleaseDate"><time datetime="2027-01-09T16:00:00Z">January 9, 2027 · 11:00 AM ET</time></p><p id="seasonBuildDate">Spawn building &amp; land reservations: <time datetime="2027-01-02T16:00:00Z">Jan 2 · 11:00 AM ET</time></p></div><div class="home-countdown" aria-label="Time until launch"><div><b id="launchDays">—</b><span>Days</span></div><div><b id="launchHours">—</b><span>Hours</span></div><div><b id="launchMins">—</b><span>Min</span></div><div><b id="launchSecs">—</b><span>Sec</span></div></div></section>
+      <section class="home-world" aria-labelledby="live-world-title">
+        <h2 id="live-world-title">Live from Allium</h2>
+        <dl class="home-world-stats" aria-label="Latest Season 14 stats">
+          <div><dt><a href="/players/">Public towns</a></dt><dd id="liveTownCount">—</dd></div>
+          <div><dt><a href="/players/">Hours played</a></dt><dd id="livePlaytime">—</dd></div>
+          <div><dt><a href="/shops/">Stocked shops</a></dt><dd id="liveShopCount">—</dd></div>
+          <div><dt><a href="/shops/">Items sold</a></dt><dd id="liveItemsSold">—</dd></div>
+        </dl>
+        <p id="liveWorldStatus" role="status">Loading server stats…</p>
+      </section>
+      <section class="home-greylist" id="how-to-join" aria-labelledby="greylist-title">
+        <h2 id="greylist-title">Want to join us?</h2>
+        <ol class="home-steps">
+          <li><span class="home-icon" aria-hidden="true">⌁</span><div><p>We use a greylist. You're welcome to join and look around, but you won't be able to interact with the world until staff approve your application.</p><div class="home-address home-step-address"><code>play.alliummc.online</code><button class="button" type="button" data-copy-address aria-label="Copy server address">Copy</button></div></div></li>
+          <li><span class="home-icon home-icon-violet" aria-hidden="true">✎</span><div><p>Join our Discord and complete a quick application. It takes less than two minutes.</p><a class="button home-step-discord" href="https://discord.gg/eySfvMJ"><img src="/assets/discord-icon.png" alt="" width="22" height="22">Join Discord</a></div></li>
+          <li><span class="home-icon home-icon-green" aria-hidden="true">✓</span><div><h3>Start playing</h3><p>Once staff approve your application, you can build, break blocks, and interact as a member.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="home-explore" aria-labelledby="explore-title">
+        <h2 id="explore-title">Explore Allium</h2>
+        <div class="home-links">
+          <a class="card" href="/shops/"><span class="home-icon home-icon-gold" aria-hidden="true">◆</span><div><h3>Player shops</h3><p>Browse live stock and compare prices.</p></div><span class="home-link-arrow" aria-hidden="true">↗</span></a>
+          <a class="card" href="/players/"><span class="home-icon home-icon-violet" aria-hidden="true">⚑</span><div><h3>Players &amp; towns</h3><p>Meet the players and see who lives where.</p></div><span class="home-link-arrow" aria-hidden="true">↗</span></a>
+          <a class="card" href="/map/"><span class="home-icon home-icon-green" aria-hidden="true">⌖</span><div><h3>BlueMap</h3><p>Explore the world from your browser.</p></div><span class="home-link-arrow" aria-hidden="true">↗</span></a>
+          <a class="card" href="/plugins/"><span class="home-icon" aria-hidden="true">⚒</span><div><h3>Plugins &amp; crafting</h3><p>See the plugins and recipe changes for Season 14.</p></div><span class="home-link-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <a class="card home-archive" href="/history/" id="archiveCard">
+        <div><span class="home-icon home-icon-violet" aria-hidden="true">◷</span><h2>Allium history</h2><p id="archiveCaption">Browse the server archive</p></div>
+        <img alt="Screenshot from the Allium archive" id="archiveImage" loading="lazy">
+      </a>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><span>ALLIUM SEASON 14</span><a class="preview-return" href="/">Design preview · Back to current site</a><span>PLAY.ALLIUMMC.ONLINE</span></div></footer>
+  <script src="/site.js?v=map-launch"></script>
+<script>
+(() => {
+  const hero = document.querySelector('.home-showcase');
+  if (!hero) return;
+  const slides = ["/assets/history/066f0964-2cd9-400f-ae5c-e9ac92a5851b.webp","/assets/history/season-13-spawn-boats.webp","/assets/history/season-13-aircraft.webp","/assets/history/2025-06-29_20.29.13.webp","/assets/history/2023-10-14_18.23.45.webp","/assets/history/2023-04-03_21.06.59.webp","/assets/history/2025-06-19_19.50.19.webp","/assets/history/5bd25708-23b2-4533-bc5f-bc628bac2a62.webp","/assets/history/2024-01-19_15.21.28.webp","/assets/history/2025-08-03_11.20.32.webp","/assets/history/2025-06-29_20.22.12.webp","/assets/history/2024-08-01_20.51.39.webp","/assets/history/2024-12-02_01.53.07.webp","/assets/history/2022-04-10_21.52.49.webp","/assets/history/2024-10-12_20.53.20.webp"];
+  const photos = [...hero.querySelectorAll('.showcase-photos img')];
+  const controls = hero.querySelector('.showcase-controls');
+  const pauseButton = hero.querySelector('[data-showcase-pause]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0, front = 0, paused = motion.matches, timer, busy = false;
+  const interval = 7000;
+  const preload = i => { const img = new Image(); img.src = slides[(i + slides.length) % slides.length]; };
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused && !document.hidden) timer = setTimeout(() => show(current + 1), interval);
+  }
+  function syncPause() {
+    pauseButton.textContent = paused ? '▶' : 'Ⅱ';
+    const action = paused ? 'Play slideshow' : 'Pause slideshow';
+    pauseButton.setAttribute('aria-label', action);
+    pauseButton.title = action;
+    schedule();
+  }
+  async function show(n) {
+    if (busy) return;
+    busy = true;
+    clearTimeout(timer);
+    const next = (n + slides.length) % slides.length;
+    const back = 1 - front;
+    try {
+      photos[back].src = slides[next];
+      await photos[back].decode();
+      photos[back].classList.add('is-current');
+      photos[front].classList.remove('is-current');
+      front = back;
+      current = next;
+      preload(current + 1);
+    } catch { current = next; }
+    finally { busy = false; schedule(); }
+  }
+  hero.querySelector('[data-showcase-prev]').addEventListener('click', () => show(current - 1));
+  hero.querySelector('[data-showcase-next]').addEventListener('click', () => show(current + 1));
+  pauseButton.addEventListener('click', () => { paused = !paused; syncPause(); });
+  document.addEventListener('visibilitychange', schedule);
+  motion.addEventListener('change', () => { paused = motion.matches; syncPause(); });
+  controls.hidden = false;
+  preload(1);
+  syncPause();
+})();
+</script>
+<script>
+(() => {
+ const launch=Date.parse('2027-01-09T16:00:00Z'),build=Date.parse('2027-01-02T16:00:00Z');
+ const title=document.getElementById('season-release-title'),date=document.getElementById('seasonReleaseDate'),buildDate=document.getElementById('seasonBuildDate'),counter=document.querySelector('.home-countdown');
+ const ids=['launchDays','launchHours','launchMins','launchSecs'];
+ function update(){
+  const now=Date.now(),elapsed=now>=launch,s=Math.floor(Math.abs(now-launch)/1000);
+  title.textContent=elapsed?'Season 14 elapsed':'Launch countdown';
+  date.firstElementChild.textContent=elapsed?'Scheduled launch: January 9, 2027 · 11:00 AM ET':'January 9, 2027 · 11:00 AM ET';
+  buildDate.hidden=now>=build;
+  counter.setAttribute('aria-label',elapsed?'Elapsed time since scheduled launch':'Time until scheduled launch');
+  [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,i)=>document.getElementById(ids[i]).textContent=String(v).padStart(2,'0'));
+ }
+ update();setInterval(()=>{if(!document.hidden)update()},1000);document.addEventListener('visibilitychange',update);
+})();
+</script></body>
+</html>

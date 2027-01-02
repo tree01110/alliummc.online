@@ -1,0 +1,337 @@
+/* Allium — Minecraft-inspired visual theme. Additive, scoped to minecraft-theme.
+   Uses Allium's own screenshots and the project's existing Minecraft Seven font. */
+body.minecraft-theme {
+  --bg: #121018;
+  --bg2: #1d1925;
+  --panel: #22202a;
+  --panel2: #2e2937;
+  --text: #f5f1f8;
+  --muted: #cdc5d6;
+  --cyan: #9ce4d9;
+  --purple: #b786e7;
+  --pink: #e6a0e8;
+  --line: #51485e;
+  --mc-edge: #62566d;
+  --mc-light: #ffffff13;
+  --mc-shadow: #09070dcc;
+  --mc-surface: #211d29e8;
+  --mc-panel: #24202be9;
+  --mc-title: #e9c5fa;
+  background: linear-gradient(180deg, #14111a48, #13101bc9 60%, #100d16eb),
+              url('/assets/hero/season13-6.webp') center center / cover no-repeat fixed, var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+.minecraft-theme .site-nav {
+  background: #201b29f5;
+  border-bottom: 3px solid #45344f;
+  box-shadow: inset 0 1px #ffffff18, 0 4px 12px #08060b66;
+  backdrop-filter: none;
+}
+.minecraft-theme .brand .brand-allium {
+  background: none;
+  color: #f3d8ff;
+  -webkit-text-fill-color: #f3d8ff;
+  text-shadow: 0 2px #110d19, 2px 2px #110d19;
+}
+.minecraft-theme .brand .brand-season {
+  color: #c9b9d8 !important;
+  -webkit-text-fill-color: #c9b9d8 !important;
+  letter-spacing: .04em;
+}
+.minecraft-theme .brand img { border-radius: 0; image-rendering: pixelated; }
+.minecraft-theme .nav-links a {
+  padding: 7px 6px;
+  color: #e1dae8;
+  text-shadow: 0 2px #15101d;
+  position: relative;
+}
+.minecraft-theme .nav-links a:hover,
+.minecraft-theme .nav-links a.active,
+.minecraft-theme .nav-links a[aria-current="page"] {
+  color: #f4cafa;
+  text-shadow: 0 2px #160f1b;
+}
+.minecraft-theme .nav-links a.active::before,
+.minecraft-theme .nav-links a[aria-current="page"]::before {
+  position: absolute; content: ""; height: 3px; inset: auto 6px 0;
+  background: #d69aeb;
+}
+.minecraft-theme .nav-socials { border-left-color: #57475f; }
+.minecraft-theme .nav-socials a,
+.minecraft-theme .allium-unified-nav .allium-hamburger,
+.minecraft-theme .allium-unified-nav .allium-mobile-panel,
+.minecraft-theme .allium-unified-nav .allium-mobile-panel a { border-radius: 2px; }
+.minecraft-theme .allium-unified-nav .nav-socials .nav-donate {
+  background: #513660;
+  border: 1px solid #a47cb7;
+  border-radius: 1px;
+  box-shadow: inset 0 2px #ffffff22, inset 0 -3px #1c1427, 0 2px #100b14;
+  color: #fff5fb;
+}
+.minecraft-theme .allium-unified-nav .nav-socials .nav-donate:hover { background: #694777; }
+.minecraft-theme .allium-unified-nav .allium-hamburger {
+  background: #352b40; border-color: #74607e;
+}
+.minecraft-theme .allium-unified-nav .allium-mobile-panel { background: #211a2a; border-color: #776181; }
+.minecraft-theme .gradient-text {
+  background: linear-gradient(180deg, #fff4ff 12%, #e9c1f6 62%, #c98be1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.minecraft-theme .page h1,
+.minecraft-theme .section-title {
+  font-family: var(--pixel-font);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.12;
+  text-shadow: none;
+}
+.minecraft-theme .eyebrow { color: #dad0e4; font-weight: 750; letter-spacing: .12em; }
+.minecraft-theme .card,
+.minecraft-theme .notice,
+.minecraft-theme .mod-tile,
+.minecraft-theme .roster-player {
+  background: var(--mc-panel);
+  border: 1px solid var(--mc-edge);
+  border-radius: 2px;
+  box-shadow: inset 0 2px var(--mc-light), inset 0 -3px #0c091255, 0 3px #100c16a6;
+}
+.minecraft-theme .card:hover, .minecraft-theme .mod-tile:hover {
+  border-color: #ad8cba;
+  box-shadow: inset 0 2px #ffffff16, inset 0 -3px #100b186b, 0 3px #100c16a6;
+}
+.minecraft-theme .button,
+.minecraft-theme .button.secondary {
+  border-radius: 1px;
+  background: #5c4072;
+  color: #fff6ff;
+  border: 1px solid #b48bc9;
+  font-weight: 700;
+  box-shadow: inset 0 2px #ffffff26, inset 0 -3px #271a35, 0 3px #110b1c;
+}
+.minecraft-theme .button:hover { filter: brightness(1.12); }
+.minecraft-theme .button:active { box-shadow: inset 0 2px #271a35; transform: translateY(1px); }
+.minecraft-theme :focus-visible { outline: 2px solid #c4f7ee; outline-offset: 3px; }
+.minecraft-theme footer {
+  background: #17121ee8;
+  border-top: 2px solid #47374e;
+  padding-block: 24px;
+}
+
+/* Home: a framed, atmospheric window into the actual Allium world. */
+.minecraft-theme .home-layout {
+  width: min(1180px, calc(100% - 40px));
+  margin: 30px auto 48px;
+  padding: 18px;
+  gap: 22px;
+  background: #17141ee0;
+  border: 1px solid #8a7a94;
+  border-radius: 3px;
+  box-shadow: 0 0 0 3px #1a1425a8, inset 0 2px #ffffff14, 0 16px 50px #0a071366;
+  grid-template-columns: minmax(0,1fr) minmax(245px,278px);
+}
+.minecraft-theme .home-layout .home-hero.home-showcase {
+  min-height: clamp(350px, 33vw, 430px);
+  padding: 22px;
+  border-radius: 1px;
+  border: 1px solid #776684;
+  box-shadow: inset 0 2px #ffffff15, 0 3px #0c0914;
+  background: #342a3e;
+}
+.minecraft-theme .home-showcase::before {
+  background: linear-gradient(0deg,#110d1cc7 0%,#17112048 43%,transparent 80%);
+}
+.minecraft-theme .home-showcase .showcase-copy {
+  max-width: min(100%, 510px);
+  padding: 22px 24px;
+  background: #1c1824df;
+  border: 1px solid #8c7a98;
+  border-radius: 1px;
+  box-shadow: inset 0 2px #ffffff17, 0 3px 0 #140e1aba, 0 8px 20px #0005;
+  backdrop-filter: none;
+}
+.minecraft-theme .home-showcase .eyebrow {
+  color: #e5d2ed;
+  font-size: .78rem;
+  text-shadow: 0 1px #000;
+  margin-bottom: 10px;
+}
+.minecraft-theme .home-showcase h1 {
+  font-size: clamp(40px, 5.2vw, 72px);
+  font-family: var(--pixel-font);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+.minecraft-theme .home-showcase h1 .gradient-text {
+  filter: drop-shadow(3px 3px #251630);
+}
+.minecraft-theme .home-showcase .home-season {
+  color: #e4c2f7;
+  font: 400 clamp(20px,2.4vw,28px)/1.1 var(--pixel-font);
+  letter-spacing: .02em;
+  margin-top: 8px;
+  text-shadow: 2px 2px #21172b;
+}
+.minecraft-theme .home-showcase .home-intro {
+  color: #f2edf4;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-top: 14px;
+  max-width: 45ch;
+}
+.minecraft-theme .home-showcase .showcase-controls {
+  background: #25202ced;
+  border: 1px solid #ad96b6;
+  border-radius: 1px;
+  box-shadow: inset 0 1px #ffffff22, 0 2px #211328;
+}
+.minecraft-theme .home-showcase .showcase-controls button { border-radius: 0; }
+.minecraft-theme .home-showcase .showcase-controls button:hover,
+.minecraft-theme .home-showcase .showcase-controls button:focus-visible { background: #6c4d82; }
+.minecraft-theme .home-content { gap: 19px; }
+.minecraft-theme .home-sidebar,
+.minecraft-theme .home-greylist,
+.minecraft-theme .home-world,
+.minecraft-theme .home-explore,
+.minecraft-theme .home-launch,
+.minecraft-theme .home-archive {
+  border: 1px solid var(--mc-edge);
+  border-radius: 2px;
+  background: var(--mc-surface);
+  box-shadow: inset 0 2px var(--mc-light), inset 0 -3px #0e0a165c, 0 3px #100b17;
+}
+.minecraft-theme .home-world, .minecraft-theme .home-explore { padding: 18px; }
+.minecraft-theme .home-greylist { padding: 20px; }
+.minecraft-theme .home-content h2 {
+  font-family: var(--pixel-font);
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: clamp(20px, 2.1vw, 27px);
+  line-height: 1.15;
+  color: var(--mc-title);
+  text-shadow: 2px 2px #100b16;
+}
+.minecraft-theme :is(.home-world,.home-explore,.home-greylist) > h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #5d4c69;
+}
+.minecraft-theme :is(.home-world,.home-explore,.home-greylist) > h2::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  background: #c48be7;
+  box-shadow: inset 0 2px #f9d5ffa0, 2px 2px #0d0814;
+}
+.minecraft-theme .home-content h3 { color: #f0dbfa; }
+.minecraft-theme .home-content p { color: #ded6e4; }
+.minecraft-theme .home-sidebar {
+  top: 98px;
+  background: #221d2af2;
+}
+.minecraft-theme .home-side-section + .home-side-section { border-color: #594d65; }
+.minecraft-theme .home-sidebar h2 {
+  font: 400 18px/1.2 var(--pixel-font);
+  color: #f0d6fc;
+  text-shadow: 1px 2px #130d19;
+}
+.minecraft-theme .home-icon {
+  color: #b0efec;
+  background: #344752;
+  border: 1px solid #77939a;
+  border-radius: 1px;
+  box-shadow: inset 0 2px #ffffff23, inset 0 -3px #0005;
+}
+.minecraft-theme .home-icon-violet { color: #e6c0f5; background: #4c345d; border-color: #9b78ae; }
+.minecraft-theme .home-icon-green { color: #b6ebd4; background: #314b42; border-color: #6c9b83; }
+.minecraft-theme .home-icon-gold { color: #f4d69e; background: #5b4b35; border-color: #a58b63; }
+.minecraft-theme .home-address {
+  background: #120f1ae6;
+  border: 1px solid #6b5678;
+  border-radius: 1px;
+  box-shadow: inset 0 2px #09070f;
+}
+.minecraft-theme .home-address code { color: #d6f5eb; }
+.minecraft-theme .home-layout .button,
+.minecraft-theme .home-layout .home-address button,
+.minecraft-theme .home-layout .home-sidebar .home-side-link[href*="discord.gg"] {
+  background: #604276;
+  color: #fff9ff;
+  border: 1px solid #b98bd4;
+  border-radius: 1px;
+  font-weight: 700;
+  box-shadow: inset 0 2px #ffffff2c, inset 0 -3px #281a38, 0 3px #120c1c;
+}
+.minecraft-theme .home-layout .home-address button { background: #494154; border-color: #9a88a8; }
+.minecraft-theme .home-layout .home-sidebar .home-side-link[href*="discord.gg"] { background: #514a93; border-color: #a8a1e3; }
+.minecraft-theme .home-launch { padding: 16px 18px; box-shadow: inset 4px 0 #c18ce7, inset 0 2px #ffffff0d,0 3px #100b17; }
+.minecraft-theme .home-launch .home-launch-info h2 { font:400 clamp(20px,2vw,25px)/1.15 var(--pixel-font); }
+.minecraft-theme .home-launch-kicker { color: #e6bdff; }
+.minecraft-theme .home-countdown > div,
+.minecraft-theme .home-discord-counts > div {
+  background: #15111d;
+  border: 1px solid #62516f;
+  box-shadow: inset 0 2px #0a0811, inset 0 -1px #ffffff14;
+}
+.minecraft-theme .home-countdown b { font:400 clamp(21px,2.3vw,29px)/1.15 var(--pixel-font); color: #a7eadc; }
+.minecraft-theme .home-countdown span { font-size: .69rem; color: #e0d4e7; }
+.minecraft-theme .home-world-stats { border: 0; gap: 8px; }
+.minecraft-theme .home-world-stats > div {
+  background: #18141fe8;
+  border: 1px solid #5b4d65;
+  padding: 11px 10px;
+  box-shadow: inset 0 2px #ffffff0c, inset 0 -2px #100a17a6;
+}
+.minecraft-theme .home-world-stats dd { color: #a3eadd; font: 400 24px/1.3 var(--pixel-font); }
+.minecraft-theme .home-world-stats dt { color: #d9d0e2; font-size: .9rem; }
+.minecraft-theme .home-world p[role="status"] { font-size: .9rem; margin-top: 12px; }
+.minecraft-theme .home-links .card {
+  background: #2b2633;
+  border: 1px solid #6f5e7a;
+  border-radius: 1px;
+  box-shadow: inset 0 2px #f3ddff13, inset 0 -3px #14101d, 0 2px #0b0711;
+}
+.minecraft-theme .home-links .card:hover { border-color: #d59df4; background: #342a40; }
+.minecraft-theme .home-links .card h3 { color: #f6d9ff; }
+.minecraft-theme .home-link-arrow { color: #c3a7d7; }
+.minecraft-theme .home-archive h2 { font-size: 23px; margin-bottom: 6px; }
+.minecraft-theme .home-archive img { border-left: 1px solid #776087; }
+.minecraft-theme .home-archive > div { padding: 20px; }
+.minecraft-theme .preview-return {
+  color: #dbc8e7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Preserve responsive grid and touch controls; never obscure live functionality. */
+@media (max-width: 900px) {
+  .minecraft-theme .home-layout { grid-template-columns: minmax(0,1fr); padding: 14px; gap: 17px; margin-top: 20px; }
+  .minecraft-theme .home-layout .home-sidebar { position: static; }
+  .minecraft-theme .home-sidebar h2 { font-size: 16px; }
+  .minecraft-theme .home-side-section { padding: 14px; }
+  .minecraft-theme .home-layout .home-hero.home-showcase { min-height: 380px; }
+}
+@media (max-width: 650px) {
+  body.minecraft-theme { background-attachment: scroll; background-position: center top; background-size: auto 800px, auto 800px; }
+  .minecraft-theme .home-layout { width: calc(100% - 20px); margin: 12px auto 28px; padding: 10px; gap: 15px; }
+  .minecraft-theme .home-layout .home-hero.home-showcase { min-height: 395px; padding: 12px; }
+  .minecraft-theme .home-showcase .showcase-copy { width: 100%; padding: 17px; }
+  .minecraft-theme .home-showcase h1 { font-size: clamp(36px,11vw,52px); }
+  .minecraft-theme .home-showcase .home-season { font-size: 21px; }
+  .minecraft-theme .home-showcase .home-intro { font-size: 15px; }
+  .minecraft-theme .home-content { gap: 15px; }
+  .minecraft-theme .home-world, .minecraft-theme .home-explore, .minecraft-theme .home-greylist { padding: 15px; }
+  .minecraft-theme .home-launch { padding: 16px; }
+  .minecraft-theme .home-world-stats > div:nth-child(3) { border-inline-start: 1px solid #5b4d65; }
+  .minecraft-theme .home-archive { grid-template-columns: 1fr; }
+  .minecraft-theme .home-archive img { border-left: 0; border-top: 1px solid #776087; max-height: 170px; }
+  .minecraft-theme .home-countdown b { font-size: 24px; }
+  .minecraft-theme .home-countdown span { font-size: .7rem; }
+}
