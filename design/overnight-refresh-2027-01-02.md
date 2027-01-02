@@ -13,3 +13,5 @@ Rollback baseline: `4c997fb608c6bbb975e839cb13a6c526e3f125ab` (pre-change main).
 - `node pi-website/verify.mjs`: pass (claim privacy/persistence, protected areas, unified navigation, theme scope and idempotence).
 - Chromium isolated Pi-style server: home, plugins, map, players, levels, shops, history and claims each return 200 at 1440×900 and 390×844, all seven icons loaded, no horizontal overflow. Verified navigation, mobile drawer, social actions, hidden Claims tab and a test leaderboard row. External services were isolated; these checks do not establish live service status.
 - Deployment: the existing Pi sync service pulls main, validates and backs up managed source, and restarts the website; confirm the public CSS cache version and asset bytes after sync. No production config changed.
+
+- Production Pi synced the new theme; Cloudflare retained an old image under `?v=3` after a pre-sync request. A unique commit-based icon cache key avoids that stale edge response without altering cache settings or any functionality.
