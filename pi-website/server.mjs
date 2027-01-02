@@ -7,6 +7,7 @@ import {createClaimStore,createClaimsHandler,loadIPSecret} from './claims-api.mj
 import {protectedConfigured} from './rules.mjs';
 import {loadJson} from './storage.mjs';
 import {injectNavigation} from './navigation.mjs';
+import {archivePhotos,filterArchive,createHistoryStore,createHistoryHandler,isHistoryCallback} from './history-api.mjs';
 export {injectNavigation} from './navigation.mjs';
 const BASE=path.dirname(fileURLToPath(import.meta.url));
 const ALLOWED_DIRS=new Set(['assets','archive','claims','download','events','history','map','mods','players','plugins','shops','levels']);
@@ -30,12 +31,14 @@ function confinedFile(root,relative){
   }catch{return null;}
 }
 function reply(res,status,data,headers={}){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...headers});res.end(JSON.stringify(data));}
-function serveFile(req,res,entry,pathname){
+function serveFile(req,res,entry,pathname,historyStore){
   const {file,stat}=entry,ext=path.extname(file).toLowerCase(),type=MIME[ext];
   if(!type)return reply(res,404,{error:'Not found.'});
   const headers={'Content-Type':type,'X-Content-Type-Options':'nosniff','Cache-Control':ext==='.html'?'no-cache':ext==='.json'?'no-cache':'public, max-age=3600'};
   if(ext==='.html'){
-    const body=Buffer.from(injectNavigation(fs.readFileSync(file,'utf8'),pathname));
+    let html=fs.readFileSync(file,'utf8');
+    if(staticPath(pathname)==='history/index.html')html=filterArchive(html,historyStore.hidden());
+    const body=Buffer.from(injectNavigation(html,pathname));
     res.writeHead(200,{...headers,'Content-Length':body.length});
     return res.end(req.method==='HEAD'?undefined:body);
   }
@@ -61,6 +64,10 @@ export function createWebsite({base=BASE,config=null,env=process.env,fetcher=fet
   const mapFile=path.join(base,'public','claims','reservations.json');
   const protectedAreas=fs.existsSync(mapFile)?JSON.parse(fs.readFileSync(mapFile,'utf8')).protectedAreas:[];
   const claims=createClaimsHandler({cfg,flowersDir,protectedAreas,store:createClaimStore(path.join(base,'data','claims.json')),env,fetcher,ipSecret:loadIPSecret(path.join(base,'data','claim-ip.key'))});
+  const historyPage=path.join(source,'history','index.html');
+  const archive=archivePhotos(fs.existsSync(historyPage)?fs.readFileSync(historyPage,'utf8'):'');
+  const historyStore=createHistoryStore(path.join(base,'data','history'),archive,path.join(source,'assets','history'));
+  const history=createHistoryHandler({cfg,flowersDir,store:historyStore,env,fetcher});
   // Check the separate HTTPS map origin at most once every 30 seconds.
   // The browser fetches tiles directly from that origin, never from the website API.
   let mapProbe={available:false,expires:0},mapPending=null;
@@ -91,6 +98,7 @@ export function createWebsite({base=BASE,config=null,env=process.env,fetcher=fet
       if(url.pathname==='/api/levels'&&req.method==='GET'){
         const data=levels(url);return reply(res,data?200:503,data??{error:'Waiting for Flowers to export the leaderboard.'});
       }
+      if(url.pathname==='/api/history'||url.pathname.startsWith('/api/history/')||isHistoryCallback(url))return await history(req,res,url);
       if(url.pathname==='/api/season14-claims'||url.pathname.startsWith('/api/season14-claims/'))return await claims(req,res,url);
       if(!['GET','HEAD'].includes(req.method))return reply(res,405,{error:'Method not allowed.'});
       const relative=staticPath(url.pathname);
@@ -99,7 +107,7 @@ export function createWebsite({base=BASE,config=null,env=process.env,fetcher=fet
       if(entry?.stat.isDirectory()&&!url.pathname.endsWith('/')){
         res.writeHead(308,{Location:url.pathname+'/'+url.search});return res.end();
       }
-      if(entry?.stat.isFile())return serveFile(req,res,entry,url.pathname);
+      if(entry?.stat.isFile())return serveFile(req,res,entry,url.pathname,historyStore);
       const notFound=confinedFile(source,'404.html');
       if(notFound){const data=Buffer.from(injectNavigation(fs.readFileSync(notFound.file,'utf8'),url.pathname));res.writeHead(404,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});return res.end(req.method==='HEAD'?undefined:data);}
       return reply(res,404,{error:'Not found.'});

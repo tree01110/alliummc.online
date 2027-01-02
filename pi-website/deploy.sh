@@ -7,7 +7,7 @@ node_bin="$HOME/.local/flowers-node/bin/node"
 [[ -x "$node_bin" ]] || node_bin="$(command -v node)"
 exec 9>"$target/.website-deploy.lock"
 flock -n 9 || { echo "Another website deployment is running."; exit 0; }
-files=(claims-api.mjs levels-api.mjs manage.mjs rules.mjs server.mjs storage.mjs navigation.mjs public/claims/index.html public/claims/claims.css public/claims/claims.mjs public/claims/map.json public/claims/reservations.json public/claims/terrain-full.png public/levels/index.html public/levels/levels.css public/levels/levels.js)
+files=(history-api.mjs claims-api.mjs levels-api.mjs manage.mjs rules.mjs server.mjs storage.mjs navigation.mjs public/claims/index.html public/claims/claims.css public/claims/claims.mjs public/claims/map.json public/claims/reservations.json public/claims/terrain-full.png public/levels/index.html public/levels/levels.css public/levels/levels.js)
 changed=()
 for f in "${files[@]}"; do
   [[ -f "$release/$f" ]] || { echo "Missing release file: $f" >&2; exit 1; }
@@ -16,6 +16,7 @@ done
 (("${#changed[@]}")) || exit 0
 "$node_bin" "$release/verify.mjs"
 "$node_bin" --check "$release/server.mjs"
+"$node_bin" "$release/history.test.mjs"
 "$node_bin" --input-type=module - "$release" "$target" <<'JS'
 import fs from 'node:fs';import path from 'node:path';import {pathToFileURL} from 'node:url';
 const [release,target]=process.argv.slice(2);

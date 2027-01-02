@@ -36,3 +36,49 @@ The website's /map/ page uses a separate HTTPS map origin, not a Worker:
 - The /api/map-status endpoint checks the fixed HTTPS map origin, coalesces
   requests and caches the status for 30 seconds. If unavailable, /map/ offers
   the original standalone HTTP map instead of displaying a broken iframe.
+
+## History photo submissions
+
+History uses the existing Discord OAuth application, guild and registered
+`/api/season14-claims/callback` URI. Its state and session cookies are separate
+from claims. Authentication works even when claims are closed. Discord access
+tokens stay in memory and are never written to the archive.
+
+The only moderators are Watcher, Admin and Subadmin, based on server-verified
+role IDs (not display names). Set this on the Pi in
+`~/allium-web/config.json`, keeping the existing configuration and making a
+private backup first:
+
+```json
+"historyStaffRoleIds": {
+  "watcher": "WATCHER_ROLE_ID",
+  "admin": "ADMIN_ROLE_ID",
+  "subadmin": "SUBADMIN_ROLE_ID"
+}
+```
+
+Use the actual Discord role IDs. If a named ID is not explicitly set, exact
+named Flowers config fields such as `watcherRole`, `watcherRoleId`, or
+`roles.watcher` (and corresponding admin/subadmin fields) can supply it.
+No generic staff/approval role is assumed. Submissions remain disabled until
+at least one moderator role is configured; confirm all three before launch.
+No config or OAuth secret is committed. Restart
+`systemctl --user restart allium-website.service` after editing the config.
+
+Every member submission enters a private pending queue, even staff submissions.
+Only staff can approve, reject, hide or restore. The original image and
+metadata are retained under `data/history/`; sync/deploy never overwrite them.
+Back up this directory alongside the existing claims and Flowers backups.
+The sync script also snapshots History metadata alongside claims.
+
+Photos accept PNG/JPEG/WebP in the browser, are converted to bounded still WebP,
+and are limited to 4 MiB after conversion, five pending submissions per account,
+2,000 total records and 1 GiB retained data. Only approved photos are public.
+Discord display name is credited; IDs and access tokens are never public.
+Exact duplicate stored bytes are rejected; original-file hash also detects
+exact supplied archive assets. Staff can hide similar images manually.
+Archived images are never deleted from Git or their existing asset URLs.
+
+Run `node pi-website/history.test.mjs` for isolated OAuth, moderation and
+persistence tests. Production OAuth requires checking the live Discord
+configuration and the three actual role IDs.
