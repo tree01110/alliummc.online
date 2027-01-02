@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString();
 let page=1,pages=1,sequence=0,timer=null;
 const search=$('search'),rows=$('rows'),summary=$('summary'),updated=$('updated');
-$('mobile-nav').addEventListener('click',()=>{const nav=document.querySelector('.nav-inner');const open=nav.classList.toggle('mobile-open');$('mobile-nav').setAttribute('aria-expanded',String(open));});
+$('mobile-nav')?.addEventListener('click',()=>{const nav=document.querySelector('.nav-inner');const open=nav.classList.toggle('mobile-open');$('mobile-nav').setAttribute('aria-expanded',String(open));});
 function empty(text){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.className='empty-row';td.textContent=text;tr.append(td);rows.replaceChildren(tr);}
 function render(list){
  rows.replaceChildren();
