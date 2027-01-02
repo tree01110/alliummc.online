@@ -61,3 +61,8 @@ body.claims-page{margin:0;background:#100d1c;color:#eee9f8;font-family:system-ui
 .claims-guidelines p{margin:.5rem 0}.claims-guidelines .claims-limits{color:#b8acd2;font-size:.86rem}
 .claims-seed{padding:.65rem .8rem;border-top:1px solid #3d304c;color:#c8bfd8;font-size:.9rem;overflow-wrap:anywhere}
 .claims-seed code{color:#e8d9ff;user-select:all}.legend-witch{background:#bb86ff}
+
+.claims-auth-notice{margin:0 0 1rem;padding:.75rem .9rem;border:1px solid #638dc4;border-left:3px solid #8eb9fc;background:#26344a;color:#e1ebff;font-size:.9rem}
+.claims-page .selection-modes button:disabled{opacity:.42;cursor:not-allowed}
+.claims-page #terrain[data-locked="true"]{cursor:grab}
+.claims-page #terrain[data-locked="true"]:active{cursor:grabbing}

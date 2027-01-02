@@ -14,12 +14,12 @@ for f in "${files[@]}"; do
   cmp -s "$release/$f" "$target/$f" || changed+=("$f")
 done
 (("${#changed[@]}")) || exit 0
-# These two static files are read per request, so an isolated map UI edit
+# These static files are read per request, so an isolated map UI edit
 # does not need to interrupt active claims or invalidate Discord sessions.
 restart_required=0
 for f in "${changed[@]}"; do
   case "$f" in
-    public/claims/index.html|public/claims/claims.mjs) ;;
+    public/claims/index.html|public/claims/claims.mjs|public/claims/claims.css) ;;
     *) restart_required=1 ;;
   esac
 done

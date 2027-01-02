@@ -18,3 +18,16 @@ Shared Obsidian vault inaccessible to the cloud workspace. This repository
 note is the project checkpoint. Pending History edit-mode and persistent
 Discord sidebar login are separate uncommitted work and should not be deployed
 during the active claim opening without coordinating the restart.
+
+## Public verification and sign-in gate
+
+The name labels deployed and rendered on the live claims map, including three
+saved player reservations. Guests could previously select before signing in.
+Added an explicit notice before the map and disabled the two selection modes,
+username field and clear action until the API confirms sign-in and open
+reservations. Map browsing, zoom/pan, and viewing claim names remain available.
+Guarded both pointer selection and the selection/mode functions, and clear
+unsaved selection on detected sign-out. The HTML defaults to locked while
+authentication is loading. Extended the static-only no-restart whitelist to
+the claims stylesheet. Existing backend authentication checks are unchanged.
+Mocked guest, signed-in, closed and sign-out selection tests passed.

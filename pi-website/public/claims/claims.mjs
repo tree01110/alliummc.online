@@ -5,6 +5,7 @@ let width=1,height=1,scale=1,notice='';
 const selection=new Map(),blocked=new Map(),pointers=new Map();
 let pinch=null, labelBoxes=[];
 const key=([x,z])=>x+','+z, limits=()=>bounds.borderMax-bounds.borderMin;
+const canSelect=()=>Boolean(user)&&open;
 const status=message=>{$('claim-status').textContent=message;};
 function screen(x,z){return [width/2+pan.x+x*scale,height/2+pan.y+z*scale];}
 function at(x,y){const [left,top]=screen(0,0);const cx=Math.floor((x-left)/scale),cz=Math.floor((y-top)/scale);return [cx,cz].every(v=>v>=bounds.min&&v<=bounds.max)?[cx,cz]:null;}
@@ -54,7 +55,7 @@ function paint(){
   for(const a of areas){overlay(a.tiles,a.color,a.color+'5c');}
   for(const c of claims)overlay(c.tiles,c.mine?'#70e4e1':'#66aaff',c.mine?'#70e4e15c':'#66aaff52');
   overlay([...selection.values()],'#f1d5ff','#d3a4ff85');
-  if(hover&&scale>=5){const [x,y]=screen(...hover);ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.strokeRect(x,y,scale,scale);}
+  if(canSelect()&&hover&&scale>=5){const [x,y]=screen(...hover);ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.strokeRect(x,y,scale,scale);}
   for(const p of pois){
     for(const t of p.members??[])marker(t[0],t[1],'',p.color);
     if(!p.members?.length)marker(p.x,p.z,'',p.color);
@@ -65,14 +66,22 @@ function paint(){
   if(pin)marker((pin[0]+.5)*16,(pin[1]+.5)*16,'Your pin','#f1d5ff',true);
 }
 function update(){
+  const locked=!canSelect();
+  for(const id of ['mode-pin','mode-chunks','clear-selection','player-name'])$(id).disabled=locked;
+  canvas.dataset.locked=String(locked);
+  canvas.setAttribute('aria-label',locked?'Terrain map. Sign in with Discord to select chunks. Plus and minus zoom; arrow keys pan.':'Terrain map. Click or tap to select. Plus and minus zoom; arrow keys pan.');
+  $('claim-auth-notice').hidden=Boolean(user);
+  if(user)canvas.removeAttribute('aria-describedby');else canvas.setAttribute('aria-describedby','claim-auth-notice');
+  if(!user){selection.clear();pin=null;}
   $('selection-count').textContent=selection.size;
   const conflict=[...selection.keys()].find(k=>blocked.has(k));
-  $('selection-info').textContent=conflict?'A selected chunk is no longer available. Clear or adjust your selection.':notice||(
+  $('selection-info').textContent=locked?(!user?'Sign in with Discord to select chunks.':'Reservations are closed.'):conflict?'A selected chunk is no longer available. Clear or adjust your selection.':notice||(
     mode==='pin'?'Drop a pin to select a 4-chunk radius (up to 81 chunks).':'Click individual chunks to add or remove them. Zoom in for precision.');
   $('save-claim').disabled=busy||!open||!user||!selection.size||selection.size>150||Boolean(conflict)||!player.checkValidity();
   $('release-claim').hidden=!open||!claims.some(c=>c.mine);$('release-claim').disabled=busy;paint();
 }
 function pick(t){
+  if(!canSelect())return;
   const k=key(t);notice='';
   if(mode==='pin'){
     if(blocked.has(k)){notice='This chunk is reserved by '+blocked.get(k)+'. Pick an available center.';update();return;}
@@ -87,7 +96,7 @@ function pick(t){
   }
   update();
 }
-function setMode(next){mode=next;notice='';if(next==='chunks')pin=null;$('mode-pin').setAttribute('aria-pressed',String(mode==='pin'));$('mode-chunks').setAttribute('aria-pressed',String(mode==='chunks'));update();}
+function setMode(next){if(!canSelect())return;mode=next;notice='';if(next==='chunks')pin=null;$('mode-pin').setAttribute('aria-pressed',String(mode==='pin'));$('mode-chunks').setAttribute('aria-pressed',String(mode==='chunks'));update();}
 function focus(x,z){zoom=Math.max(zoom,3.5);const next=Math.min(width,height)/limits()*zoom;pan={x:-x/16*next,y:-z/16*next};paint();}
 function row(list,label,detail,color,x,z){
   const li=document.createElement('li'),btn=document.createElement('button'),dot=document.createElement('i'),small=document.createElement('small');
@@ -116,7 +125,7 @@ function magnify(factor,x=width/2,y=height/2,px=x,py=y){const old=zoom,max=bound
 function pinchPosition(){const [a,b]=pointers.values();return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};}
 canvas.addEventListener('pointerdown',e=>{if(!bounds||e.button!==0)return;const p=pointer(e);pointers.set(e.pointerId,p);canvas.setPointerCapture(e.pointerId);if(pointers.size>=2){gesture=null;pinch=pinchPosition();return;}gesture={...p,pan:{...pan},id:e.pointerId,drag:false};});
 canvas.addEventListener('pointermove',e=>{if(!bounds)return;const p=pointer(e);if(pointers.has(e.pointerId))pointers.set(e.pointerId,p);if(pinch&&pointers.size>=2){const n=pinchPosition();magnify(n.distance/pinch.distance,n.x,n.y,pinch.x,pinch.y);pinch=n;return;}hover=at(p.x,p.y);if(hover)$('map-position').textContent='X '+hover[0]*16+' / Z '+hover[1]*16+(blocked.has(key(hover))?' · '+blocked.get(key(hover)):'');if(gesture?.id===e.pointerId){const dx=p.x-gesture.x,dy=p.y-gesture.y;if(gesture.drag||Math.hypot(dx,dy)>5){gesture.drag=true;pan={x:gesture.pan.x+dx,y:gesture.pan.y+dy};}}paint();});
-canvas.addEventListener('pointerup',e=>{pointers.delete(e.pointerId);if(pinch){pinch=pointers.size>=2?pinchPosition():null;gesture=null;return;}if(gesture?.id!==e.pointerId)return;const {drag}=gesture;gesture=null;if(drag)return;const p=pointer(e),t=at(p.x,p.y);if(t)pick(t);});
+canvas.addEventListener('pointerup',e=>{pointers.delete(e.pointerId);if(pinch){pinch=pointers.size>=2?pinchPosition():null;gesture=null;return;}if(gesture?.id!==e.pointerId)return;const {drag}=gesture;gesture=null;if(drag||!canSelect())return;const p=pointer(e),t=at(p.x,p.y);if(t)pick(t);});
 canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);pinch=pointers.size>=2?pinchPosition():null;gesture=null;});
 canvas.addEventListener('wheel',e=>{e.preventDefault();const p=pointer(e);magnify(e.deltaY<0?1.25:.8,p.x,p.y);},{passive:false});
 canvas.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')magnify(1.4);else if(e.key==='-')magnify(1/1.4);else if(e.key==='ArrowUp')pan.y+=45;else if(e.key==='ArrowDown')pan.y-=45;else if(e.key==='ArrowLeft')pan.x+=45;else if(e.key==='ArrowRight')pan.x-=45;else return;e.preventDefault();paint();});
@@ -137,8 +146,8 @@ try{
   const [map,meta]=await Promise.all([fetch('./map.json?v=s14-claims-2'),fetch('./reservations.json?v=s14-claims-2')]);
   if(!map.ok||!meta.ok)throw Error('Terrain is unavailable.');bounds=await map.json();const d=await meta.json();areas=d.protectedAreas;pois=d.pointsOfInterest;syncList();
   image.src='./'+bounds.image+'?v=s14-claims-2';await image.decode();ready=true;resize();
-  try{await refresh();status(messages[new URL(location.href).searchParams.get('notice')]||(preview?'Local preview. Explore and test your selection.':!open?'Reservations are closed.':user?'Signed in as '+user.label+'.':'Sign in with Discord to save a reservation.'));}
-  catch{status('Reservations are unavailable. Explore the map and preview a selection.');update();}
+  try{await refresh();status(messages[new URL(location.href).searchParams.get('notice')]||(preview?'Local preview. Explore the map; claims require Discord sign-in.':!open?'Reservations are closed.':user?'Signed in as '+user.label+'.':'Sign in with Discord before selecting chunks or saving a reservation.'));}
+  catch{status('Reservations are unavailable. You can still explore the map.');update();}
 }catch(e){$('sign-in').hidden=true;status(e.message);}
 
 
