@@ -32,3 +32,19 @@ assert.equal(clientIP(req('192.0.2.1','192.0.2.2')),null);
 assert.equal(clientIP(req('127.0.0.1','invalid')),null);
 for(const page of ['claims','levels']){const html=fs.readFileSync(new URL('./public/'+page+'/index.html',import.meta.url),'utf8');const nav=injectNavigation(html,'/'+page+'/');assert.equal((nav.match(/class="site-nav allium-unified-nav"/g)||[]).length,1);assert(nav.includes('DONATE'));assert(nav.includes('href="/'+page+'/" aria-current="page"'));assert.equal(injectNavigation(nav,'/'+page+'/'),nav);}
 console.log('PASS: claim persistence, IP privacy, overlap rules, witch reservation, unified nav');
+
+// The theme is presentation-only and must not leak into archived or preview routes.
+for (const page of ['/', '/plugins/', '/map/', '/players/', '/levels/', '/shops/', '/claims/', '/history/']) {
+  const html = '<html><head></head><body class="example"><main>unchanged</main></body></html>';
+  const themed = injectNavigation(html, page);
+  assert.match(themed, /<body class="example minecraft-theme">/);
+  assert.equal((themed.match(/id="allium-minecraft-theme"/g) || []).length, 1);
+  assert(themed.includes('<main>unchanged</main>'));
+  assert.equal(injectNavigation(themed, page), themed);
+}
+for (const page of ['/archive/', '/assets/minecraft-preview/', '/404.html']) {
+  const html = injectNavigation('<html><head></head><body><main>unchanged</main></body></html>', page);
+  assert(!html.includes('id="allium-minecraft-theme"'));
+  assert(!html.includes('class="minecraft-theme"'));
+}
+console.log('PASS: Minecraft theme scope, body-class preservation, idempotent navigation');

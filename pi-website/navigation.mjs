@@ -38,6 +38,21 @@ const css=`<style id="allium-unified-nav-style">
 .allium-unified-nav .allium-mobile-socials img{width:20px;height:20px;object-fit:contain}
 }
 </style>`;
+// Only the current Season 14 tabs receive this presentation layer. Historic
+// archive routes, standalone embeds, and the original preview stay unchanged.
+const themedPaths = new Set(pages.map(([href]) => href.replace(/\/$/,'') || '/'));
+const themeLink = '<link id="allium-minecraft-theme" rel="stylesheet" href="/assets/minecraft-theme.css?v=20270102">';
+function injectMinecraftTheme(html, path) {
+ if (!themedPaths.has(path)) return html;
+ html = html.replace(/<body\b[^>]*>/i, tag => {
+  const match = tag.match(/\bclass=(["'])([^"']*)\1/i);
+  if (!match) return tag.replace(/>$/, ' class="minecraft-theme">');
+  if (match[2].split(/\s+/).includes('minecraft-theme')) return tag;
+  return tag.replace(match[0], 'class=' + match[1] + match[2] + ' minecraft-theme' + match[1]);
+ });
+ if (!html.includes('id="allium-minecraft-theme"')) html = html.replace(/<\/head>/i,themeLink+'</head>');
+ return html;
+}
 export function injectNavigation(html,pathname='/'){
  const path=pathname.replace(/index\.html$/i,'').replace(/\/$/,'')||'/';
  const links=pages.map(([href,label])=>`<a href="${href}"${(href.replace(/\/$/,'')||'/')===path?' aria-current="page" class="active"':''}>${label}</a>`).join('');
@@ -45,5 +60,6 @@ export function injectNavigation(html,pathname='/'){
  const old=/<nav\b[^>]*class=["'][^"']*\bsite-nav\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i;
  const claims=/<header\b[^>]*class=["'][^"']*\bclaims-header\b[^"']*["'][^>]*>[\s\S]*?<\/header>/i;
  if(old.test(html))html=html.replace(old,nav);else if(claims.test(html))html=html.replace(claims,nav);else html=html.replace(/<body\b[^>]*>/i,m=>m+nav);
- return html.includes('id="allium-unified-nav-style"')?html:html.replace(/<\/head>/i,css+'</head>');
+ html = html.includes('id="allium-unified-nav-style"')?html:html.replace(/<\/head>/i,css+'</head>');
+ return injectMinecraftTheme(html,path);
 }
