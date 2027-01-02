@@ -562,3 +562,52 @@ body.minecraft-theme.map-page {
   background: #b994d2; color: #21132e; border-color: #ecd2ff;
   box-shadow: inset 0 2px #ffffff50,inset 0 -3px #75578d,0 2px #120c1c;
 }
+
+/* Allium original 16px sprite set, deliberately shared across the live tabs. */
+.minecraft-theme .nav-pixel-icon,.minecraft-theme .donate-pixel-icon,.minecraft-theme .home-pixel-icon img {
+  image-rendering: pixelated; object-fit: contain; flex-shrink: 0;
+}
+.minecraft-theme .nav-pixel-icon { width: 32px; height: 32px; }
+.minecraft-theme .allium-unified-nav .nav-donate .donate-pixel-icon { width:24px; height:24px; }
+.minecraft-theme .allium-unified-nav .allium-mobile-panel > a { display:flex; align-items:center; gap:10px; }
+.minecraft-theme .allium-unified-nav .allium-mobile-panel > a .nav-pixel-icon { width:28px; height:28px; }
+.minecraft-theme .home-pixel-icon { background:none; border:0; box-shadow:none; }
+.minecraft-theme .home-pixel-icon img { width:32px; height:32px; }
+.minecraft-theme .home-side-heading .home-pixel-icon { width:40px; flex-basis:40px; height:40px; }
+.minecraft-theme .home-side-heading .home-pixel-icon img { width:40px; height:40px; }
+/* Keep branding and social actions across the top; move the page tabs left on desktop. */
+@media(min-width:1200px) {
+  body.minecraft-theme { --tab-rail-width: 176px; padding-left:var(--tab-rail-width); }
+  .minecraft-theme .site-nav.allium-unified-nav { margin-left:calc(-1 * var(--tab-rail-width)); }
+  .minecraft-theme .allium-unified-nav .nav-inner { min-height:73px; flex-wrap:nowrap; }
+  .minecraft-theme .allium-unified-nav .nav-links {
+    position:fixed; inset:76px auto 0 0; width:var(--tab-rail-width);
+    display:flex; flex-direction:column; flex-wrap:nowrap; justify-content:flex-start; align-items:stretch;
+    margin-left:0; padding:15px 11px; gap:7px;
+    background:#201b29f5; border-right:2px solid #594563; box-shadow:inset -1px 0 #ffffff0b;
+    overflow-y:auto; overscroll-behavior:contain;
+  }
+  .minecraft-theme .allium-unified-nav .nav-links a {
+    display:flex; align-items:center; gap:9px; min-height:51px; padding:7px 9px;
+    border:1px solid transparent; font:400 13px/1.3 var(--pixel-font); letter-spacing:0;
+  }
+  .minecraft-theme .allium-unified-nav .nav-links a:hover {
+    background:#382b45; border-color:#65516e;
+  }
+  .minecraft-theme .allium-unified-nav .nav-links a.active,
+  .minecraft-theme .allium-unified-nav .nav-links a[aria-current="page"] {
+    background:#4c365e; border-color:#a77dbc;
+    box-shadow:inset 0 2px #ffffff18,inset 0 -3px #1e142a;
+  }
+  .minecraft-theme .allium-unified-nav .nav-links a.active::before,
+  .minecraft-theme .allium-unified-nav .nav-links a[aria-current="page"]::before {
+    inset:7px auto 7px 0; height:auto; width:3px;
+  }
+  .minecraft-theme.map-page .site-nav { flex:none; }
+}
+@media (min-width:1101px) and (max-width:1199px) { .minecraft-theme .mod-tools { top:69px; } }
+/* Also covers a previously cached status-panel script until its next refresh. */
+.minecraft-theme .home-side-section[aria-labelledby="server-heading"] .home-icon:not(:has(img)) {
+  font-size:0; width:40px; height:40px; flex-basis:40px; border:0; box-shadow:none;
+  image-rendering:pixelated; background:url('/assets/nav-icons/server.png') center/contain no-repeat;
+}

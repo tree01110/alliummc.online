@@ -5,7 +5,7 @@
   panel.innerHTML = `<aside class="home-sidebar" aria-label="Live server and Discord">
       <section class="home-side-section" aria-labelledby="server-heading">
         <div class="home-side-heading">
-          <span class="home-icon" aria-hidden="true">▤</span>
+          <span class="home-icon home-pixel-icon" aria-hidden="true"><img src="/assets/nav-icons/server.png" alt="" width="40" height="40"></span>
           <div><h2 id="server-heading">Allium Season 14</h2><span class="home-server-state" role="status"><i class="status-dot unknown" id="serverDot" aria-hidden="true"></i><span id="serverState">Checking…</span></span></div>
         </div>
         <small class="home-version" id="serverVersion">Minecraft Java Edition</small>
@@ -19,7 +19,7 @@
       </section>
       <section class="home-side-section" aria-labelledby="discord-heading">
         <div class="home-side-heading">
-          <span class="home-icon home-icon-violet"><img src="/assets/discord-icon.png" alt="" width="22" height="22"></span>
+          <span class="home-icon home-icon-violet home-pixel-icon"><img src="/assets/discord-icon.png" alt="" width="22" height="22"></span>
           <div><h2 id="discord-heading">Allium Discord</h2></div>
         </div>
         <dl class="home-discord-counts" aria-label="Discord member counts">

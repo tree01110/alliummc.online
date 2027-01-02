@@ -16,7 +16,7 @@ const css=`<style id="allium-unified-nav-style">
 .allium-unified-nav .allium-mobile-panel a{display:block;padding:11px 14px;border-radius:6px;color:#ded6f1;text-decoration:none;font:600 14px/20px system-ui,sans-serif}
 .allium-unified-nav .allium-mobile-panel a:hover,.allium-unified-nav .allium-mobile-panel a.active{background:#251a43;color:#75dfff}
 .allium-unified-nav .allium-mobile-socials{display:none}
-@media(max-width:1100px){
+@media(max-width:1199px){
 .allium-unified-nav .nav-inner{min-height:66px;gap:8px;flex-wrap:nowrap;justify-content:flex-start}
 .allium-unified-nav .nav-links{display:none!important}
 .allium-unified-nav .nav-socials{margin-left:auto;flex-shrink:0}
@@ -41,7 +41,7 @@ const css=`<style id="allium-unified-nav-style">
 // Only the current Season 14 tabs receive this presentation layer. Historic
 // archive routes, standalone embeds, and the original preview stay unchanged.
 const themedPaths = new Set([...pages.map(([href]) => href.replace(/\/$/,'') || '/'), '/claims']);
-const themeLink = '<link id="allium-minecraft-theme" rel="stylesheet" href="/assets/minecraft-theme.css?v=20270102.4">';
+const themeLink = '<link id="allium-minecraft-theme" rel="stylesheet" href="/assets/minecraft-theme.css?v=20270102.5">';
 function injectMinecraftTheme(html, path) {
  if (!themedPaths.has(path)) return html;
  html = html.replace(/<body\b[^>]*>/i, tag => {
@@ -55,8 +55,9 @@ function injectMinecraftTheme(html, path) {
 }
 export function injectNavigation(html,pathname='/'){
  const path=pathname.replace(/index\.html$/i,'').replace(/\/$/,'')||'/';
- const links=pages.map(([href,label])=>`<a href="${href}"${(href.replace(/\/$/,'')||'/')===path?' aria-current="page" class="active"':''}>${label}</a>`).join('');
- const nav=`<nav class="site-nav allium-unified-nav" aria-label="Main navigation"><div class="wrap nav-inner"><a class="brand" href="/"><img alt="" src="/assets/allium-flower.png"><span class="brand-allium">ALLIUM</span><b class="brand-season">SEASON 14</b></a><div class="nav-links">${links}</div><div class="nav-socials"><a href="https://discord.gg/eySfvMJ" target="_blank" rel="noopener" title="Discord"><img alt="Discord" src="/assets/discord-icon.png"></a><a href="https://www.instagram.com/allium.server/" target="_blank" rel="noopener" title="Instagram"><img alt="Instagram" src="/assets/instagram-icon.png"></a><a class="nav-donate" href="https://alliummc.buycraft.net/" target="_blank" rel="noopener" title="Donate"><span aria-hidden="true">♥</span> DONATE</a></div><details class="allium-mobile-menu"><summary class="allium-hamburger" aria-label="Toggle navigation"><span class="menu-open" aria-hidden="true">☰</span><span class="menu-close" aria-hidden="true">×</span></summary><div class="allium-mobile-panel">${links}<div class="allium-mobile-socials"><a href="https://discord.gg/eySfvMJ" target="_blank" rel="noopener"><img alt="" src="/assets/discord-icon.png">Discord</a><a href="https://www.instagram.com/allium.server/" target="_blank" rel="noopener"><img alt="" src="/assets/instagram-icon.png">Instagram</a></div></div></details></div></nav>`;
+ const themed=themedPaths.has(path);
+ const links=pages.map(([href,label])=>`<a href="${href}"${(href.replace(/\/$/,'')||'/')===path?' aria-current="page" class="active"':''}>${themed?`<img class="nav-pixel-icon" alt="" width="32" height="32" src="/assets/nav-icons/${label.toLowerCase()}.png">`:''}<span>${label}</span></a>`).join('');
+ const nav=`<nav class="site-nav allium-unified-nav" aria-label="Main navigation"><div class="wrap nav-inner"><a class="brand" href="/"><img alt="" src="/assets/allium-flower.png"><span class="brand-allium">ALLIUM</span><b class="brand-season">SEASON 14</b></a><div class="nav-links">${links}</div><div class="nav-socials"><a href="https://discord.gg/eySfvMJ" target="_blank" rel="noopener" title="Discord"><img alt="Discord" src="/assets/discord-icon.png"></a><a href="https://www.instagram.com/allium.server/" target="_blank" rel="noopener" title="Instagram"><img alt="Instagram" src="/assets/instagram-icon.png"></a><a class="nav-donate" href="https://alliummc.buycraft.net/" target="_blank" rel="noopener" title="Donate">${themed?`<img class="donate-pixel-icon" alt="" src="/assets/nav-icons/donate.png" width="24" height="24">`:`<span aria-hidden="true">♥</span>`} DONATE</a></div><details class="allium-mobile-menu"><summary class="allium-hamburger" aria-label="Toggle navigation"><span class="menu-open" aria-hidden="true">☰</span><span class="menu-close" aria-hidden="true">×</span></summary><div class="allium-mobile-panel">${links}<div class="allium-mobile-socials"><a href="https://discord.gg/eySfvMJ" target="_blank" rel="noopener"><img alt="" src="/assets/discord-icon.png">Discord</a><a href="https://www.instagram.com/allium.server/" target="_blank" rel="noopener"><img alt="" src="/assets/instagram-icon.png">Instagram</a></div></div></details></div></nav>`;
  const old=/<nav\b[^>]*class=["'][^"']*\bsite-nav\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i;
  const claims=/<header\b[^>]*class=["'][^"']*\bclaims-header\b[^"']*["'][^>]*>[\s\S]*?<\/header>/i;
  if(old.test(html))html=html.replace(old,nav);else if(claims.test(html))html=html.replace(claims,nav);else html=html.replace(/<body\b[^>]*>/i,m=>m+nav);
