@@ -30,7 +30,7 @@ assert.equal(clientIP(req('::1','::ffff:192.0.2.1')),'192.0.2.1');
 assert.equal(clientIP(req('127.0.0.1','2001:0db8::1')),'2001:db8::1');
 assert.equal(clientIP(req('192.0.2.1','192.0.2.2')),null);
 assert.equal(clientIP(req('127.0.0.1','invalid')),null);
-for(const page of ['claims','levels']){const html=fs.readFileSync(new URL('./public/'+page+'/index.html',import.meta.url),'utf8');const nav=injectNavigation(html,'/'+page+'/');assert.equal((nav.match(/class="site-nav allium-unified-nav"/g)||[]).length,1);assert(nav.includes('DONATE'));assert(nav.includes('href="/'+page+'/" aria-current="page"'));assert.equal(injectNavigation(nav,'/'+page+'/'),nav);}
+for(const page of ['claims','levels']){const html=fs.readFileSync(new URL('./public/'+page+'/index.html',import.meta.url),'utf8');const nav=injectNavigation(html,'/'+page+'/');assert.equal((nav.match(/class="site-nav allium-unified-nav"/g)||[]).length,1);assert(nav.includes('DONATE'));assert(!(nav.match(/<nav\b[\s\S]*?<\/nav>/i)?.[0] || '').includes('href="/claims/"'));if(page==='levels')assert(nav.includes('href="/'+page+'/" aria-current="page"'));else assert(!nav.includes('href="/claims/" aria-current="page"'));assert.equal(injectNavigation(nav,'/'+page+'/'),nav);}
 console.log('PASS: claim persistence, IP privacy, overlap rules, witch reservation, unified nav');
 
 // The theme is presentation-only and must not leak into archived or preview routes.

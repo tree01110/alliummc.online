@@ -1,4 +1,4 @@
-const pages=[['/','HOME'],['/plugins/','PLUGINS'],['/map/','MAP'],['/players/','PLAYERS'],['/levels/','LEVELS'],['/shops/','SHOPS'],['/claims/','CLAIMS'],['/history/','HISTORY']];
+const pages=[['/','HOME'],['/plugins/','PLUGINS'],['/map/','MAP'],['/players/','PLAYERS'],['/levels/','LEVELS'],['/shops/','SHOPS'],['/history/','HISTORY']];
 const css=`<style id="allium-unified-nav-style">
 .allium-unified-nav .nav-inner{gap:14px;flex-wrap:wrap;justify-content:space-between}
 .allium-unified-nav .nav-links{display:flex;gap:clamp(8px,1.2vw,18px);flex-wrap:wrap;justify-content:center}
@@ -40,7 +40,7 @@ const css=`<style id="allium-unified-nav-style">
 </style>`;
 // Only the current Season 14 tabs receive this presentation layer. Historic
 // archive routes, standalone embeds, and the original preview stay unchanged.
-const themedPaths = new Set(pages.map(([href]) => href.replace(/\/$/,'') || '/'));
+const themedPaths = new Set([...pages.map(([href]) => href.replace(/\/$/,'') || '/'), '/claims']);
 const themeLink = '<link id="allium-minecraft-theme" rel="stylesheet" href="/assets/minecraft-theme.css?v=20270102.4">';
 function injectMinecraftTheme(html, path) {
  if (!themedPaths.has(path)) return html;
