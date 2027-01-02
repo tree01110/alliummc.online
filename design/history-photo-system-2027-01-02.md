@@ -15,7 +15,7 @@ Use Git revert for a rollback. Preserve `~/allium-web/data/history/`.
   Keep uploads, moderation records and image files outside the served checkout.
 - Audited all 104 existing thumbnails by 256-bit horizontal gradient hash
   and low-resolution color difference, then visually checked the strongest
-  candidate. Hide the near-identical group photo
+  candidate. Hide the near-identical Season 7 group photo
   `2023-10-27_17.31.24.webp` (nine seconds after
   `2023-10-27_17.31.15.webp`). Both originals remain recoverable; staff can
   restore it. Live gallery starts at 103 visible historical photos.
@@ -28,3 +28,7 @@ and isolated temporary storage. Real OAuth/role membership and production
 sync require live verification. The local Chromium binary was unavailable
 for an isolated interactive rendering test; layout rules and HTML structure
 were checked statically.
+
+## Production check
+
+The Pi synced commit `3c4691bb8536ba160af1fb24bf3142d98d5dd4b8`. The live History page rendered 103 archived photos with the intended duplicate hidden, a four-column gallery at 1363 × 936, and no horizontal overflow. The page reports “Photo sign-in unavailable”; the existing claims endpoint confirms the request reaches the configured public host (`preview: false`). Verify the website service's Discord OAuth client ID/secret and guild ID, then confirm Watcher/Admin/Subadmin role IDs. Until then, authentication and uploads cannot be exercised live. Responsive mobile CSS was inspected statically; no real mobile rendering was verified.
