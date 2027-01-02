@@ -21,11 +21,15 @@ const archiveId=/^[\w .-]+\.webp$/i, uploadId=/^[a-f0-9]{64}$/;
 export function historyStaffRoles(cfg,flowersDir){
   let bot={};try{bot=loadJson(path.join(flowersDir,'config.json'));}catch{}
   const roles=cfg.historyStaffRoleIds??{};
-  return new Set(['watcher','admin','subadmin'].flatMap(name=>{
+  const result=[];
+  for(const name of ['watcher','admin','subadmin']){
     const explicit=roles[name];
-    if(explicit!==undefined)return Array.isArray(explicit)?explicit:[explicit];
-    return [bot[name+'Role'],bot[name+'RoleId'],bot.roles?.[name]];
-  }).filter(snowflake));
+    const candidates=explicit!==undefined?(Array.isArray(explicit)?explicit:[explicit]):[bot[name+'Role'],bot[name+'RoleId'],bot.roles?.[name]];
+    const ids=[...new Set(candidates.filter(snowflake))];
+    if(ids.length!==1)return new Set(); // Fail closed if a named role is missing or ambiguous.
+    result.push(ids[0]);
+  }
+  return new Set(result).size===3?new Set(result):new Set();
 }
 export function archivePhotos(html){
   const rows=new Map();

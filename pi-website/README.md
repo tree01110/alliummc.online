@@ -61,9 +61,26 @@ Use the actual Discord role IDs. If a named ID is not explicitly set, exact
 named Flowers config fields such as `watcherRole`, `watcherRoleId`, or
 `roles.watcher` (and corresponding admin/subadmin fields) can supply it.
 No generic staff/approval role is assumed. Submissions remain disabled until
-at least one moderator role is configured; confirm all three before launch.
-No config or OAuth secret is committed. Restart
-`systemctl --user restart allium-website.service` after editing the config.
+all three distinct role IDs are configured. To resolve the existing roles
+automatically on the Pi, using the current Flowers bot and its staff allowlist:
+
+```bash
+cd ~/allium-web
+node_bin="$HOME/.local/flowers-node/bin/node"
+[[ -x "$node_bin" ]] || node_bin="$(command -v node)"
+"$node_bin" source/pi-website/configure-history.mjs "$PWD" --apply
+systemctl --user restart allium-website.service
+```
+
+Omit `--apply` for a read-only check. The helper looks up the exact three
+existing role names with the Flowers bot token, verifies each against the
+existing Flowers staffRoles list, backs up and atomically updates only the
+website config. It prints a redacted readiness check for OAuth credentials,
+not the credentials themselves. It never creates or modifies Discord roles,
+the Flowers config, or the OAuth secrets. If the client ID/secret are
+missing, supply them through the website service's existing environment
+configuration and register the printed OAuth callback URL on the Discord app.
+Never paste a secret into chat or commit it to Git.
 
 Every member submission enters a private pending queue, even staff submissions.
 Only staff can approve, reject, hide or restore. The original image and

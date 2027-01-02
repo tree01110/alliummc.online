@@ -32,3 +32,7 @@ were checked statically.
 ## Production check
 
 The Pi synced commit `3c4691bb8536ba160af1fb24bf3142d98d5dd4b8`. The live History page rendered 103 archived photos with the intended duplicate hidden, a four-column gallery at 1363 × 936, and no horizontal overflow. The page reports “Photo sign-in unavailable”; the existing claims endpoint confirms the request reaches the configured public host (`preview: false`). Verify the website service's Discord OAuth client ID/secret and guild ID, then confirm Watcher/Admin/Subadmin role IDs. Until then, authentication and uploads cannot be exercised live. Responsive mobile CSS was inspected statically; no real mobile rendering was verified.
+
+## Role setup continuation
+
+Confirmed from the existing Flowers setup script that `staffRoles` includes Owner, Admin, Subadmin, Watcher and a generic staff role; do not grant the whole array access to History. Added `pi-website/configure-history.mjs` to look up the exact three named roles through the existing Flowers bot, intersect with the current staff allowlist, and back up/atomically persist the website role mapping. The API fails closed unless all three distinct IDs are resolved. Isolated role resolution, authorization, and existing History/claims tests passed. The Pi LAN address and shared Obsidian vault are not reachable from this workspace. The helper must run on the Pi, and its redacted OAuth readiness output must be checked before claiming live sign-in is functional.

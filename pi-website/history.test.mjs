@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
 import {createWebsite} from './server.mjs';
+import {resolveModerators} from './configure-history.mjs';
 import {archivePhotos,filterArchive,createHistoryStore,imageDimensions,historyStaffRoles} from './history-api.mjs';
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'allium-history-test-'));
 const img=Buffer.from('UklGRkoAAABXRUJQVlA4ID4AAACwAwCdASpAAEAAPjEYi0QiIaERBAAgAwS0gDsAABA3U1AFeIW5AAD+2O7//8bx4FeS7K///4DdfFsvgAAAAA==','base64');
@@ -30,6 +31,13 @@ try{
   fs.writeFileSync(path.join(dir,'source','history','index.html'),html);
   assert.equal(historyStaffRoles(config,path.join(dir,'flowers')).size,3);
   assert.equal(historyStaffRoles({...config,historyStaffRoleIds:{}},path.join(dir,'flowers')).size,0);
+  assert.equal(historyStaffRoles({...config,historyStaffRoleIds:{watcher:ids.watcher}},path.join(dir,'flowers')).size,0);
+  assert.equal(historyStaffRoles({...config,historyStaffRoleIds:{watcher:ids.watcher,admin:ids.watcher,subadmin:ids.subadmin}},path.join(dir,'flowers')).size,0);
+  const discordRoles=[{name:'Watcher',id:ids.watcher},{name:'Admin',id:ids.admin},{name:'Subadmin',id:ids.subadmin},{name:'Owner',id:'99999999999999999'},{name:'staff',id:'66666666666666667'}];
+  assert.deepEqual(resolveModerators(discordRoles,discordRoles.map(r=>r.id)),{watcher:ids.watcher,admin:ids.admin,subadmin:ids.subadmin});
+  assert.throws(()=>resolveModerators(discordRoles,[ids.watcher,ids.admin]),/not in the Flowers staffRoles/);
+  assert.throws(()=>resolveModerators([...discordRoles,{name:'admin',id:'44444444444444444'}],discordRoles.map(r=>r.id)),/exactly one/);
+
   const initial=createHistoryStore(historyDir,archive,path.join(dir,'source','assets','history'));
   assert(initial.hidden().has(duplicate));assert(!filterArchive(html,initial.hidden()).includes(duplicate));assert(filterArchive(html,initial.hidden()).includes(keep));
   ({server}=createWebsite({base:dir,config,env,fetcher}));
